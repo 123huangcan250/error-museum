@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": "2.1",
+  "updatedAt": "2026-11-30T04:53:33.305Z",
+  "method": {
+    "structuralCheck": {
+      "performed": true,
+      "source": "scripts/validate-content.mjs + scripts/lib/practice-schema.mjs",
+      "note": "由题库标注派生，仅校验结构一致性；不是独立审核。"
+    },
+    "blindAudit": {
+      "performed": true,
+      "reviewer": "context-isolated-subagent",
+      "binding": "verdict 通过 scripts/lib/audit-pipeline.mjs 与送审输入哈希（inputContentHash）冻结绑定；汇总/组装不得用当前题目哈希覆盖该值。",
+      "contentHashAlgorithm": "sha256(JSON.stringify(publicContentProjection(case)))，覆盖玩家提交前可见的公开字段。",
+      "independenceNote": "独立性由执行记录保证：5 个无共享上下文的子 Agent 只读 blind-chunk-N.json 并被禁止读取答案文件；哈希只保证题目内容版本一致性，不证明独立性。",
+      "chunks": [
+        {
+          "chunkNo": 1,
+          "agentId": "a5acbe2b-8f85-452c-a163-8143b21bebf0",
+          "caseIds": [
+            "fiction-library-sleep-poll",
+            "fiction-clinic-return-survey",
+            "fiction-sports-club-fitness",
+            "fiction-owners-group-recycling",
+            "fiction-day-shift-breakdowns",
+            "fiction-incubator-graduates",
+            "fiction-orchard-frost-survivors",
+            "fiction-course-completers"
+          ]
+        },
+        {
+          "chunkNo": 2,
+          "agentId": "e09e5b76-636a-4658-83a9-a3049432c828",
+          "caseIds": [
+            "fiction-standing-bridges",
+            "fiction-aquarium-arrivals",
+            "fiction-regression-force",
+            "fiction-index-gravity",
+            "fiction-correlation-field",
+            "fiction-standard-deviation-spring",
+            "fiction-shoeprint-match",
+            "fiction-email-coincidence"
+          ]
+        },
+        {
+          "chunkNo": 3,
+          "agentId": "a0039232-b251-4a83-8675-d05d9366a93a",
+          "caseIds": [
+            "fiction-reagent-contamination",
+            "fiction-handwriting-author",
+            "fiction-drink-many-flavors",
+            "fiction-platform-eighteen-metrics",
+            "fiction-plant-nutrient-grid",
+            "fiction-sleep-subgroups",
+            "fiction-intersection-scan",
+            "fiction-sales-heatmap-target"
+          ]
+        },
+        {
+          "chunkNo": 4,
+          "agentId": "91d9d833-a593-491c-9fa6-f3c4bef37b34",
+          "caseIds": [
+            "fiction-star-pattern",
+            "fiction-library-borrowing-cluster",
+            "fiction-orchard-peck-cluster",
+            "fiction-green-space-colds",
+            "fiction-borrowing-grades",
+            "fiction-cafes-patents",
+            "fiction-bike-lane-revenue",
+            "fiction-meditation-sleep"
+          ]
+        },
+        {
+          "chunkNo": 5,
+          "agentId": "76a26420-ceb8-45ea-bb3a-974132810a78",
+          "caseIds": [
+            "fiction-drone-defect-alarm",
+            "fiction-rare-allergy-test",
+            "fiction-counterfeit-detector",
+            "fiction-fire-sensor-base-rate",
+            "fiction-material-no-corrosion",
+            "fiction-herbal-null-result",
+            "fiction-archaeology-no-tools",
+            "fiction-fuzzing-safe-software"
+          ]
+        }
+      ]
+    }
+  },
+  "verificationStatus": "independently-audited",
+  "summary": {
+    "total": 40,
+    "structuralCheckPassed": 40,
+    "blindAudited": 40,
+    "blindAgreedStepAndFallacy": 40,
+    "disagreements": 0,
+    "rejectedRows": 0,
+    "adjudicated": 0,
+    "unaudited": 0,
+    "hashMismatches": 0,
+    "evidenceMatchesCurrentContent": true
+  },
+  "fallacyVocabulary": [
+    "sampling-bias",
+    "survivorship-bias",
+    "reification",
+    "prosecutor",
+    "multiple-testing",
+    "texas-sharpshooter",
+    "hasty-causal-leap",
+    "base-rate-neglect",
+    "ignorance"
+  ],
+  "reviews": [
+    {
+      "caseId": "fiction-library-sleep-poll",
+      "contentHash": "9e205be8bb59aa4419a252a7c90bfbbaacc75f13cdf52c1d4d69f72c23229c04",
+      "currentContentHash": "9e205be8bb59aa4419a252a7c90bfbbaacc75f13cdf52c1d4d69f72c23229c04",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-library-sleep-poll-s2",
+        "flawedStepIndex": 2,
+        "fallacyType": "sampling-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 2,
+          "flawedStepId": "fiction-library-sleep-poll-s2",
+          "fallacyType": "sampling-bias"
+        },
+        "reason": "误把问卷数量上千等同于样本具有代表性，忽视了仅在深夜图书馆出口取样会系统性遗漏早睡、住校外等学生，导致抽样框偏离目标总体。",
+        "chunkNo": 1,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-clinic-return-survey",
+      "contentHash": "4420d4fc3fb704d07e1b4e311a5bec735823bff5b59179d4ab0f329845544cb1",
+      "currentContentHash": "4420d4fc3fb704d07e1b4e311a5bec735823bff5b59179d4ab0f329845544cb1",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-clinic-return-survey-s2",
+        "flawedStepIndex": 2,
+        "fallacyType": "sampling-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 2,
+          "flawedStepId": "fiction-clinic-return-survey-s2",
+          "fallacyType": "sampling-bias"
+        },
+        "reason": "假定复诊取药窗口回收的问卷足够多就能代表全部首诊患者，但抽样框是复诊人群，与目标总体首诊患者不匹配，且未覆盖不再返回者。",
+        "chunkNo": 1,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-sports-club-fitness",
+      "contentHash": "7b959c23d1b26051caf6fe1fd4bc0f4875c2ec9fd17f06981f8b15b8b9241470",
+      "currentContentHash": "7b959c23d1b26051caf6fe1fd4bc0f4875c2ec9fd17f06981f8b15b8b9241470",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-sports-club-fitness-s2",
+        "flawedStepIndex": 2,
+        "fallacyType": "sampling-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 2,
+          "flawedStepId": "fiction-sports-club-fitness-s2",
+          "fallacyType": "sampling-bias"
+        },
+        "reason": "以为在体育社团名册内随机抽取就能无偏估计全校水平，但社团成员是自选择的体能偏好人群，抽样框遗漏了非社团学生。",
+        "chunkNo": 1,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-owners-group-recycling",
+      "contentHash": "c38e8d0174b3237816303a59dd30cd836bdeb12b42ecf5030e406f2b43cc8369",
+      "currentContentHash": "c38e8d0174b3237816303a59dd30cd836bdeb12b42ecf5030e406f2b43cc8369",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-owners-group-recycling-s2",
+        "flawedStepIndex": 2,
+        "fallacyType": "sampling-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 2,
+          "flawedStepId": "fiction-owners-group-recycling-s2",
+          "fallacyType": "sampling-bias"
+        },
+        "reason": "假定业主群内回收量足够大就能代表全部实际居住者，但仅通过业主群渠道取样遗漏了租户、短期合住者和未入群未作答居民。",
+        "chunkNo": 1,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-day-shift-breakdowns",
+      "contentHash": "1d96a0ad249d1a2027da6f2870770726cfcbe695edb99c8441430db6aab320c8",
+      "currentContentHash": "1d96a0ad249d1a2027da6f2870770726cfcbe695edb99c8441430db6aab320c8",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-day-shift-breakdowns-s2",
+        "flawedStepIndex": 2,
+        "fallacyType": "sampling-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 2,
+          "flawedStepId": "fiction-day-shift-breakdowns-s2",
+          "fallacyType": "sampling-bias"
+        },
+        "reason": "假定在白班日志内随机抽取足够天数就能代表所有班次，而白班与夜班负载、温度、维护均不同，时间窗口抽样遗漏了夜班数据。",
+        "chunkNo": 1,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-incubator-graduates",
+      "contentHash": "9bfc8fdf55a4bd5eccf7104501e21ab5ad4ee3d88b7420392de6a8556e7067f9",
+      "currentContentHash": "9bfc8fdf55a4bd5eccf7104501e21ab5ad4ee3d88b7420392de6a8556e7067f9",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-incubator-graduates-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "survivorship-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-incubator-graduates-s3",
+          "fallacyType": "survivorship-bias"
+        },
+        "reason": "仅访谈顺利毕业且仍在经营的项目就推断复制其习惯能提高融资机会，完全忽略了中途退出或停止经营的项目可能具有相同习惯。",
+        "chunkNo": 1,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-orchard-frost-survivors",
+      "contentHash": "58cbcda8824cfef64c723a7402a601ce3e334f8860c24332facfa4e13db933ca",
+      "currentContentHash": "58cbcda8824cfef64c723a7402a601ce3e334f8860c24332facfa4e13db933ca",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-orchard-frost-survivors-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "survivorship-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-orchard-frost-survivors-s4",
+          "fallacyType": "survivorship-bias"
+        },
+        "reason": "只测量霜冻后仍存活结果的树就断言甲方案对全部栽种苗木更优，遗漏了冻死和被移除苗木，未比较两组存活比例。",
+        "chunkNo": 1,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-course-completers",
+      "contentHash": "6522aa7dc2f32899236527b84a5e5cb59f092a084e369874c5476284cea59e1b",
+      "currentContentHash": "6522aa7dc2f32899236527b84a5e5cb59f092a084e369874c5476284cea59e1b",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-course-completers-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "survivorship-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-course-completers-s3",
+          "fallacyType": "survivorship-bias"
+        },
+        "reason": "只邀请结课且成绩前20%的学员就断定每日三小时节奏适合全部注册学员，忽略了中途停学、转班和未通过者可能正因该节奏退出。",
+        "chunkNo": 1,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-standing-bridges",
+      "contentHash": "5f1e36363519ccc48019b03b9224733510437ef17fde8e518b7ead829cde9142",
+      "currentContentHash": "5f1e36363519ccc48019b03b9224733510437ef17fde8e518b7ead829cde9142",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-standing-bridges-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "survivorship-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-standing-bridges-s4",
+          "fallacyType": "survivorship-bias"
+        },
+        "reason": "仅以仍在服役的桥梁（幸存者）的损伤较轻，就推断全部原始桥梁都耐久，忽略了因严重损伤被拆除而未入档的桥梁。",
+        "chunkNo": 2,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-aquarium-arrivals",
+      "contentHash": "5a141bb592b60bb550fdcbc44d163182bf98be7f768b36fd06ce7cc8f550a3f8",
+      "currentContentHash": "5a141bb592b60bb550fdcbc44d163182bf98be7f768b36fd06ce7cc8f550a3f8",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-aquarium-arrivals-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "survivorship-bias"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-aquarium-arrivals-s5",
+          "fallacyType": "survivorship-bias"
+        },
+        "reason": "只观察抵达后仍存活且活跃的鱼并比较摄食恢复，就断言甲包装对所有出发鱼苗更安全，忽略了途中死亡或被隔离的个体。",
+        "chunkNo": 2,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-regression-force",
+      "contentHash": "502820411bca116821ea571c9a4dc3536812b61cd5ff24cbdce65f6b79860d44",
+      "currentContentHash": "502820411bca116821ea571c9a4dc3536812b61cd5ff24cbdce65f6b79860d44",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-regression-force-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "reification"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-regression-force-s3",
+          "fallacyType": "reification"
+        },
+        "reason": "把向均值回归这一统计抽象规律实体化为一种能主动压低高分的实际力量（统计回拉力）。",
+        "chunkNo": 2,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-index-gravity",
+      "contentHash": "2f4e4839fc2b1ad94c972119ce79bbdb0c76b7ea739de366cfda7b164aae2841",
+      "currentContentHash": "2f4e4839fc2b1ad94c972119ce79bbdb0c76b7ea739de366cfda7b164aae2841",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-index-gravity-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "reification"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-index-gravity-s4",
+          "fallacyType": "reification"
+        },
+        "reason": "把加权平均得到的可视化指标重心当成能产生吸引力、推动居民迁徙的真实实体。",
+        "chunkNo": 2,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-correlation-field",
+      "contentHash": "7e8503431ad72f78b87d847445f9cad92c225720a1e553020bb22891b0ff90cf",
+      "currentContentHash": "7e8503431ad72f78b87d847445f9cad92c225720a1e553020bb22891b0ff90cf",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-correlation-field-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "reification"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-correlation-field-s4",
+          "fallacyType": "reification"
+        },
+        "reason": "把描述空间分布的关联系数这一统计量当成真实存在的物理场，认为它像引力一样把颗粒拉到一起。",
+        "chunkNo": 2,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-standard-deviation-spring",
+      "contentHash": "fe4e1eba493267d80098620de0388b4435de79d9866a950bed41a097a1f3473d",
+      "currentContentHash": "fe4e1eba493267d80098620de0388b4435de79d9866a950bed41a097a1f3473d",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-standard-deviation-spring-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "reification"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-standard-deviation-spring-s3",
+          "fallacyType": "reification"
+        },
+        "reason": "把描述成绩离散程度的标准差当成能产生恢复力、把学生拉回均值的弹簧实体。",
+        "chunkNo": 2,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-shoeprint-match",
+      "contentHash": "76a55acba6738efb2d6081b33cc344b5191036ea33c90fed166beb6039b35bae",
+      "currentContentHash": "76a55acba6738efb2d6081b33cc344b5191036ea33c90fed166beb6039b35bae",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-shoeprint-match-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "prosecutor"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-shoeprint-match-s3",
+          "fallacyType": "prosecutor"
+        },
+        "reason": "把随机无关人员拥有同款鞋的概率（P(证据|无罪) 五千分之一）直接当成嫌疑人无罪的概率，得出有罪概率 99.98%。",
+        "chunkNo": 2,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-email-coincidence",
+      "contentHash": "7873e3dbce2082765b966acf94e274ec8a7b0764780582c38164cbce8dd33cca",
+      "currentContentHash": "7873e3dbce2082765b966acf94e274ec8a7b0764780582c38164cbce8dd33cca",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-email-coincidence-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "prosecutor"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-email-coincidence-s4",
+          "fallacyType": "prosecutor"
+        },
+        "reason": "把随机无关用户使用同名邮箱的概率（十万分之一）直接当成林某被误认的概率，混淆了条件概率的方向。",
+        "chunkNo": 2,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-reagent-contamination",
+      "contentHash": "d320dbe202501f0692042eb4b5fe1055ea12c032f5346cba5fe5b6f984fdd7e3",
+      "currentContentHash": "d320dbe202501f0692042eb4b5fe1055ea12c032f5346cba5fe5b6f984fdd7e3",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-reagent-contamination-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "prosecutor"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-reagent-contamination-s4",
+          "fallacyType": "prosecutor"
+        },
+        "reason": "把“未受甲试管污染时偶然显色的概率为万分之一”直接倒转为“样品未受甲试管污染的概率为万分之一”，混淆了 P(E|¬H) 与 P(¬H|E)。",
+        "chunkNo": 3,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-handwriting-author",
+      "contentHash": "e390242ad9ac241dea5a811ade02152b3dcff9035605eaafc7599889a0318221",
+      "currentContentHash": "e390242ad9ac241dea5a811ade02152b3dcff9035605eaafc7599889a0318221",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-handwriting-author-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "prosecutor"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-handwriting-author-s5",
+          "fallacyType": "prosecutor"
+        },
+        "reason": "把“随机无关者呈现这些特征的概率为二百分之一”直接倒转为“甲同学不是作者的概率为二百分之一”，未考虑班级人数等先验即倒置条件概率。",
+        "chunkNo": 3,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-drink-many-flavors",
+      "contentHash": "1b5978d1ba6b257df29dc686c1596e576c19784595202299b043391932e20bf3",
+      "currentContentHash": "1b5978d1ba6b257df29dc686c1596e576c19784595202299b043391932e20bf3",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-drink-many-flavors-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "multiple-testing"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-drink-many-flavors-s3",
+          "fallacyType": "multiple-testing"
+        },
+        "reason": "20 次独立检验各用 p<0.05 而不校正，把其中一次偶然显著当作“荔枝味已被可靠证明”，整体假阳性率被大幅放大。",
+        "chunkNo": 3,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-platform-eighteen-metrics",
+      "contentHash": "ff2574509238bf852ecaa30f067e73d3e32a8f318c2f9a59aee863959c0d1118",
+      "currentContentHash": "ff2574509238bf852ecaa30f067e73d3e32a8f318c2f9a59aee863959c0d1118",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-platform-eighteen-metrics-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "multiple-testing"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-platform-eighteen-metrics-s4",
+          "fallacyType": "multiple-testing"
+        },
+        "reason": "同时检验 18 项指标且未指定主要结局、未做多重性校正，仅因一项指标显著就宣称整体学习效果提升，忽视了多次比较带来的假阳性。",
+        "chunkNo": 3,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-plant-nutrient-grid",
+      "contentHash": "1620037b77e8a3fd1434751567209b43bd25214caab09249cbda1ed70cdd3e90",
+      "currentContentHash": "1620037b77e8a3fd1434751567209b43bd25214caab09249cbda1ed70cdd3e90",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-plant-nutrient-grid-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "multiple-testing"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-plant-nutrient-grid-s4",
+          "fallacyType": "multiple-testing"
+        },
+        "reason": "24 个平行比较均用 0.05 阈值且未控制整体错误率，却用 N17 单次 p=0.04 宣称已排除整体偶然性，属于多重检验未校正。",
+        "chunkNo": 3,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-sleep-subgroups",
+      "contentHash": "4003962cac099dfedc92a5d873d5aaf7c506931198c28ab65d2d73ea788f01fe",
+      "currentContentHash": "4003962cac099dfedc92a5d873d5aaf7c506931198c28ab65d2d73ea788f01fe",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-sleep-subgroups-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "multiple-testing"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-sleep-subgroups-s5",
+          "fallacyType": "multiple-testing"
+        },
+        "reason": "总体不显著后事后切分 15 个子组逐一重复检验且不校正，仅一个子组 p<0.05 就认定应用对该子组确定有效，是多重检验未校正。",
+        "chunkNo": 3,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-intersection-scan",
+      "contentHash": "1b1d844e1bd2ac3b934a138d1d449cb775f7a6ccbd34fff53f97c36999799c32",
+      "currentContentHash": "1b1d844e1bd2ac3b934a138d1d449cb775f7a6ccbd34fff53f97c36999799c32",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-intersection-scan-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "multiple-testing"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-intersection-scan-s3",
+          "fallacyType": "multiple-testing"
+        },
+        "reason": "在 30 个路口各自用 p<0.05 检验而不做全市层面校正，仅凭槐安路一次显著就宣布规则全市有效，忽略了多次比较的偶然性。",
+        "chunkNo": 3,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-sales-heatmap-target",
+      "contentHash": "31c9979bcc93e691afca2a150641d1d84c137daaf87722c3c005c0e774dee773",
+      "currentContentHash": "31c9979bcc93e691afca2a150641d1d84c137daaf87722c3c005c0e774dee773",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-sales-heatmap-target-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "texas-sharpshooter"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-sales-heatmap-target-s4",
+          "fallacyType": "texas-sharpshooter"
+        },
+        "reason": "先观察热图再手绘恰好包围密集订单的区域，事后把它称作“事前确定的黄金街区”并宣称证明了选址规律，是典型的先打枪后画靶。",
+        "chunkNo": 3,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-star-pattern",
+      "contentHash": "38a76ccba8363599b4a05db137148fa534f53617551c97d479fc7339750dd838",
+      "currentContentHash": "38a76ccba8363599b4a05db137148fa534f53617551c97d479fc7339750dd838",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-star-pattern-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "texas-sharpshooter"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-star-pattern-s3",
+          "fallacyType": "texas-sharpshooter"
+        },
+        "reason": "事后从随机星点中反复搜索并挑出箭矢图案，却声称它是事先预测、随机几乎不可能出现的特殊结构，未校正多次尝试带来的假阳性。",
+        "chunkNo": 4,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-library-borrowing-cluster",
+      "contentHash": "a18b24e2c7780a84d20fdab85b690bce080e19cf93c630c07df1370664238f1f",
+      "currentContentHash": "a18b24e2c7780a84d20fdab85b690bce080e19cf93c630c07df1370664238f1f",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-library-borrowing-cluster-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "texas-sharpshooter"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-library-borrowing-cluster-s5",
+          "fallacyType": "texas-sharpshooter"
+        },
+        "reason": "用发现考试前信号的同一批借阅数据再去验证该信号的预测力，属于事后拟合与循环验证，且大量未形成的模式被排除在报告之外。",
+        "chunkNo": 4,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-orchard-peck-cluster",
+      "contentHash": "9f80773f9ccbe0d822b3876c18cfae59604c4d35dc32f6eab43dc1cfbd2f97de",
+      "currentContentHash": "9f80773f9ccbe0d822b3876c18cfae59604c4d35dc32f6eab43dc1cfbd2f97de",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-orchard-peck-cluster-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "texas-sharpshooter"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-orchard-peck-cluster-s4",
+          "fallacyType": "texas-sharpshooter"
+        },
+        "reason": "先观察到高值树再按其位置画出弯曲边界，随后把边界内啄痕较多当作预先假设被验证，是典型的事后画靶。",
+        "chunkNo": 4,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-green-space-colds",
+      "contentHash": "4e455e0cd912d851715bf41a55a8f12e3e104629acb96112f6f70424656f7e11",
+      "currentContentHash": "4e455e0cd912d851715bf41a55a8f12e3e104629acb96112f6f70424656f7e11",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-green-space-colds-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "hasty-causal-leap"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-green-space-colds-s3",
+          "fallacyType": "hasty-causal-leap"
+        },
+        "reason": "仅凭社区层面绿地比例与感冒就诊率的负相关，未控制收入、年龄、就医可及性等混杂因素，就断言增加绿地会降低感冒发生率。",
+        "chunkNo": 4,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-borrowing-grades",
+      "contentHash": "8b4d8a371621076d66533f820ffb53d829fcff6ebb8d0c41f417f19128365af9",
+      "currentContentHash": "8b4d8a371621076d66533f820ffb53d829fcff6ebb8d0c41f417f19128365af9",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-borrowing-grades-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "hasty-causal-leap"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-borrowing-grades-s4",
+          "fallacyType": "hasty-causal-leap"
+        },
+        "reason": "借阅次数与成绩正相关，但自习时长、家庭阅读环境等可能是共同原因，校方却直接推断强制增加借阅会提高成绩。",
+        "chunkNo": 4,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-cafes-patents",
+      "contentHash": "fa341f636bdd7caf4594b6e1caab2e32d24c1d88cd49f7c506bc451370e65d2b",
+      "currentContentHash": "fa341f636bdd7caf4594b6e1caab2e32d24c1d88cd49f7c506bc451370e65d2b",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-cafes-patents-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "hasty-causal-leap"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-cafes-patents-s4",
+          "fallacyType": "hasty-causal-leap"
+        },
+        "reason": "城区咖啡店密度与专利量的相关可能由高校、研发机构、企业规模、人口与租金等混杂因素共同驱动，报告却断言新开咖啡店本身直接提升科研产出。",
+        "chunkNo": 4,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-bike-lane-revenue",
+      "contentHash": "f56f3a29a2fb22c510ae30bd26d5f5da77c0d21fa85af4fa9ddb7481e16237e7",
+      "currentContentHash": "f56f3a29a2fb22c510ae30bd26d5f5da77c0d21fa85af4fa9ddb7481e16237e7",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-bike-lane-revenue-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "hasty-causal-leap"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-bike-lane-revenue-s5",
+          "fallacyType": "hasty-causal-leap"
+        },
+        "reason": "同期还有节庆活动、地铁出口改造与季节变化等替代解释，且无相似对照街道，管理部门却把全部营业额增长归因于自行车道。",
+        "chunkNo": 4,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-meditation-sleep",
+      "contentHash": "4db1cc7c6042f1ff349249b701f3b43fec04b50dda45ab44461662654d62080e",
+      "currentContentHash": "4db1cc7c6042f1ff349249b701f3b43fec04b50dda45ab44461662654d62080e",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-meditation-sleep-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "hasty-causal-leap"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-meditation-sleep-s3",
+          "fallacyType": "hasty-causal-leap"
+        },
+        "reason": "使用频率由用户自行决定，存在原有作息、健康习惯与改善睡眠动机等自我选择混杂，团队仅凭正相关就断言提高使用频率能直接改善睡眠。",
+        "chunkNo": 4,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-drone-defect-alarm",
+      "contentHash": "7e8df51ccb92a1f866c474abe8542dffc1154fff594fb6ca1c5047e82114c7d3",
+      "currentContentHash": "7e8df51ccb92a1f866c474abe8542dffc1154fff594fb6ca1c5047e82114c7d3",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-drone-defect-alarm-s4",
+        "flawedStepIndex": 4,
+        "fallacyType": "base-rate-neglect"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 4,
+          "flawedStepId": "fiction-drone-defect-alarm-s4",
+          "fallacyType": "base-rate-neglect"
+        },
+        "reason": "把缺陷板的报警灵敏度 90% 直接当成报警后真有缺陷的概率，忽略了缺陷基准率极低会导致大量误报。",
+        "chunkNo": 5,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-rare-allergy-test",
+      "contentHash": "9e8bc8f1ab08130ef61dcc27b5f58edcdbb6c95a29771f77af7267040f68a2f4",
+      "currentContentHash": "9e8bc8f1ab08130ef61dcc27b5f58edcdbb6c95a29771f77af7267040f68a2f4",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-rare-allergy-test-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "base-rate-neglect"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-rare-allergy-test-s3",
+          "fallacyType": "base-rate-neglect"
+        },
+        "reason": "把患病者阳性检出率 95% 当成阳性后患病概率，未考虑 0.1% 低患病率与未患病人群的大量假阳性。",
+        "chunkNo": 5,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-counterfeit-detector",
+      "contentHash": "7ef0ab2b1586e92ec5ad102896e2524ed4e1ed38596e3c02bb6eb164fc6c593a",
+      "currentContentHash": "7ef0ab2b1586e92ec5ad102896e2524ed4e1ed38596e3c02bb6eb164fc6c593a",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-counterfeit-detector-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "base-rate-neglect"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-counterfeit-detector-s5",
+          "fallacyType": "base-rate-neglect"
+        },
+        "reason": "把假货识别率 90% 当成红灯商品为假货的概率，忽略假货基准率很低、正品误标数量远超真假货。",
+        "chunkNo": 5,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-fire-sensor-base-rate",
+      "contentHash": "753260ca5243265c5d5531451bd104b05924940ceee81c75c017d326d0bcfdf5",
+      "currentContentHash": "753260ca5243265c5d5531451bd104b05924940ceee81c75c017d326d0bcfdf5",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-fire-sensor-base-rate-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "base-rate-neglect"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-fire-sensor-base-rate-s5",
+          "fallacyType": "base-rate-neglect"
+        },
+        "reason": "把真实起火的报警灵敏度 99% 当成报警后真起火的概率，未用极低起火基准率合并误报数量。",
+        "chunkNo": 5,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-material-no-corrosion",
+      "contentHash": "bb8a8b326f25530344b7d3f70a28b8bfb55d59812edbab08a6e075776c884771",
+      "currentContentHash": "bb8a8b326f25530344b7d3f70a28b8bfb55d59812edbab08a6e075776c884771",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-material-no-corrosion-s2",
+        "flawedStepIndex": 2,
+        "fallacyType": "ignorance"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 2,
+          "flawedStepId": "fiction-material-no-corrosion-s2",
+          "fallacyType": "ignorance"
+        },
+        "reason": "将短期有限条件下未观察到腐蚀当作证明涂层在任何环境永不腐蚀，属于以未发现证据证明不存在。",
+        "chunkNo": 5,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-herbal-null-result",
+      "contentHash": "20a19cd8660cd1c2cc7e5a7118460e7d6bab2fbe79652ee1165ed24aeffdb487",
+      "currentContentHash": "20a19cd8660cd1c2cc7e5a7118460e7d6bab2fbe79652ee1165ed24aeffdb487",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-herbal-null-result-s3",
+        "flawedStepIndex": 3,
+        "fallacyType": "ignorance"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 3,
+          "flawedStepId": "fiction-herbal-null-result-s3",
+          "fallacyType": "ignorance"
+        },
+        "reason": "把小样本未达统计显著解读为已证明饮品完全无效，混淆了未检出效果与证明无效果。",
+        "chunkNo": 5,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-archaeology-no-tools",
+      "contentHash": "a5a4e9f3f3b32ba1fa92cdb4c87a295978cd534e02050918ba7fd1d6fabe8fe3",
+      "currentContentHash": "a5a4e9f3f3b32ba1fa92cdb4c87a295978cd534e02050918ba7fd1d6fabe8fe3",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-archaeology-no-tools-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "ignorance"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-archaeology-no-tools-s5",
+          "fallacyType": "ignorance"
+        },
+        "reason": "由有限发掘未发现石器就断言所有时期居民从未使用任何工具，把证据缺口当成否定性证明。",
+        "chunkNo": 5,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    },
+    {
+      "caseId": "fiction-fuzzing-safe-software",
+      "contentHash": "d3bcf23563a9dacefb0435dd8ddc0fd3260ffb8e8be454e9b09666753c343a5f",
+      "currentContentHash": "d3bcf23563a9dacefb0435dd8ddc0fd3260ffb8e8be454e9b09666753c343a5f",
+      "originalAnnotation": {
+        "flawedStepId": "fiction-fuzzing-safe-software-s5",
+        "flawedStepIndex": 5,
+        "fallacyType": "ignorance"
+      },
+      "structuralCheck": {
+        "passed": true,
+        "source": "derived-from-annotation"
+      },
+      "blindAudit": {
+        "status": "matched",
+        "verdict": {
+          "flawedStepIndex": 5,
+          "flawedStepId": "fiction-fuzzing-safe-software-s5",
+          "fallacyType": "ignorance"
+        },
+        "reason": "将一轮有限覆盖测试未发现漏洞当作证明解析器不存在任何漏洞，以未检出证明不存在。",
+        "chunkNo": 5,
+        "hashMatchesCurrentContent": true,
+        "agreedWithAnnotation": true,
+        "failureReasons": [],
+        "adjudication": null
+      }
+    }
+  ]
+}

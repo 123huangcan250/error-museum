@@ -1,0 +1,50 @@
+[
+  {
+    "caseId": "fiction-reagent-contamination",
+    "flawedStepIndex": 4,
+    "fallacyType": "prosecutor",
+    "reason": "把“未受甲试管污染时偶然显色的概率为万分之一”直接倒转为“样品未受甲试管污染的概率为万分之一”，混淆了 P(E|¬H) 与 P(¬H|E)。"
+  },
+  {
+    "caseId": "fiction-handwriting-author",
+    "flawedStepIndex": 5,
+    "fallacyType": "prosecutor",
+    "reason": "把“随机无关者呈现这些特征的概率为二百分之一”直接倒转为“甲同学不是作者的概率为二百分之一”，未考虑班级人数等先验即倒置条件概率。"
+  },
+  {
+    "caseId": "fiction-drink-many-flavors",
+    "flawedStepIndex": 3,
+    "fallacyType": "multiple-testing",
+    "reason": "20 次独立检验各用 p<0.05 而不校正，把其中一次偶然显著当作“荔枝味已被可靠证明”，整体假阳性率被大幅放大。"
+  },
+  {
+    "caseId": "fiction-platform-eighteen-metrics",
+    "flawedStepIndex": 4,
+    "fallacyType": "multiple-testing",
+    "reason": "同时检验 18 项指标且未指定主要结局、未做多重性校正，仅因一项指标显著就宣称整体学习效果提升，忽视了多次比较带来的假阳性。"
+  },
+  {
+    "caseId": "fiction-plant-nutrient-grid",
+    "flawedStepIndex": 4,
+    "fallacyType": "multiple-testing",
+    "reason": "24 个平行比较均用 0.05 阈值且未控制整体错误率，却用 N17 单次 p=0.04 宣称已排除整体偶然性，属于多重检验未校正。"
+  },
+  {
+    "caseId": "fiction-sleep-subgroups",
+    "flawedStepIndex": 5,
+    "fallacyType": "multiple-testing",
+    "reason": "总体不显著后事后切分 15 个子组逐一重复检验且不校正，仅一个子组 p<0.05 就认定应用对该子组确定有效，是多重检验未校正。"
+  },
+  {
+    "caseId": "fiction-intersection-scan",
+    "flawedStepIndex": 3,
+    "fallacyType": "multiple-testing",
+    "reason": "在 30 个路口各自用 p<0.05 检验而不做全市层面校正，仅凭槐安路一次显著就宣布规则全市有效，忽略了多次比较的偶然性。"
+  },
+  {
+    "caseId": "fiction-sales-heatmap-target",
+    "flawedStepIndex": 4,
+    "fallacyType": "texas-sharpshooter",
+    "reason": "先观察热图再手绘恰好包围密集订单的区域，事后把它称作“事前确定的黄金街区”并宣称证明了选址规律，是典型的先打枪后画靶。"
+  }
+]

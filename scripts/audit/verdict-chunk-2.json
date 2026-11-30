@@ -1,0 +1,50 @@
+[
+  {
+    "caseId": "fiction-standing-bridges",
+    "flawedStepIndex": 4,
+    "fallacyType": "survivorship-bias",
+    "reason": "仅以仍在服役的桥梁（幸存者）的损伤较轻，就推断全部原始桥梁都耐久，忽略了因严重损伤被拆除而未入档的桥梁。"
+  },
+  {
+    "caseId": "fiction-aquarium-arrivals",
+    "flawedStepIndex": 5,
+    "fallacyType": "survivorship-bias",
+    "reason": "只观察抵达后仍存活且活跃的鱼并比较摄食恢复，就断言甲包装对所有出发鱼苗更安全，忽略了途中死亡或被隔离的个体。"
+  },
+  {
+    "caseId": "fiction-regression-force",
+    "flawedStepIndex": 3,
+    "fallacyType": "reification",
+    "reason": "把向均值回归这一统计抽象规律实体化为一种能主动压低高分的实际力量（统计回拉力）。"
+  },
+  {
+    "caseId": "fiction-index-gravity",
+    "flawedStepIndex": 4,
+    "fallacyType": "reification",
+    "reason": "把加权平均得到的可视化指标重心当成能产生吸引力、推动居民迁徙的真实实体。"
+  },
+  {
+    "caseId": "fiction-correlation-field",
+    "flawedStepIndex": 4,
+    "fallacyType": "reification",
+    "reason": "把描述空间分布的关联系数这一统计量当成真实存在的物理场，认为它像引力一样把颗粒拉到一起。"
+  },
+  {
+    "caseId": "fiction-standard-deviation-spring",
+    "flawedStepIndex": 3,
+    "fallacyType": "reification",
+    "reason": "把描述成绩离散程度的标准差当成能产生恢复力、把学生拉回均值的弹簧实体。"
+  },
+  {
+    "caseId": "fiction-shoeprint-match",
+    "flawedStepIndex": 3,
+    "fallacyType": "prosecutor",
+    "reason": "把随机无关人员拥有同款鞋的概率（P(证据|无罪) 五千分之一）直接当成嫌疑人无罪的概率，得出有罪概率 99.98%。"
+  },
+  {
+    "caseId": "fiction-email-coincidence",
+    "flawedStepIndex": 4,
+    "fallacyType": "prosecutor",
+    "reason": "把随机无关用户使用同名邮箱的概率（十万分之一）直接当成林某被误认的概率，混淆了条件概率的方向。"
+  }
+]

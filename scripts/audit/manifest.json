@@ -1,0 +1,286 @@
+{
+  "generatedAt": "2026-11-30T04:03:03.446Z",
+  "total": 40,
+  "items": [
+    {
+      "caseId": "fiction-library-sleep-poll",
+      "contentHash": "9e205be8bb59aa4419a252a7c90bfbbaacc75f13cdf52c1d4d69f72c23229c04",
+      "originalFlawedStepId": "fiction-library-sleep-poll-s2",
+      "originalFallacyType": "sampling-bias",
+      "chunkNo": 1
+    },
+    {
+      "caseId": "fiction-clinic-return-survey",
+      "contentHash": "4420d4fc3fb704d07e1b4e311a5bec735823bff5b59179d4ab0f329845544cb1",
+      "originalFlawedStepId": "fiction-clinic-return-survey-s2",
+      "originalFallacyType": "sampling-bias",
+      "chunkNo": 1
+    },
+    {
+      "caseId": "fiction-sports-club-fitness",
+      "contentHash": "7b959c23d1b26051caf6fe1fd4bc0f4875c2ec9fd17f06981f8b15b8b9241470",
+      "originalFlawedStepId": "fiction-sports-club-fitness-s2",
+      "originalFallacyType": "sampling-bias",
+      "chunkNo": 1
+    },
+    {
+      "caseId": "fiction-owners-group-recycling",
+      "contentHash": "c38e8d0174b3237816303a59dd30cd836bdeb12b42ecf5030e406f2b43cc8369",
+      "originalFlawedStepId": "fiction-owners-group-recycling-s2",
+      "originalFallacyType": "sampling-bias",
+      "chunkNo": 1
+    },
+    {
+      "caseId": "fiction-day-shift-breakdowns",
+      "contentHash": "1d96a0ad249d1a2027da6f2870770726cfcbe695edb99c8441430db6aab320c8",
+      "originalFlawedStepId": "fiction-day-shift-breakdowns-s2",
+      "originalFallacyType": "sampling-bias",
+      "chunkNo": 1
+    },
+    {
+      "caseId": "fiction-incubator-graduates",
+      "contentHash": "9bfc8fdf55a4bd5eccf7104501e21ab5ad4ee3d88b7420392de6a8556e7067f9",
+      "originalFlawedStepId": "fiction-incubator-graduates-s3",
+      "originalFallacyType": "survivorship-bias",
+      "chunkNo": 1
+    },
+    {
+      "caseId": "fiction-orchard-frost-survivors",
+      "contentHash": "58cbcda8824cfef64c723a7402a601ce3e334f8860c24332facfa4e13db933ca",
+      "originalFlawedStepId": "fiction-orchard-frost-survivors-s4",
+      "originalFallacyType": "survivorship-bias",
+      "chunkNo": 1
+    },
+    {
+      "caseId": "fiction-course-completers",
+      "contentHash": "6522aa7dc2f32899236527b84a5e5cb59f092a084e369874c5476284cea59e1b",
+      "originalFlawedStepId": "fiction-course-completers-s3",
+      "originalFallacyType": "survivorship-bias",
+      "chunkNo": 1
+    },
+    {
+      "caseId": "fiction-standing-bridges",
+      "contentHash": "5f1e36363519ccc48019b03b9224733510437ef17fde8e518b7ead829cde9142",
+      "originalFlawedStepId": "fiction-standing-bridges-s4",
+      "originalFallacyType": "survivorship-bias",
+      "chunkNo": 2
+    },
+    {
+      "caseId": "fiction-aquarium-arrivals",
+      "contentHash": "5a141bb592b60bb550fdcbc44d163182bf98be7f768b36fd06ce7cc8f550a3f8",
+      "originalFlawedStepId": "fiction-aquarium-arrivals-s5",
+      "originalFallacyType": "survivorship-bias",
+      "chunkNo": 2
+    },
+    {
+      "caseId": "fiction-regression-force",
+      "contentHash": "502820411bca116821ea571c9a4dc3536812b61cd5ff24cbdce65f6b79860d44",
+      "originalFlawedStepId": "fiction-regression-force-s3",
+      "originalFallacyType": "reification",
+      "chunkNo": 2
+    },
+    {
+      "caseId": "fiction-index-gravity",
+      "contentHash": "2f4e4839fc2b1ad94c972119ce79bbdb0c76b7ea739de366cfda7b164aae2841",
+      "originalFlawedStepId": "fiction-index-gravity-s4",
+      "originalFallacyType": "reification",
+      "chunkNo": 2
+    },
+    {
+      "caseId": "fiction-correlation-field",
+      "contentHash": "7e8503431ad72f78b87d847445f9cad92c225720a1e553020bb22891b0ff90cf",
+      "originalFlawedStepId": "fiction-correlation-field-s4",
+      "originalFallacyType": "reification",
+      "chunkNo": 2
+    },
+    {
+      "caseId": "fiction-standard-deviation-spring",
+      "contentHash": "fe4e1eba493267d80098620de0388b4435de79d9866a950bed41a097a1f3473d",
+      "originalFlawedStepId": "fiction-standard-deviation-spring-s3",
+      "originalFallacyType": "reification",
+      "chunkNo": 2
+    },
+    {
+      "caseId": "fiction-shoeprint-match",
+      "contentHash": "76a55acba6738efb2d6081b33cc344b5191036ea33c90fed166beb6039b35bae",
+      "originalFlawedStepId": "fiction-shoeprint-match-s3",
+      "originalFallacyType": "prosecutor",
+      "chunkNo": 2
+    },
+    {
+      "caseId": "fiction-email-coincidence",
+      "contentHash": "7873e3dbce2082765b966acf94e274ec8a7b0764780582c38164cbce8dd33cca",
+      "originalFlawedStepId": "fiction-email-coincidence-s4",
+      "originalFallacyType": "prosecutor",
+      "chunkNo": 2
+    },
+    {
+      "caseId": "fiction-reagent-contamination",
+      "contentHash": "d320dbe202501f0692042eb4b5fe1055ea12c032f5346cba5fe5b6f984fdd7e3",
+      "originalFlawedStepId": "fiction-reagent-contamination-s4",
+      "originalFallacyType": "prosecutor",
+      "chunkNo": 3
+    },
+    {
+      "caseId": "fiction-handwriting-author",
+      "contentHash": "e390242ad9ac241dea5a811ade02152b3dcff9035605eaafc7599889a0318221",
+      "originalFlawedStepId": "fiction-handwriting-author-s5",
+      "originalFallacyType": "prosecutor",
+      "chunkNo": 3
+    },
+    {
+      "caseId": "fiction-drink-many-flavors",
+      "contentHash": "1b5978d1ba6b257df29dc686c1596e576c19784595202299b043391932e20bf3",
+      "originalFlawedStepId": "fiction-drink-many-flavors-s3",
+      "originalFallacyType": "multiple-testing",
+      "chunkNo": 3
+    },
+    {
+      "caseId": "fiction-platform-eighteen-metrics",
+      "contentHash": "ff2574509238bf852ecaa30f067e73d3e32a8f318c2f9a59aee863959c0d1118",
+      "originalFlawedStepId": "fiction-platform-eighteen-metrics-s4",
+      "originalFallacyType": "multiple-testing",
+      "chunkNo": 3
+    },
+    {
+      "caseId": "fiction-plant-nutrient-grid",
+      "contentHash": "1620037b77e8a3fd1434751567209b43bd25214caab09249cbda1ed70cdd3e90",
+      "originalFlawedStepId": "fiction-plant-nutrient-grid-s4",
+      "originalFallacyType": "multiple-testing",
+      "chunkNo": 3
+    },
+    {
+      "caseId": "fiction-sleep-subgroups",
+      "contentHash": "4003962cac099dfedc92a5d873d5aaf7c506931198c28ab65d2d73ea788f01fe",
+      "originalFlawedStepId": "fiction-sleep-subgroups-s5",
+      "originalFallacyType": "multiple-testing",
+      "chunkNo": 3
+    },
+    {
+      "caseId": "fiction-intersection-scan",
+      "contentHash": "1b1d844e1bd2ac3b934a138d1d449cb775f7a6ccbd34fff53f97c36999799c32",
+      "originalFlawedStepId": "fiction-intersection-scan-s3",
+      "originalFallacyType": "multiple-testing",
+      "chunkNo": 3
+    },
+    {
+      "caseId": "fiction-sales-heatmap-target",
+      "contentHash": "31c9979bcc93e691afca2a150641d1d84c137daaf87722c3c005c0e774dee773",
+      "originalFlawedStepId": "fiction-sales-heatmap-target-s4",
+      "originalFallacyType": "texas-sharpshooter",
+      "chunkNo": 3
+    },
+    {
+      "caseId": "fiction-star-pattern",
+      "contentHash": "38a76ccba8363599b4a05db137148fa534f53617551c97d479fc7339750dd838",
+      "originalFlawedStepId": "fiction-star-pattern-s3",
+      "originalFallacyType": "texas-sharpshooter",
+      "chunkNo": 4
+    },
+    {
+      "caseId": "fiction-library-borrowing-cluster",
+      "contentHash": "a18b24e2c7780a84d20fdab85b690bce080e19cf93c630c07df1370664238f1f",
+      "originalFlawedStepId": "fiction-library-borrowing-cluster-s5",
+      "originalFallacyType": "texas-sharpshooter",
+      "chunkNo": 4
+    },
+    {
+      "caseId": "fiction-orchard-peck-cluster",
+      "contentHash": "9f80773f9ccbe0d822b3876c18cfae59604c4d35dc32f6eab43dc1cfbd2f97de",
+      "originalFlawedStepId": "fiction-orchard-peck-cluster-s4",
+      "originalFallacyType": "texas-sharpshooter",
+      "chunkNo": 4
+    },
+    {
+      "caseId": "fiction-green-space-colds",
+      "contentHash": "4e455e0cd912d851715bf41a55a8f12e3e104629acb96112f6f70424656f7e11",
+      "originalFlawedStepId": "fiction-green-space-colds-s3",
+      "originalFallacyType": "hasty-causal-leap",
+      "chunkNo": 4
+    },
+    {
+      "caseId": "fiction-borrowing-grades",
+      "contentHash": "8b4d8a371621076d66533f820ffb53d829fcff6ebb8d0c41f417f19128365af9",
+      "originalFlawedStepId": "fiction-borrowing-grades-s4",
+      "originalFallacyType": "hasty-causal-leap",
+      "chunkNo": 4
+    },
+    {
+      "caseId": "fiction-cafes-patents",
+      "contentHash": "fa341f636bdd7caf4594b6e1caab2e32d24c1d88cd49f7c506bc451370e65d2b",
+      "originalFlawedStepId": "fiction-cafes-patents-s4",
+      "originalFallacyType": "hasty-causal-leap",
+      "chunkNo": 4
+    },
+    {
+      "caseId": "fiction-bike-lane-revenue",
+      "contentHash": "f56f3a29a2fb22c510ae30bd26d5f5da77c0d21fa85af4fa9ddb7481e16237e7",
+      "originalFlawedStepId": "fiction-bike-lane-revenue-s5",
+      "originalFallacyType": "hasty-causal-leap",
+      "chunkNo": 4
+    },
+    {
+      "caseId": "fiction-meditation-sleep",
+      "contentHash": "4db1cc7c6042f1ff349249b701f3b43fec04b50dda45ab44461662654d62080e",
+      "originalFlawedStepId": "fiction-meditation-sleep-s3",
+      "originalFallacyType": "hasty-causal-leap",
+      "chunkNo": 4
+    },
+    {
+      "caseId": "fiction-drone-defect-alarm",
+      "contentHash": "7e8df51ccb92a1f866c474abe8542dffc1154fff594fb6ca1c5047e82114c7d3",
+      "originalFlawedStepId": "fiction-drone-defect-alarm-s4",
+      "originalFallacyType": "base-rate-neglect",
+      "chunkNo": 5
+    },
+    {
+      "caseId": "fiction-rare-allergy-test",
+      "contentHash": "9e8bc8f1ab08130ef61dcc27b5f58edcdbb6c95a29771f77af7267040f68a2f4",
+      "originalFlawedStepId": "fiction-rare-allergy-test-s3",
+      "originalFallacyType": "base-rate-neglect",
+      "chunkNo": 5
+    },
+    {
+      "caseId": "fiction-counterfeit-detector",
+      "contentHash": "7ef0ab2b1586e92ec5ad102896e2524ed4e1ed38596e3c02bb6eb164fc6c593a",
+      "originalFlawedStepId": "fiction-counterfeit-detector-s5",
+      "originalFallacyType": "base-rate-neglect",
+      "chunkNo": 5
+    },
+    {
+      "caseId": "fiction-fire-sensor-base-rate",
+      "contentHash": "753260ca5243265c5d5531451bd104b05924940ceee81c75c017d326d0bcfdf5",
+      "originalFlawedStepId": "fiction-fire-sensor-base-rate-s5",
+      "originalFallacyType": "base-rate-neglect",
+      "chunkNo": 5
+    },
+    {
+      "caseId": "fiction-material-no-corrosion",
+      "contentHash": "bb8a8b326f25530344b7d3f70a28b8bfb55d59812edbab08a6e075776c884771",
+      "originalFlawedStepId": "fiction-material-no-corrosion-s2",
+      "originalFallacyType": "ignorance",
+      "chunkNo": 5
+    },
+    {
+      "caseId": "fiction-herbal-null-result",
+      "contentHash": "20a19cd8660cd1c2cc7e5a7118460e7d6bab2fbe79652ee1165ed24aeffdb487",
+      "originalFlawedStepId": "fiction-herbal-null-result-s3",
+      "originalFallacyType": "ignorance",
+      "chunkNo": 5
+    },
+    {
+      "caseId": "fiction-archaeology-no-tools",
+      "contentHash": "a5a4e9f3f3b32ba1fa92cdb4c87a295978cd534e02050918ba7fd1d6fabe8fe3",
+      "originalFlawedStepId": "fiction-archaeology-no-tools-s5",
+      "originalFallacyType": "ignorance",
+      "chunkNo": 5
+    },
+    {
+      "caseId": "fiction-fuzzing-safe-software",
+      "contentHash": "d3bcf23563a9dacefb0435dd8ddc0fd3260ffb8e8be454e9b09666753c343a5f",
+      "originalFlawedStepId": "fiction-fuzzing-safe-software-s5",
+      "originalFallacyType": "ignorance",
+      "chunkNo": 5
+    }
+  ]
+}

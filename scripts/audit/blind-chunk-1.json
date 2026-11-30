@@ -1,0 +1,539 @@
+{
+  "chunkNo": 1,
+  "vocabulary": [
+    {
+      "id": "sampling-bias",
+      "label": "抽样偏差"
+    },
+    {
+      "id": "survivorship-bias",
+      "label": "幸存者偏差"
+    },
+    {
+      "id": "reification",
+      "label": "实体化谬误"
+    },
+    {
+      "id": "prosecutor",
+      "label": "检察官谬误"
+    },
+    {
+      "id": "multiple-testing",
+      "label": "多重检验未校正"
+    },
+    {
+      "id": "texas-sharpshooter",
+      "label": "选择性报告 (德州神枪手)"
+    },
+    {
+      "id": "hasty-causal-leap",
+      "label": "因果过度推断"
+    },
+    {
+      "id": "base-rate-neglect",
+      "label": "基准率忽视"
+    },
+    {
+      "id": "ignorance",
+      "label": "诉诸无知"
+    }
+  ],
+  "instructions": "你是一名独立审题人。你只看到题目的公开内容（背景、推理步骤、证据卡），看不到答案、错误步骤标记、谬误类型或解析。\n对每道题，判断推理链中恰好哪一步存在关键推理错误，并从给定谬误词汇表中选择最匹配的一个谬误类型。\n若某一步是正确的数据/事实陈述，不要选它；只选唯一的关键错误步骤。\n输出严格 JSON 数组，每个元素：{ caseId, flawedStepIndex (1 起的整数), fallacyType (词汇表 id), reason (一句话) }。\n不要输出答案之外的解释，不要修改题目。",
+  "cases": [
+    {
+      "caseId": "fiction-library-sleep-poll",
+      "contentHash": "9e205be8bb59aa4419a252a7c90bfbbaacc75f13cdf52c1d4d69f72c23229c04",
+      "question": {
+        "id": "fiction-library-sleep-poll",
+        "title": "深夜图书馆里的睡眠调查",
+        "subtitle": "一份便利问卷能代表全校学生吗",
+        "subject": "教育学",
+        "difficulty": "简单",
+        "background": "澄川大学学生事务组想估计全校学生的平均睡眠时长，委托学习平台在校园内开展匿名问卷。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】事务组把目标总体定义为该校全体在读学生，并希望了解不同作息学生的睡眠情况。"
+          },
+          {
+            "index": 2,
+            "kind": "assumption",
+            "text": "【虚构练习】事务组在调查前就认定，只要问卷总数达到上千份，这些回答者就足以代表全校所有学生。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】调查员连续一周只在晚上十一点后的图书馆出口邀请学生填写问卷，共回收 1200 份。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】事务组根据问卷均值安排全校作息指导，没有补充调查宿舍、校外住宿或早睡学生。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-library-sleep-poll-ev1",
+            "type": "table",
+            "label": "调查实施记录",
+            "preview": "时间、地点与回收数量",
+            "content": [
+              "地点仅为深夜图书馆出口",
+              "调查时段为连续七天 23:00 后",
+              "自愿填写者共 1200 人"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-library-sleep-poll-ev2",
+            "type": "table",
+            "label": "目标与样本对照",
+            "preview": "想估计谁，实际问到了谁",
+            "content": [
+              "目标总体：全体在读学生",
+              "未覆盖：当晚不在图书馆者",
+              "未覆盖：不愿填写问卷者"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-clinic-return-survey",
+      "contentHash": "4420d4fc3fb704d07e1b4e311a5bec735823bff5b59179d4ab0f329845544cb1",
+      "question": {
+        "id": "fiction-clinic-return-survey",
+        "title": "复诊患者给出的满分服务",
+        "subtitle": "满意度调查遗漏了哪些人",
+        "subject": "医学",
+        "difficulty": "中等",
+        "background": "岚桥诊所希望评价首次就诊患者的整体服务体验，在季度报告中使用了一份自愿填写的满意度表。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】诊所在本季度服务过首次就诊患者，也服务过来复诊的旧患者。"
+          },
+          {
+            "index": 2,
+            "kind": "assumption",
+            "text": "【虚构练习】报告组事先假定，只要取药窗口回收的问卷足够多，得到的满意比例就能代表全部首次就诊患者。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】问卷只放在复诊取药窗口，完成取药的患者可自行扫码填写，最终 96% 的作答者给出满意评价。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】管理层决定不再追踪首次就诊后未返回的人群，并把该比例作为下一年度基准。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-clinic-return-survey-ev1",
+            "type": "table",
+            "label": "问卷投放方式",
+            "preview": "取药窗口的自愿问卷",
+            "content": [
+              "投放点：复诊取药窗口",
+              "填写方式：患者自愿扫码",
+              "统计对象：实际完成问卷者"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-clinic-return-survey-ev2",
+            "type": "table",
+            "label": "体验调查目标",
+            "preview": "季度报告拟回答的问题",
+            "content": [
+              "目标：首次就诊者的整体体验",
+              "未记录：未再返回者的体验",
+              "未区分：首诊与复诊作答者"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-sports-club-fitness",
+      "contentHash": "7b959c23d1b26051caf6fe1fd4bc0f4875c2ec9fd17f06981f8b15b8b9241470",
+      "question": {
+        "id": "fiction-sports-club-fitness",
+        "title": "社团名册上的全校体能",
+        "subtitle": "随机抽取是否一定具有代表性",
+        "subject": "体育科学",
+        "difficulty": "较难",
+        "background": "启明中学准备估计全体学生的耐力水平，研究助理设计了一个看似随机的抽测方案。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】学校登记了全体学生名册，也维护着篮球、田径和游泳三个课外体育社团的成员名册。"
+          },
+          {
+            "index": 2,
+            "kind": "assumption",
+            "text": "【虚构练习】助理在抽测前就认定，只要在社团名册内使用随机数抽取，得到的均值就能无偏估计全校学生水平。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】助理从三个体育社团名册中随机抽取 300 人，每个人都完成了同一项耐力测试。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】测试记录完整，300 人的均值高于学校上一年度社团内部测试均值。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】学校据此增加体育社团的招生预算，没有另外抽取非社团学生做对照。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-sports-club-fitness-ev1",
+            "type": "table",
+            "label": "抽测程序",
+            "preview": "随机数用于哪个名册",
+            "content": [
+              "抽样框：三个体育社团成员",
+              "方法：名册内随机抽取 300 人",
+              "完成率：全部完成测试"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-sports-club-fitness-ev2",
+            "type": "table",
+            "label": "校内名册覆盖",
+            "preview": "不同名册包含的对象",
+            "content": [
+              "全校名册：所有在读学生",
+              "社团名册：自愿参加体育社团者",
+              "两份名册并不重合"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-owners-group-recycling",
+      "contentHash": "c38e8d0174b3237816303a59dd30cd836bdeb12b42ecf5030e406f2b43cc8369",
+      "question": {
+        "id": "fiction-owners-group-recycling",
+        "title": "业主群里的垃圾分类支持率",
+        "subtitle": "高回应率之外的沉默人群",
+        "subject": "社会学",
+        "difficulty": "中等",
+        "background": "禾风里社区准备评估一项垃圾分类方案，调研团队通过线上渠道收集居民意见。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】社区住户包括业主、租户和短期合住者，方案需要面向所有实际居住者评估。"
+          },
+          {
+            "index": 2,
+            "kind": "assumption",
+            "text": "【虚构练习】调研团队事先假定，只要业主群里的回收量足够大，线上意见就能代表全部实际居住者。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】团队只在业主即时通讯群发布问卷，三小时内收到 800 份回答，其中 82% 支持方案。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】团队把未入群者、租户和未作答者统一视为没有额外意见，不再安排线下调查。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-owners-group-recycling-ev1",
+            "type": "table",
+            "label": "线上回收概况",
+            "preview": "一个渠道形成的 800 份回答",
+            "content": [
+              "唯一渠道：业主通讯群",
+              "回收数量：800 份",
+              "表面支持率：82%"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-owners-group-recycling-ev2",
+            "type": "table",
+            "label": "居住者构成",
+            "preview": "方案涉及的不同群体",
+            "content": [
+              "登记业主",
+              "租户与短期合住者",
+              "不在群内或未作答的居民"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-day-shift-breakdowns",
+      "contentHash": "1d96a0ad249d1a2027da6f2870770726cfcbe695edb99c8441430db6aab320c8",
+      "question": {
+        "id": "fiction-day-shift-breakdowns",
+        "title": "只记录白班的设备故障率",
+        "subtitle": "时间窗口也是一种抽样设计",
+        "subject": "工程学",
+        "difficulty": "困难",
+        "background": "远岫工厂要估计一款包装机全天候运行时的故障频率，维护组整理了自动报警日志。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】设备分为白班与夜班连续运行，两个班次的负载、环境温度和维护安排并不完全相同。"
+          },
+          {
+            "index": 2,
+            "kind": "assumption",
+            "text": "【虚构练习】工程师在抽样前认定，只要在白班日志中随机抽取足够天数，结果就能代表所有班次，夜班差异会在长期平均中自动消失。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】维护组只导出了白班日志，并随机选取其中 60 天计算每日故障次数。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】白班样本显示故障集中在午后高负载时段，夜班日志尚未进入分析。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】工厂据此统一调整两个班次的报警阈值和维护频率。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-day-shift-breakdowns-ev1",
+            "type": "table",
+            "label": "日志抽取规则",
+            "preview": "随机抽取发生在白班内部",
+            "content": [
+              "原始数据：白班与夜班日志",
+              "本次导出：仅白班",
+              "样本：随机选取 60 个白班"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-day-shift-breakdowns-ev2",
+            "type": "table",
+            "label": "运行条件记录",
+            "preview": "两个班次的已知差异",
+            "content": [
+              "负载曲线不同",
+              "环境温度不同",
+              "维护时间不同"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-incubator-graduates",
+      "contentHash": "9bfc8fdf55a4bd5eccf7104501e21ab5ad4ee3d88b7420392de6a8556e7067f9",
+      "question": {
+        "id": "fiction-incubator-graduates",
+        "title": "毕业项目总结出的创业公式",
+        "subtitle": "退出项目没有出现在访谈名单里",
+        "subject": "经济学",
+        "difficulty": "简单",
+        "background": "星港创业孵化器希望总结初创项目获得首轮融资的关键因素，委托顾问研究历年项目。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】孵化器每年接收多个项目，有些完成孵化并继续经营，有些中途退出或停止。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】顾问只访谈了仍在经营且顺利毕业的项目，整理出它们共同的作息、定价与路演习惯。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】顾问据此认定，只要新项目复制这些习惯，就能提高获得融资的机会。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】孵化器把这份共同习惯清单列为所有新项目的执行规范。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-incubator-graduates-ev1",
+            "type": "table",
+            "label": "访谈样本",
+            "preview": "名单来自仍在经营的毕业项目",
+            "content": [
+              "纳入：顺利毕业且继续经营",
+              "未纳入：中途退出项目",
+              "未纳入：停止经营项目"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-incubator-graduates-ev2",
+            "type": "table",
+            "label": "习惯清单",
+            "preview": "被整理出的共同特征",
+            "content": [
+              "固定作息安排",
+              "相似定价方式",
+              "相同路演节奏"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-orchard-frost-survivors",
+      "contentHash": "58cbcda8824cfef64c723a7402a601ce3e334f8860c24332facfa4e13db933ca",
+      "question": {
+        "id": "fiction-orchard-frost-survivors",
+        "title": "霜冻后果园里的耐寒冠军",
+        "subtitle": "留下的果树能说明全部苗木吗",
+        "subject": "农学",
+        "difficulty": "中等",
+        "background": "青岑试验站比较两种虚构果树的抗寒管理方案，经历一次强霜冻后开展复盘。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】试验站在同一片果园栽种了全部苗木，并分别记录两套覆盖保温方案。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】霜冻后，技术员只测量仍存活且能结果的树，发现甲方案存活树的果实损伤较轻。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】记录表没有纳入已经冻死或被移除的苗木，也没有比较两组存活比例。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】技术员由此推断，甲方案对全部栽种苗木的防冻效果都优于乙方案。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】试验站准备在下一年度全面采用甲方案。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-orchard-frost-survivors-ev1",
+            "type": "table",
+            "label": "霜冻后测量表",
+            "preview": "只含仍能结果的树",
+            "content": [
+              "指标：存活树果实损伤",
+              "缺失：冻死苗木",
+              "缺失：被移除苗木"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-orchard-frost-survivors-ev2",
+            "type": "table",
+            "label": "方案比较所需记录",
+            "preview": "完整复盘需要哪些信息",
+            "content": [
+              "各组最初栽种数量",
+              "各组存活与结果数量",
+              "存活树的果实损伤"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-course-completers",
+      "contentHash": "6522aa7dc2f32899236527b84a5e5cb59f092a084e369874c5476284cea59e1b",
+      "question": {
+        "id": "fiction-course-completers",
+        "title": "结课学霸的学习经验帖",
+        "subtitle": "高分完成者之外的学习轨迹",
+        "subject": "教育学",
+        "difficulty": "中等",
+        "background": "栖云在线学院想改进一门编程课，课程团队收集学员经验以判断现有节奏是否合适。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】课程注册者包含完成全部单元的人，也包括中途停学、转班和未通过测验的人。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】团队只邀请结课且成绩在前 20% 的学员撰写经验，发现他们普遍能适应每日三小时的学习节奏。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】团队据此判断，每日三小时的节奏适合全部注册学员，不会促使学员退出。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】学院把该节奏设为统一要求，并取消对中途停学原因的追加访谈。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-course-completers-ev1",
+            "type": "table",
+            "label": "经验作者筛选",
+            "preview": "作者已经通过两道筛选",
+            "content": [
+              "条件一：完成全部课程",
+              "条件二：成绩位于前 20%",
+              "未邀请：停学与未通过者"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-course-completers-ev2",
+            "type": "table",
+            "label": "注册学员去向",
+            "preview": "完整课程队列包含不同结果",
+            "content": [
+              "结课且高分",
+              "结课但成绩一般",
+              "停学、转班或未通过"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    }
+  ]
+}

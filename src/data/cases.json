@@ -1,0 +1,668 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-11-30",
+  "cases": [
+    {
+      "id": "literary-digest-1936",
+      "type": "history",
+      "hall": "statistics-hall",
+      "title": "《文学文摘》1936 年总统大选民调",
+      "subtitle": "1936 年大选前的一次大规模民调",
+      "difficulty": "中等",
+      "background": "1936 年美国总统大选，民主党总统富兰克林·罗斯福（Franklin D. Roosevelt）竞选连任，共和党对手是堪萨斯州州长阿尔夫·兰登（Alf Landon）。《文学文摘》（The Literary Digest）是当时美国最有影响力的杂志之一，此前已多次成功预测总统选举。1936 年大选前，该刊投入大量资源做了一次大规模民意调查。以下**步骤序列为训练设计的模拟论证**：史实部分来自原文和可查历史记录，但步骤顺序是从教学角度重构的，步骤中的判断性表述也是教学设定的模拟推理，不代表真实历史中某个人的原话或决策过程。",
+      "steps": [
+        {
+          "id": "ld-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": ["ld-ev1"],
+          "text": "【模拟论证】1936 年大选前，《文学文摘》此前已多次成功预测总统选举，这次再次开展大规模民意调查。"
+        },
+        {
+          "id": "ld-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": ["ld-ev2"],
+          "text": "【模拟论证】这次调查的抽样框来自汽车登记簿、电话簿、俱乐部会员名单和杂志订阅者名单，合并后得到一个庞大的名单库。"
+        },
+        {
+          "id": "ld-s3",
+          "index": 3,
+          "kind": "assumption",
+          "evidenceIds": ["ld-ev2", "ld-ev3"],
+          "text": "【模拟论证】本题设定编辑委员会认为：只要样本量足够大，抽样框的偏差就会被大数定律平均掉。",
+          "isFlawed": true
+        },
+        {
+          "id": "ld-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": ["ld-ev1"],
+          "text": "【模拟论证】他们从这个名单库寄出了大量模拟选票问卷，其中一部分被寄回。在寄回的问卷中，支持 Landon 的比例明显高于支持 Roosevelt 的比例。"
+        },
+        {
+          "id": "ld-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": ["ld-ev1"],
+          "text": "【模拟论证】《文学文摘》随后在杂志上公布预测：Landon 将赢得大选。"
+        }
+      ],
+      "flawedStepId": "ld-s3",
+      "fallacyType": "sampling-bias",
+      "whyConvincing": "「样本量足够大就能代表总体」这个直觉看似有数学定理支持；在本题的模拟论证中，它被设为编辑委员会的判断依据（虚构设定，非史料）。大数定律描述符合其条件的随机变量序列的收敛，并不保证任意大样本对目标总体无偏。即使采用随机抽取，如果抽样框覆盖不全或不同群体的回应概率不同，最终回应样本仍可能产生系统性偏差。《文学文摘》的名单来源（电话簿、车主名册、俱乐部与订户名单）在 1936 年更偏向拥有电话、汽车和订阅习惯的较富裕人群；愿意寄回模拟选票的人也可能与普通选民不同。这两类偏差各自贡献多少、抽样框是否为主因，历史与统计学文献仍有争论（Lusinchi 2012 就对「车主与电话用户」这一传统解释提出了质疑），但「大样本自动消除偏差」这一模拟判断本身不成立。",
+      "whatReallyHappened": "选举结果在当年 11 月揭晓，实际结果与民调预测方向相反：罗斯福获胜，兰登落败。这次预测失败成为该刊历史上被广泛讨论的事件；杂志之后的经营与停刊细节不在本题所列来源范围内，故不展开。同一选举中，乔治·盖洛普的较小规模调查正确预测了罗斯福胜选。",
+      "correction": "本题的教学结论是：**样本量不能替代抽样设计**。评估民调时，需要分别检查目标总体、抽样框覆盖、抽取方式和无回答机制；随机抽取也不能自动修复覆盖不全或差异性无回答。大数定律不意味着任意大样本都会收敛到目标总体特征。事后复盘还需要区分抽样框偏差与无回答偏差的相对贡献，不宜简单断言「就是因为只问了有钱人」。",
+      "evidence": [
+        {
+          "id": "ld-ev1",
+          "label": "1936 年民调的基本事实",
+          "type": "timeline",
+          "preview": "可查的事件性背景",
+          "content": [
+            "1936 年美国总统大选：Roosevelt（民主党）vs Landon（共和党）",
+            "《文学文摘》此前多次正确预测大选",
+            "1936 年投入大量资源做民调",
+            "从汽车登记簿、电话簿等名单框中抽取",
+            "寄出大量问卷，相当一部分被寄回",
+            "返回问卷显示 Landon 领先",
+            "杂志以头版公布 Landon 将获胜"
+          ],
+          "note": "以上每一条都是可查的事件性事实，不涉及具体数字。"
+        },
+        {
+          "id": "ld-ev2",
+          "label": "抽样框的构成",
+          "type": "table",
+          "preview": "名单来源（常见历史描述）",
+          "content": [
+            "汽车登记簿上的车主",
+            "电话簿上的电话号码所有者",
+            "各类俱乐部会员名单",
+            "《文学文摘》自身的订阅者",
+            "合并以上来源形成抽样框"
+          ],
+          "note": "具体名单构成在不同文献中的列举略有差异，以上是较常见的描述。"
+        },
+        {
+          "id": "ld-ev3",
+          "label": "1936 年的通讯与消费条件",
+          "type": "table",
+          "preview": "民调进行时的社会背景",
+          "content": [
+            "1936 年仍处于大萧条后的恢复期",
+            "电话与汽车在低收入和农村家庭中并不普遍",
+            "电话号码簿只收录拥有电话的家庭",
+            "车主名册只收录拥有汽车的家庭"
+          ],
+          "note": "以上为一般社会背景描述，不涉及具体统计数字。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "“President” Landon and the 1936 Literary Digest Poll: Were Automobile and Telephone Owners to Blame?",
+          "author": "Dominic Lusinchi",
+          "org": "Social Science History, 36(1), 23–54, 2012",
+          "url": "https://doi.org/10.1017/S014555320001035X"
+        },
+        {
+          "title": "Why Do Polls Fail? The Case of Four US Presidential Elections, Brexit, and Two India General Elections",
+          "author": "Andreas N. Philippou",
+          "org": "arXiv:2107.14166v6, 2021",
+          "url": "https://arxiv.org/abs/2107.14166"
+        }
+      ],
+      "hints": [
+        "先区分两件事：样本有多大，以及样本从哪里来。",
+        "问自己：谁更可能出现在电话簿、车主名册和订阅名单里？谁更可能寄回问卷？",
+        "错误步骤把「样本量足够大」当成了「偏差会被自动消除」的保证。"
+      ],
+      "protectedTerms": ["抽样偏差", "大样本自动消除", "样本量不能替代", "偏差被平均掉"]
+    },
+    {
+      "id": "survivor-bias-wwii",
+      "type": "history",
+      "hall": "statistics-hall",
+      "title": "战机防弹：从返航飞机的弹孔中读出什么",
+      "subtitle": "二战期间关于轰炸机脆弱部位的一次统计研究",
+      "difficulty": "中等",
+      "background": "二战期间，美国哥伦比亚大学的统计研究组（SRG）开展作战飞机易损性研究。Abraham Wald 在系列备忘录中讨论了如何依据飞机损伤记录估计各部位的易损性。本题提供一份教学设定的返航飞机检查记录，请检查从记录到加固建议的推理是否充分。**以下步骤序列为训练设计的模拟论证**：史实部分来自 Wald 备忘录和 Mangel & Samaniego 1984 的评论文章，但步骤顺序、方案讨论与加固建议均为教学重构，步骤中的判断性表述同样是教学设定的模拟推理，不代表真实历史中某个人或机构的原话或决策过程。",
+      "steps": [
+        {
+          "id": "sb-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": ["sb-ev1", "sb-ev3"],
+          "text": "【模拟论证】SRG 的研究问题是：飞机各部位被击中后导致损失的概率有多大。装甲会增加重量，因此只能在有限部位加装，需要一份「最值得加固部位」的优先级。"
+        },
+        {
+          "id": "sb-s2",
+          "index": 2,
+          "kind": "background",
+          "evidenceIds": ["sb-ev1"],
+          "text": "【模拟论证】统计组取得一份返航飞机的弹孔检查记录，并把这份记录作为本次分析的数据基础。"
+        },
+        {
+          "id": "sb-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": ["sb-ev2"],
+          "text": "【模拟论证】返航飞机的检查记录显示：机翼、机身等部位的弹孔较多，引擎部位的弹孔较少。统计组要基于这份记录给出加固建议。"
+        },
+        {
+          "id": "sb-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": ["sb-ev2"],
+          "text": "【模拟论证】方案组据此提出装甲方案：**在弹孔密集的机翼和机腹部位加装甲**。这套模拟方案的推理是：弹孔多的部位意味着更容易被击中，所以更需要保护。",
+          "isFlawed": true
+        },
+        {
+          "id": "sb-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": ["sb-ev1"],
+          "text": "【模拟论证】在形成结论之前，复核者被要求检查这套基于返航飞机记录的推理是否成立。"
+        }
+      ],
+      "flawedStepId": "sb-s4",
+      "fallacyType": "survivorship-bias",
+      "whyConvincing": "「弹孔多的部位需要加固」这个推理在日常场景中是常见思路——如果某种汽车的油箱经常出故障，你会想加固油箱。它的问题在于**隐含了一个从未被检验的前提**：「返航飞机的弹孔分布，代表了所有执行过任务的飞机被击中的分布」。这个前提不一定成立：被击落的飞机没有进入样本，而它们的弹孔分布可能与返航飞机有系统性不同。这套模拟方案**默认了手里这份数据已经代表了全部情况**，没有追问「还有哪些飞机没有被记进这张表」。这正是幸存者偏差的典型形态：只分析「活下来的样本」，再据此推断总体。",
+      "whatReallyHappened": "Wald 在 SRG 备忘录中处理的核心困难是：返航飞机只是全部出击飞机的一部分，未返航飞机的损伤分布不可观测。他在这一约束下建立了估计各部位易损性的统计方法，并把缺失数据纳入分析框架。需要区分史实与本题设定：中文与英文通俗读物中流传的「机翼弹孔多、引擎弹孔少」的具体分布图，在本次核查的公开原始材料中未能找到对应出处；Wald 备忘录中出现的数值是用于说明方法的假设数据，并非真实战损统计。本题的检查记录、方案组和加固建议同样属于教学设定，不用于断言某次真实军方改装决策。",
+      "correction": "本题用**幸存者偏差**解释这套模拟推理的问题：数据来自一个经过筛选的群体时，不能直接把它当作目标总体的代表。分析前应问：「哪些对象没有被包含进来？他们和被包含的对象可能有怎样的系统性差异？」同样的检查也适用于存活基金、留下记录的成功者或其他经过筛选后仍可观察的样本。",
+      "evidence": [
+        {
+          "id": "sb-ev1",
+          "label": "任务背景",
+          "type": "timeline",
+          "preview": "可查的事件性背景",
+          "content": [
+            "二战期间，Columbia 大学 SRG 研究飞机易损性",
+            "Wald 撰写八份 SRG 备忘录（1943）",
+            "备忘录讨论依据飞机损伤记录估计易损性的方法",
+            "1980 年由 CNA 重新印刷出版"
+          ],
+          "note": "以上每一条均出自 Mangel & Samaniego (1984) 对该工作的综述。Wald 备忘录原文由 CNA 重印，可公开下载。"
+        },
+        {
+          "id": "sb-ev2",
+          "label": "返航飞机的弹孔记录（教学设定）",
+          "type": "diagram",
+          "preview": "为训练设定的示意分布",
+          "content": [
+            "机翼部位：弹孔较多",
+            "机身部位：弹孔较多",
+            "驾驶舱部位：弹孔较少",
+            "引擎部位：弹孔较少"
+          ],
+          "note": "此分布为教学示意。Wald 备忘录中出现的具体数值是用于说明方法的假设数据，并非真实战损统计；公开可查材料中未找到与流行说法完全对应的原始分布图。"
+        },
+        {
+          "id": "sb-ev3",
+          "label": "装甲的工程约束",
+          "type": "table",
+          "preview": "为什么不能给全机加装甲",
+          "content": [
+            "装甲会显著增加飞机重量",
+            "重量增加会降低速度、航程与载弹量",
+            "因此只能在有限部位加装装甲",
+            "本题要求分析者形成加固部位的优先级"
+          ],
+          "note": "以上为当时航空工程的一般约束，不涉及具体数值。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "A Reprint of “A Method of Estimating Plane Vulnerability Based on Damage of Survivors”",
+          "author": "Abraham Wald",
+          "org": "CNA Research Contribution CRC-0204320000-Final, 1980 (original SRG memoranda, 1943)",
+          "url": "https://www.cna.org/reports/1980/0204320000.pdf"
+        },
+        {
+          "title": "Abraham Wald's Work on Aircraft Survivability",
+          "author": "Marc Mangel, Francisco J. Samaniego",
+          "org": "Journal of the American Statistical Association, 79(386), 259–267, 1984",
+          "url": "https://people.ucsc.edu/~msmangel/Wald.pdf"
+        }
+      ],
+      "hints": [
+        "检查这份返航飞机记录里缺少了哪一类飞机。",
+        "一个部位弹孔少，可能意味着它不容易被击中，也可能意味着中弹后飞机回不来。",
+        "错误步骤把「返航飞机的弹孔分布」当成了「所有飞机的被击中分布」。"
+      ],
+      "protectedTerms": ["幸存者偏差", "缺失样本", "被击落", "未返航", "幸存者"]
+    },
+    {
+      "id": "bem-precognition-2011",
+      "type": "history",
+      "hall": "statistics-hall",
+      "title": "九项预知实验与统计显著",
+      "subtitle": "一篇论文能证明什么",
+      "difficulty": "较难",
+      "background": "2011 年，社会心理学家 Daryl Bem 在《Journal of Personality and Social Psychology》发表九项实验，报告了被解释为「预知」的统计显著结果。论文发表后，统计学家对其实验设计与分析方法展开讨论。以下步骤为训练设计的模拟论证，不代表 Bem 本人的全部论证或某一次具体实验；步骤中的判断性表述为教学设定的模拟推理，不代表 Bem 本人的原话。",
+      "steps": [
+        { "id": "bp-s1", "index": 1, "kind": "background", "evidenceIds": ["bp-ev1"], "text": "【模拟论证】Bem 设计并实施九项实验，每项包含多个指标与多种分析口径。" },
+        { "id": "bp-s2", "index": 2, "kind": "data", "evidenceIds": ["bp-ev1"], "text": "【模拟论证】其中一部分结果达到统计显著，被报告为支持预知效应。" },
+        { "id": "bp-s3", "index": 3, "kind": "assumption", "evidenceIds": ["bp-ev2"], "text": "【模拟论证】假设有研究者作出如下推理：多项实验、多个指标中出现的显著结果可以直接支持预知效应，无需为多次检验或多重分析做校正。", "isFlawed": true },
+        { "id": "bp-s4", "index": 4, "kind": "decision", "evidenceIds": ["bp-ev3"], "text": "【模拟论证】论文发表后，其他研究者尝试按原方法重复其中的关键实验。" },
+        { "id": "bp-s5", "index": 5, "kind": "decision", "evidenceIds": ["bp-ev3"], "text": "【模拟论证】重复实验与原始论文的分析方式成为后续学术讨论的主题。" }
+      ],
+      "flawedStepId": "bp-s3",
+      "fallacyType": "multiple-testing",
+      "whyConvincing": "在一项包含九项实验、多个指标和多种分析口径的研究中，出现一些统计显著结果并不罕见。即使没有真实效应，只要检验次数足够多，也可能有个别结果越过显著阈值。若把其中达到显著的部分直接当作整体证据，而不考虑总共做了多少次检验、是否校正多重比较，显著性就会被高估。",
+      "whatReallyHappened": "Bem 的论文发表后引发广泛方法学争论。Wagenmakers 等人指出，论文中的多项分析需要多重比较校正，部分单侧检验与探索性分析也可能抬高假阳性率。Ritchie、Wiseman 与 French（2012）随后开展三次预注册独立重复，针对 Bem 实验 9 的「回溯性促进回忆」效应；三次重复均未获得显著结果，未能复现原效应。争议的焦点是分析方法与可重复性，而不是对作者动机的指控。",
+      "correction": "评估这类证据时，应要求完整披露所有实验、指标与分析，校正多重比较，区分预先设定的主要结局与事后探索，并进行独立重复。多次检验中出现显著结果，并不自动等于存在稳定效应。",
+      "evidence": [
+        { "id": "bp-ev1", "label": "实验概况", "type": "table", "preview": "论文中的实验与指标", "content": ["九项实验", "每项包含多个指标", "论文报告了部分统计显著结果", "研究发表于 2011 年"], "note": "以上为论文公开信息的概括，不包含全部分析细节。" },
+        { "id": "bp-ev2", "label": "论文中的分析设置", "type": "table", "preview": "Wagenmakers 等人讨论的具体分析", "content": ["实验 1：不同图片类别的分析", "实验 3：反应时转换", "实验 5/6：性别与曝光次数", "论文报告九项实验，并讨论未发表结果"], "note": "以上为 Wagenmakers et al. (2011) 第 426–428 页讨论的分析设置；此处只列事实，不给出批评结论。" },
+        { "id": "bp-ev3", "label": "预注册重复的设计", "type": "table", "preview": "独立重复如何设计", "content": ["独立研究者预先登记研究方案", "按原实验程序收集数据", "预先确定主要结局", "比较原研究与重复研究的结果"], "note": "以上为预注册重复的一般设计说明，不包含重复结果。" }
+      ],
+      "sources": [
+        { "title": "Feeling the Future: Experimental Evidence for Anomalous Retroactive Influences on Cognition and Affect", "author": "Daryl J. Bem", "org": "Journal of Personality and Social Psychology, 100(3), 407–425, 2011", "url": "https://doi.org/10.1037/a0021524" },
+        { "title": "Why Psychologists Must Change the Way They Analyze Their Data: The Case of Psi", "author": "Eric-Jan Wagenmakers, Ruud Wetzels, Denny Borsboom, Han L. J. van der Maas", "org": "Journal of Personality and Social Psychology, 100(3), 426–432, 2011", "url": "https://doi.org/10.1037/a0022790" },
+        { "title": "Failing the Future: Three Unsuccessful Attempts to Replicate Bem's 'Retroactive Facilitation of Recall' Effect", "author": "Stuart J. Ritchie, Richard Wiseman, Christopher C. French", "org": "PLOS ONE, 7(3), e33423, 2012", "url": "https://doi.org/10.1371/journal.pone.0033423" }
+      ],
+      "hints": [
+        "数一数：论文包含多少项实验、多少个指标？",
+        "这些分析是否都经过多重比较校正？",
+        "错误步骤把「多项分析中出现的显著结果」直接当成了整体证据。"
+      ],
+      "protectedTerms": ["选择性报告", "德州神枪手", "texas", "p-hacking", "多重比较", "未能稳定复现", "未能复现", "重复失败", "未显著"]
+    },
+    {
+      "id": "breast-screening-base-rate",
+      "type": "history",
+      "hall": "statistics-hall",
+      "title": "乳腺筛查阳性之后",
+      "subtitle": "如何解读一次阳性结果",
+      "difficulty": "中等",
+      "background": "2007 年，Gigerenzer 等人在《Psychological Science in the Public Interest》系统讨论了医生与公众对健康统计的误解。本题借用乳腺 X 光筛查的情境：一名 50 岁女性收到阳性结果，医生需要判断这个结果意味着什么。以下为训练设计的模拟论证，不对应某一位具体患者或医生；步骤中的判断性表述为教学设定的模拟推理。",
+      "steps": [
+        { "id": "bs-s1", "index": 1, "kind": "background", "evidenceIds": ["bs-ev1"], "text": "【模拟论证】一名 50 岁女性参加常规乳腺 X 光筛查，所在人群的乳腺癌患病率约为 1%。" },
+        { "id": "bs-s2", "index": 2, "kind": "data", "evidenceIds": ["bs-ev1"], "text": "【模拟论证】筛查结果为阳性。检测敏感度约为 90%，每 100 名未患病女性约 9 人呈阳性。" },
+        { "id": "bs-s3", "index": 3, "kind": "assumption", "evidenceIds": ["bs-ev2"], "text": "【模拟论证】医生认为：敏感度是 90%，所以阳性结果意味着约 90% 的概率患癌。", "isFlawed": true },
+        { "id": "bs-s4", "index": 4, "kind": "decision", "evidenceIds": ["bs-ev2"], "text": "【模拟论证】医生据此告诉患者「很可能患癌」，并建议立即进行侵入性检查。" },
+        { "id": "bs-s5", "index": 5, "kind": "decision", "evidenceIds": ["bs-ev3"], "text": "【模拟论证】患者因此接受了进一步检查，并承受了额外的焦虑与侵入性检查风险。" }
+      ],
+      "flawedStepId": "bs-s3",
+      "fallacyType": "base-rate-neglect",
+      "whyConvincing": "90% 的敏感度非常醒目，听起来像是「阳性者中有 90% 患病」。但敏感度描述的是患病者被检出的比例，不是阳性者患病的比例。要回答后者，必须知道在检测前患病的基础概率有多低。当患病率只有 1% 时，绝大多数阳性结果来自数量庞大的未患病者中的假阳性。",
+      "whatReallyHappened": "Gigerenzer 等人的研究显示，医生、患者和记者普遍高估阳性结果的患癌概率；改用自然频率表达（例如「10000 名女性中有多少」）能明显改善理解。该案例是统计沟通研究的教学例子，不是某一次具体误诊的记录。",
+      "correction": "阳性预测值 = P(患病 | 阳性)，需要同时使用患病率、敏感度和假阳性率。以 10000 名女性为例：约 100 人患病，其中 90 人阳性；约 9900 人未患病，其中约 891 人假阳性；阳性者共约 981 人，真正患病者约 90 人，因此阳性预测值约为 9%。",
+      "evidence": [
+        { "id": "bs-ev1", "label": "筛查参数（教学设定）", "type": "table", "preview": "患病率、敏感度与假阳性率", "content": ["人群患病率：每 10000 名女性约 100 人", "敏感度：每 100 名患病女性约 90 人阳性", "假阳性率：每 100 名未患病女性约 9 人阳性", "问题：阳性者实际患癌概率是多少"], "note": "参数取自统计沟通研究的教学示例，不代表任一具体筛查项目的真实性能。" },
+        { "id": "bs-ev2", "label": "10000 人自然频率表", "type": "table", "preview": "把比例换成人头数", "content": ["患病：约 100 人", "未患病：约 9900 人", "每 100 名患病女性约 90 人阳性", "每 100 名未患病女性约 9 人阳性"], "note": "按给定参数换算的示意人数；请自行计算阳性者中的患癌比例。" },
+        { "id": "bs-ev3", "label": "筛查流程", "type": "table", "preview": "筛查阳性之后的常规步骤", "content": ["乳腺 X 光筛查", "阳性结果转诊", "进一步影像检查", "必要时进行活检"], "note": "以上为筛查流程的一般说明，不针对具体患者，也不构成医疗建议。" }
+      ],
+      "sources": [
+        { "title": "Helping Doctors and Patients Make Sense of Health Statistics", "author": "Gerd Gigerenzer, Wolfgang Gaissmaier, Elke Kurz-Milcke, Lisa M. Schwartz, Steven Woloshin", "org": "Psychological Science in the Public Interest, 8(2), 53–96, 2007", "url": "https://doi.org/10.1111/j.1539-6053.2008.00033.x" },
+        { "title": "Simple tools for understanding risks: from innumeracy to insight", "author": "Gerd Gigerenzer, Adrian Edwards", "org": "BMJ, 327(7417), 741–744, 2003", "url": "https://doi.org/10.1136/bmj.327.7417.741" }
+      ],
+      "hints": [
+        "先假设 10000 名女性，再把百分比换成人头数。",
+        "分别计算患病者中的阳性人数，以及未患病者中的假阳性人数。",
+        "错误步骤忽略了 1% 的基准率，把敏感度当成了阳性预测值。"
+      ],
+      "protectedTerms": ["9%", "基准率", "阳性预测值", "高估", "90% 还是 9%"]
+    },
+    {
+      "id": "replication-crisis-2015",
+      "type": "history",
+      "hall": "statistics-hall",
+      "title": "100 项心理学研究的重复实验",
+      "subtitle": "一次大规模重复实验的结果",
+      "difficulty": "较难",
+      "background": "2015 年，Open Science Collaboration 在《Science》发表大规模重复实验：选取 100 项已发表的心理学研究，按原方法重复。本题的步骤序列为训练设计的模拟论证，不代表原研究作者的实际做法；步骤中的判断性表述为教学设定的模拟推理，不代表任何真实研究者的原话；具体统计判断请依据证据卡与推理链。",
+      "steps": [
+        { "id": "rc-s1", "index": 1, "kind": "background", "evidenceIds": ["rc-ev1"], "text": "【模拟论证】某研究团队在一项研究中同时检验多个指标，并按子组分别检验。" },
+        { "id": "rc-s2", "index": 2, "kind": "data", "evidenceIds": ["rc-ev1", "rc-ev2"], "text": "【模拟论证】每项指标与每个子组分别计算检验统计量和 p 值，结果按指标、子组汇总呈现。" },
+        { "id": "rc-s3", "index": 3, "kind": "assumption", "evidenceIds": ["rc-ev2"], "text": "【模拟论证】假设研究者认为：其中达到 p<0.05 的结果可以直接当作真实效应，不需要考虑一共做了多少次检验。", "isFlawed": true },
+        { "id": "rc-s4", "index": 4, "kind": "decision", "evidenceIds": ["rc-ev1"], "text": "【模拟论证】后续独立研究者按原方法重复这些已发表的结果。" },
+        { "id": "rc-s5", "index": 5, "kind": "decision", "evidenceIds": ["rc-ev1"], "text": "【模拟论证】重复结果与原始结果被放在一起比较，用于评估原发现的可重复性。" }
+      ],
+      "flawedStepId": "rc-s3",
+      "fallacyType": "multiple-testing",
+      "whyConvincing": "在一项研究中同时检验多个指标、多个子组时，只要检验次数足够多，出现一些 p<0.05 的结果并不罕见。若把其中达到显著的部分直接当作真实效应，而不考虑总共做了多少次检验、是否校正多重比较，显著性就会被高估。",
+      "whatReallyHappened": "Open Science Collaboration 的汇总结果显示：在 100 项纳入研究的原论文中，97% 报告了显著结果；按原方法重复后，只有 36% 仍达到显著，效应量平均也小于原研究。后续讨论把原因指向发表偏倚、低统计功效、研究者自由度与选择性报告等多种因素。这是对文献整体的汇总描述，不能直接认定某一项原研究的作者做过选择性报告。",
+      "correction": "判断一项发现是否可靠，不能只看一次 p 值。需要预注册研究方案、报告全部检验与效应量、校正多重比较、提高统计功效，并通过独立重复来验证。对于已经发表的文献，应把重复研究结果与原文一起评估。",
+      "evidence": [
+        { "id": "rc-ev1", "label": "重复实验的研究概况", "type": "table", "preview": "100 项研究的重复方式", "content": ["2015 年发表", "纳入 100 项已发表研究", "按原方法重复", "结果在提交后揭晓"], "note": "以上为研究设计概述，具体结果在揭晓后显示。" },
+        { "id": "rc-ev2", "label": "研究中的检验数量", "type": "table", "preview": "同时检验多个指标", "content": ["一项研究可能检验多个指标", "也可能按子组分别检验", "显著性阈值通常设为 0.05", "不同研究包含的检验数量不同"], "note": "以上为多重检验的一般说明，不针对具体论文。" },
+        { "id": "rc-ev3", "label": "重复实验的设计", "type": "table", "preview": "如何重复一项已发表研究", "content": ["按原研究材料与程序重复", "提前确定主要结局", "记录结果是否显著", "比较效应量与原研究"], "note": "以上为重复实验的一般设计，不包含结论。" }
+      ],
+      "sources": [
+        { "title": "Estimating the reproducibility of psychological science", "author": "Open Science Collaboration", "org": "Science, 349(6251), aac4716, 2015", "url": "https://doi.org/10.1126/science.aac4716" },
+        { "title": "Why Most Published Research Findings Are False", "author": "John P. A. Ioannidis", "org": "PLoS Medicine, 2(8), e124, 2005", "url": "https://doi.org/10.1371/journal.pmed.0020124" }
+      ],
+      "hints": [
+        "这项研究一共检验了多少个指标或子组？",
+        "这些检验是否做了多重比较校正？",
+        "错误步骤把多次检验中出现的显著结果直接当成了整体证据。"
+      ],
+      "protectedTerms": ["多重比较", "选择性报告", "p-hacking", "不等于可靠", "97%", "36%"]
+    },
+    {
+      "id": "chocolate-nobel-2012",
+      "type": "history",
+      "hall": "statistics-hall",
+      "title": "巧克力消费与诺贝尔奖",
+      "subtitle": "一项国家层面的观察性研究",
+      "difficulty": "中等",
+      "background": "2012 年，Franz Messerli 在《New England Journal of Medicine》发表一篇短文，报告各国人均巧克力消费量与每千万人诺贝尔奖得主数量之间存在正相关。本题的步骤序列为训练设计的模拟论证，不代表 Messerli 原文的完整论证；步骤中的判断性表述与传播情节为教学设定的模拟推理，未逐条核实具体报道；请依据证据卡判断这条推理链是否成立。",
+      "steps": [
+        { "id": "cn-s1", "index": 1, "kind": "background", "evidenceIds": ["cn-ev1"], "text": "【模拟论证】研究者收集各国人均巧克力消费量与每千万人诺贝尔奖得主数量。" },
+        { "id": "cn-s2", "index": 2, "kind": "data", "evidenceIds": ["cn-ev1"], "text": "【模拟论证】两组数据呈现正相关：巧克力消费较高的国家，诺贝尔奖得主也较多。" },
+        { "id": "cn-s3", "index": 3, "kind": "inference", "evidenceIds": ["cn-ev2"], "text": "【模拟论证】有人据此推断：吃巧克力能提高一个国家的诺贝尔奖产出。", "isFlawed": true },
+        { "id": "cn-s4", "index": 4, "kind": "decision", "evidenceIds": ["cn-ev1"], "text": "【模拟论证】假设这条国家层面的相关被通俗传播为「巧克力让人更聪明」的结论。" },
+        { "id": "cn-s5", "index": 5, "kind": "decision", "evidenceIds": ["cn-ev3"], "text": "【模拟论证】假设部分读者据此把国家层面的相关当成个人层面的饮食建议。" }
+      ],
+      "flawedStepId": "cn-s3",
+      "fallacyType": "hasty-causal-leap",
+      "whyConvincing": "相关性是真实存在的，而且方向符合直觉：巧克力常被联想到认知表现。但国家层面的相关可能由许多第三变量驱动，例如国民收入、教育投入、科研体系规模、气候与贸易历史。巧克力消费高的国家，往往也是科研资源更充足的国家；诺贝尔奖数量还可能受人口、语言和历史积累影响。仅凭相关，无法把差异归因于巧克力。",
+      "whatReallyHappened": "Messerli 的短文刊登在 NEJM 的「Occasional Notes」栏目，报告了各国人均巧克力消费量与每千万人诺贝尔奖得主数量之间的显著正相关（r=0.791）。文章本身明确写道：相关不能证明因果，这些发现只具假设生成性质，需要在未来的前瞻性随机试验中检验。第 4、5 步中的传播与读者反应是本题的教学设定，不代表历史上确有其事的报道。",
+      "correction": "从相关性走向因果，需要排除混淆变量、考虑反向因果与共同原因，并寻找机制证据或随机对照试验。对于国家层面的生态学相关，尤其要警惕「生态谬误」：群体层面的关系不能直接套到个人身上。",
+      "evidence": [
+        { "id": "cn-ev1", "label": "国家层面的相关", "type": "table", "preview": "巧克力消费与诺贝尔奖数量", "content": ["单位：人均巧克力消费量", "单位：每千万人诺贝尔奖得主数", "数据为国家层面汇总", "各国统计口径可能不同"], "note": "数据为文章中的国家层面汇总，不代表个人层面的关系。" },
+        { "id": "cn-ev2", "label": "文章的基本信息", "type": "table", "preview": "发表信息与文章类型", "content": ["发表于 New England Journal of Medicine", "2012 年", "作者：Franz H. Messerli", "文章类型：评论/短文"], "note": "以上为文章元信息，不包含研究结论。" },
+        { "id": "cn-ev3", "label": "诺贝尔奖的统计口径", "type": "table", "preview": "国家层面的汇总方式", "content": ["按国家统计获奖人数", "按人口折算为每千万人", "巧克力消费按人均计算", "两国数据的时间范围可能不同"], "note": "以上为指标口径说明，不代表任何因果解释。" }
+      ],
+      "sources": [
+        { "title": "Chocolate Consumption, Cognitive Function, and Nobel Laureates", "author": "Franz H. Messerli", "org": "New England Journal of Medicine, 367, 1562–1564, 2012", "url": "https://doi.org/10.1056/NEJMon1211064" }
+      ],
+      "hints": [
+        "先问：这两组数据是相关，还是因果？",
+        "哪些第三变量会同时影响巧克力消费和科研产出？",
+        "错误步骤从国家层面的相关直接跳到了「吃巧克力能提高诺奖产出」。"
+      ],
+      "protectedTerms": ["相关不等于因果", "因果吗", "第三变量", "混淆变量"]
+    },
+    {
+      "id": "berkeley-admissions-1973",
+      "type": "history",
+      "hall": "statistics-hall",
+      "title": "1973 年伯克利研究生招生与汇总录取率",
+      "subtitle": "六系子集内，汇总与分系为何给出不同印象",
+      "difficulty": "较难",
+      "background": "1973 年秋季，加州大学伯克利分校研究生院收到 12,763 份完整申请。Bickel、Hammel 与 O'Connell 在 1975 年《Science》论文中报告：全校男性申请者录取率约 44.3%（3,738/8,442），女性约 34.6%（1,494/4,321）。公开教学数据另常使用六个最大院系 A–F 的子集：这六系共 4,526 份申请（男 2,691，女 1,835），男性录取 1,198 人（44.5%），女性录取 557 人（30.4%）。六系子集只是全校 12,763 份申请的一部分；两组百分比分别以对应性别的申请人数为分母（全校男 8,442、女 4,321；六系男 2,691、女 1,835），不能混用。12,763 与 4,526 都是各自数据范围的总申请数，不是百分比的分母。**以下步骤序列为训练设计的模拟论证**：统计数字来自该论文、R 数据集说明与公开教学资料，但步骤顺序、判断性表述与结论演练均为教学重构，不代表当年任何招生委员会成员的原话或真实决策过程。",
+      "steps": [
+        {
+          "id": "bka-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": ["bka-ev1"],
+          "text": "【模拟论证】1973 年秋季，伯克利研究生院全校共有 12,763 份完整申请：男性 8,442 份，女性 4,321 份。这是全校范围的数据。"
+        },
+        {
+          "id": "bka-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": ["bka-ev1"],
+          "text": "【模拟论证】在全校 12,763 份申请的数据范围内，男性申请 8,442 份中录取 3,738 人（44.3%），女性申请 4,321 份中录取 1,494 人（34.6%），两者相差约 9.7 个百分点。这里的百分比分别以对应性别的申请人数为分母；12,763 是男女申请的合计数，不是百分比的分母。"
+        },
+        {
+          "id": "bka-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": ["bka-ev1"],
+          "text": "【模拟论证】有人根据这组全校汇总数字推断：伯克利研究生招生在各个院系都系统性地更愿意录取男性，并据此认定歧视普遍存在。",
+          "isFlawed": true
+        },
+        {
+          "id": "bka-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": ["bka-ev2"],
+          "text": "【模拟论证】公开教学数据常单独列出六个最大院系 A–F 的子集：共 4,526 份申请，只占全校 12,763 份的一部分。在这六系内部，男性 1,198/2,691（44.5%），女性 557/1,835（30.4%）；逐系看，A、B、D、F 四系女性录取率更高，C、E 两系男性更高。注意：44.5% 与 30.4% 的分母分别是六系男性申请 2,691 份与女性申请 1,835 份；4,526 是六系男女申请的合计数，不是百分比的分母。这组数据也不能与全校的 44.3%/34.6% 混作同一总体。"
+        },
+        {
+          "id": "bka-s5",
+          "index": 5,
+          "kind": "data",
+          "evidenceIds": ["bka-ev3"],
+          "text": "【模拟论证】在这 4,526 份六系子集申请中，女性更多申请录取率较低的 C、E、F 系，男性更多申请录取率较高的 A、B 系；六系各自的申请人数权重不同，会继续影响六系合计的录取比例。"
+        },
+        {
+          "id": "bka-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": ["bka-ev4"],
+          "text": "【模拟论证】全校 12,763 份与六系子集 4,526 份是两组不同数据范围的申请总数；各百分比的真正分母是对应性别的申请人数，比较时不能混用。要解释汇总与逐系比较为何给出不同印象，还需核对每组的申请人数、录取人数与院系构成。"
+        }
+      ],
+      "flawedStepId": "bka-s3",
+      "fallacyType": "aggregation-bias",
+      "whyConvincing": "全校 12,763 份申请的汇总差距是 9.7 个百分点；常见教学演示使用的六系子集只有 4,526 份申请，其汇总差距是 14.1 个百分点。两者的数据范围与相应分母都不同（全校男 8,442、女 4,321；六系男 2,691、女 1,835），不能把全校总体的 44.3%/34.6% 与六系逐系数据当作同一总体的反转。在六系子集内部，A、B、D、F 四系女性录取率更高，C、E 两系男性更高；一个群体更多申请录取率低的院系，即使逐系比较时并不吃亏，六系合计比例也可能更低。原文在其模型与假设下按系调整后报告了小幅但统计上偏向女性的差异，同时强调这类数据难以直接度量歧视。",
+      "whatReallyHappened": "Bickel、Hammel 与 O'Connell（1975）报告的全校总体：1973 年秋季研究生院共 12,763 份完整申请；男性 8,442 份中录取 3,738 人（44.3%），女性 4,321 份中录取 1,494 人（34.6%）。这一组百分比的分母分别是全校男性申请 8,442 份与女性申请 4,321 份；12,763 是全校申请总数。公开的 UCBAdmissions 六系子集只取六个最大院系 A–F，共 4,526 份申请，是全校申请的一部分：男性 2,691 份中录取 1,198 人（44.5%），女性 1,835 份中录取 557 人（30.4%）；逐系为 A 系 512/825（62.1%）与 89/108（82.4%），B 系 353/560（63.0%）与 17/25（68.0%），C 系 120/325（36.9%）与 202/593（34.1%），D 系 138/417（33.1%）与 131/375（34.9%），E 系 53/191（27.7%）与 94/393（23.9%），F 系 22/373（5.9%）与 24/341（7.0%）。在六系子集内部，A、B、D、F 四系女性录取率更高，C、E 两系男性更高；六系合计的 44.5%/30.4% 与逐系方向不完全一致，但这两个百分比的分母分别是六系男性申请 2,691 份与女性申请 1,835 份，不能与全校范围（12,763 份申请，分母男 8,442、女 4,321）的 44.3%/34.6% 混为同一总体，也不能据此直接断言全校其余院系的情况。原文按系调整后报告了小幅但统计上偏向女性的差异，并明确提醒：这类数据难以直接度量歧视，结论不能外推为「不存在任何歧视」。",
+      "correction": "本题的教学结论是：**先确认数据范围，再在同一范围内分层比较**。全校 12,763 份申请与六系子集 4,526 份申请是两组不同数据范围的申请总数，各百分比分别以对应性别的申请人数为分母（全校男 8,442、女 4,321；六系男 2,691、女 1,835）；六系子集内部的逐系比较显示女性在 A、B、D、F 四系录取率更高、男性在 C、E 两系更高，这与六系合计印象并不一致，是辛普森悖论式的结构。分析时应检查各组的原始分子分母、样本量与申请分布，而不是用一个总数替所有院系发言。同样重要的是，六系子集的结果也不能被扩大成「不存在任何性别歧视」；它只说明这份数据不足以证明普遍歧视，也不能排除某些院系或环节存在未被这份数据捕捉到的问题。",
+      "evidence": [
+        {
+          "id": "bka-ev1",
+          "label": "全校总体（12,763 份申请）",
+          "type": "table",
+          "preview": "全校完整申请的汇总比例",
+          "content": [
+            "完整申请：12,763 份（全校范围）",
+            "男性：8,442 人申请，3,738 人录取（44.3%）",
+            "女性：4,321 人申请，1,494 人录取（34.6%）",
+            "全校汇总差距约 9.7 个百分点"
+          ],
+          "note": "数字取自 Bickel, Hammel & O'Connell (1975) 的全校总体数据；比例按原文数据计算，四舍五入到一位小数。这里的 44.3% 与 34.6% 分别以全校男性 8,442 份、女性 4,321 份申请为分母；12,763 是全校申请总数，不是百分比的分母，也不是六系子集。"
+        },
+        {
+          "id": "bka-ev2",
+          "label": "六系子集总体（4,526 份申请）",
+          "type": "table",
+          "preview": "六个最大院系的合计与逐系比较",
+          "content": [
+            "六系总申请：4,526 份 = 男 2,691 + 女 1,835",
+            "六系合计：男 1,198/2,691（44.5%），女 557/1,835（30.4%）",
+            "A 系：男 512/825（62.1%），女 89/108（82.4%）",
+            "B 系：男 353/560（63.0%），女 17/25（68.0%）",
+            "C 系：男 120/325（36.9%），女 202/593（34.1%）",
+            "D 系：男 138/417（33.1%），女 131/375（34.9%）",
+            "E 系：男 53/191（27.7%），女 94/393（23.9%）",
+            "F 系：男 22/373（5.9%），女 24/341（7.0%）"
+          ],
+          "note": "六系子集只包含六个最大院系，共 4,526 份申请，是全校 12,763 份的一部分。44.5% 与 30.4% 分别以六系男性 2,691 份、女性 1,835 份申请为分母；逐系比例的分母为该系男女各自的申请人数。4,526 是六系申请总数，不是百分比的分母，也不得与全校总体混用。"
+        },
+        {
+          "id": "bka-ev3",
+          "label": "六系子集内的申请去向",
+          "type": "table",
+          "preview": "男女申请在六个院系中的分布",
+          "content": [
+            "A、B 两系录取率较高，男性申请比例更高",
+            "C、E、F 三系录取率较低，女性申请比例更高",
+            "D 系男女录取率接近",
+            "六系合计比例受各系申请人数权重影响"
+          ],
+          "note": "以上只描述 4,526 份六系子集的构成，不推断个人动机，也不外推到全校其余院系。"
+        },
+        {
+          "id": "bka-ev4",
+          "label": "结论边界与数据范围",
+          "type": "table",
+          "preview": "这份数据能说明与不能说明什么",
+          "content": [
+            "全校 12,763 份与六系 4,526 份是两组不同数据范围；百分比各以对应性别的申请人数为分母",
+            "六系子集只覆盖六个最大院系，不是全校全部院系",
+            "各院系拥有不同的录取标准与决定自主性",
+            "各系的申请人数与男女申请分布不同"
+          ],
+          "note": "以上为对原文讨论与统计推断边界的概括，不是对任何具体个人的指控。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sex Bias in Graduate Admissions: Data from Berkeley",
+          "author": "Peter J. Bickel, Eugene A. Hammel, J. William O'Connell",
+          "org": "Science, 187(4175), 398–404, 1975；全校总体 12,763 份申请",
+          "url": "https://doi.org/10.1126/science.187.4175.398"
+        },
+        {
+          "title": "Sex Bias in Graduate Admissions: Data from Berkeley（全文 PDF）",
+          "author": "Peter J. Bickel, Eugene A. Hammel, J. William O'Connell",
+          "org": "作者全文 PDF，用于核对全校总体与六系表格",
+          "url": "https://faculty.ucmerced.edu/jvevea/classes/Spark/readings/Bickel-Berkeley.pdf"
+        },
+        {
+          "title": "UCBAdmissions: Student Admissions at UC Berkeley",
+          "author": "R Core Team（datasets 包）",
+          "org": "R 官方数据集文档；六系子集共 4,526 份申请，男 1,198/2,691，女 557/1,835",
+          "url": "https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/UCBAdmissions.html"
+        },
+        {
+          "title": "Simpson's Paradox — Lisa Goldberg, Berkeley Math Circle, Dec 15 2019",
+          "author": "Lisa Goldberg",
+          "org": "Berkeley Math Circle handout",
+          "url": "https://mathcircle.berkeley.edu/sites/default/files/handouts/2019/Simpson%20Paradox%20-%20Lisa%20Goldberg%20BMC%20Dec%2015%202019_0.pdf"
+        }
+      ],
+      "hints": [
+        "先确认数据范围是全校 12,763 份还是六系 4,526 份，再确认每个百分比对应性别的真正分母（全校男 8,442、女 4,321；六系男 2,691、女 1,835）。",
+        "在六系子集内逐系比较男女的录取人数与申请人数，再看男女分别申请了哪些系。",
+        "错误步骤把全校汇总差距直接解释成「每个院系都偏向男性」；它没有检查六系子集的逐系数据，也没有说明数据范围。"
+      ],
+      "protectedTerms": ["辛普森悖论", "聚合偏差", "分组比较", "汇总数据掩盖"]
+    },
+    {
+      "id": "semmelweis-handwashing-1847",
+      "type": "history",
+      "hall": "statistics-hall",
+      "title": "1847 年维也纳产科诊室与手部清洁",
+      "subtitle": "两家诊室的死亡率差异能说明什么",
+      "difficulty": "较难",
+      "background": "1846–1848 年，维也纳总医院设有两家产科诊室：第一诊室由医学生参与接生，第二诊室由助产士接生。Ignaz Semmelweis 比较了两家诊室的产褥热死亡记录，并自 1847 年 5 月中旬起要求第一诊室的医护人员用氯溶液清洁双手。**以下步骤序列为训练设计的模拟论证**：统计数字来自 Semmelweis 1861 年著作中的表格及后世综述，但步骤顺序、竞争者之间的争论与判断性表述均为教学重构，不代表真实历史人物的原话或当时的实际决策过程。柜内病床、洗手台、陶瓷面盆、水壶与含氯石灰瓶均为教学示意复原道具，并非 1847 年原始文物。",
+      "steps": [
+        {
+          "id": "sm-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": ["sm-ev1", "sm-ev2"],
+          "text": "【模拟论证】1846 年，维也纳总医院的两家产科诊室在同一座城市、同一所医院运行：第一诊室由医学生参与接生，第二诊室由助产士接生。"
+        },
+        {
+          "id": "sm-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": ["sm-ev1"],
+          "text": "【模拟论证】1846 年的记录显示：第一诊室 4,010 例分娩中死亡 459 例，约 11.4%；第二诊室 3,754 例中死亡 105 例，约 2.8%。"
+        },
+        {
+          "id": "sm-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": ["sm-ev2"],
+          "text": "【模拟论证】两家诊室同处一所医院、同一时期，但人员训练、日常工作流程与病房安排并不相同，其中包括医学生参加尸体解剖后进入产房这一环节。"
+        },
+        {
+          "id": "sm-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": ["sm-ev2"],
+          "text": "【模拟论证】有人据此认为：第一诊室的死亡来自「疫气」或季节流行，与医学生参加尸检后直接进入产房无关；因此只要改善通风、调整床位，没有必要改变手部清洁。",
+          "isFlawed": true
+        },
+        {
+          "id": "sm-s5",
+          "index": 5,
+          "kind": "data",
+          "evidenceIds": ["sm-ev3"],
+          "text": "【模拟论证】1847 年 5 月中旬起，第一诊室要求用氯溶液清洁双手。5 月下半月才开始，5 月 294 例分娩中死亡 36 例（12.24%）；此后 1847 年 6–12 月这七个月，1,841 例中死亡 56 例（3.04%）；1848 年第一诊室 3,556 例中死亡 45 例（约 1.3%），第二诊室 3,219 例中死亡 43 例（约 1.3%）。"
+        },
+        {
+          "id": "sm-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": ["sm-ev4"],
+          "text": "【模拟论证】把两家诊室的同期记录，与 1847 年改变手部清洁后的记录放在一起时，需要核对各年份、各月份的统计区间与分母，并考虑季节、拥挤、人员变动等其他可能影响死亡率的因素。"
+        }
+      ],
+      "flawedStepId": "sm-s4",
+      "fallacyType": "premature-attribution",
+      "whyConvincing": "两家诊室在同一所医院、同一座城市、同一时期运行，第一诊室的死亡率却显著更高，这种对比很容易让人寻找单一原因。若把差异归因于「疫气」、季节或拥挤，而不检验医学生参加尸检后进入产房这一不同的工作流程，就会过早锁定解释，并把与解释不符的线索排除在外。Semmelweis 的关键动作不是讲出一个更动听的故事，而是改变一个可操作环节（手部清洁）并继续记录死亡率。",
+      "whatReallyHappened": "Semmelweis 在 1861 年著作中报告：1846 年第一诊室 4,010 例分娩中死亡 459 例（约 11.4%），第二诊室 3,754 例中死亡 105 例（约 2.8%）。他在 1847 年 5 月中旬开始用氯溶液清洁双手；5 月下半月才开始，5 月 294 例分娩中死亡 36 例（12.24%）。此后 1847 年 6–12 月这七个月，第一诊室 1,841 例中死亡 56 例（3.04%）；1848 年第一诊室 3,556 例中死亡 45 例（约 1.3%），第二诊室 3,219 例中死亡 43 例（约 1.3%）。作者明确把 6–12 月称为消毒开始后的「剩余的七个月」，不能把 5 月一并算入而写成八个月。引用不同综述时应说明其统计区间与分母。Semmelweis 的观察支持接触性污染的解释，但他并未提出细菌学理论，也没有进行现代意义上的随机对照试验。",
+      "correction": "评估这段历史时，应把「同院同期比较」「工作流程差异」与「干预前后变化」分开：它们共同支持手部清洁与死亡率下降有关，但观察性数据仍可能受记录口径、季节、拥挤、营养和人员变动影响。关键不是把某个原因绝对化，而是检查竞争解释、寻找可操作环节，并用后续数据验证。也不能把这段历史描述成一场有完整对话记录的实验。",
+      "evidence": [
+        {
+          "id": "sm-ev1",
+          "label": "1846 年两家诊室的产褥热死亡",
+          "type": "table",
+          "preview": "同院同期的死亡率比较",
+          "content": [
+            "第一诊室（医学生参与）：459/4,010，约 11.4%",
+            "第二诊室（助产士接生）：105/3,754，约 2.8%",
+            "两家诊室同属维也纳总医院",
+            "统计覆盖同一城市、同一时期"
+          ],
+          "note": "数字取自 Semmelweis 1861 年著作 Table 1；分母为分娩例数，比例四舍五入到一位小数。"
+        },
+        {
+          "id": "sm-ev2",
+          "label": "两家诊室的工作流程差异",
+          "type": "table",
+          "preview": "同院之内不同的日常安排",
+          "content": [
+            "第一诊室由医学生参与接生",
+            "第二诊室由助产士接生",
+            "医学生常参加尸体解剖后进入产房",
+            "病房通风、床位与人员安排也不同"
+          ],
+          "note": "以上为当时医院制度与流程的背景描述，不构成对任何个人的指控。"
+        },
+        {
+          "id": "sm-ev3",
+          "label": "1847–1848 年的记录",
+          "type": "table",
+          "preview": "手部清洁前后的死亡率",
+          "content": [
+            "1847 年 5 月（下半月开始消毒）：36/294，12.24%",
+            "1847 年 6–12 月（剩余七个月）第一诊室：56/1,841，3.04%",
+            "1848 年第一诊室：45/3,556，约 1.3%",
+            "1848 年第二诊室：43/3,219，约 1.3%"
+          ],
+          "note": "数字取自 Semmelweis 1861 年著作 Table 2（德文原版 Table 6）；作者把 5 月作为消毒刚开始的过渡月，称 6–12 月为「剩余的七个月」；分母为分娩例数。"
+        },
+        {
+          "id": "sm-ev4",
+          "label": "证据边界",
+          "type": "table",
+          "preview": "这段历史证据能说明与不能说明什么",
+          "content": [
+            "属于历史观察记录，不是随机对照试验",
+            "死亡率统计口径可能随年份变化",
+            "季节、拥挤、营养等也可能影响结果",
+            "氯溶液清洁与死亡率下降同时出现"
+          ],
+          "note": "以上为方法学边界说明，不用于否定观察证据的价值。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Etiology, Concept, and Prophylaxis of Childbed Fever (1861), English translation",
+          "author": "Ignaz Semmelweis",
+          "org": "academia.dk 医学史文库英译节选；Table 2（德文原版 Table 6）与「剩余的七个月」说明",
+          "url": "https://academia.dk/MedHist/Biblioteket/Print/semmelweis_1861.html"
+        },
+        {
+          "title": "Semmelweis and the aetiology of puerperal sepsis 160 years on: an historical review",
+          "author": "T. D. Noakes, J. Borresen, T. Hew-Butler, M. I. Lambert, E. Jordaan",
+          "org": "Epidemiology and Infection, 136(1), 1–9, 2008",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2870773/"
+        },
+        {
+          "title": "WHO Guidelines for Hand Hygiene in Health Care: Historical perspective on hand hygiene in health care",
+          "author": "World Health Organization",
+          "org": "WHO Guidelines on Hand Hygiene in Health Care, 2009",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK144018/"
+        }
+      ],
+      "hints": [
+        "先比较同一所医院里两家诊室的死亡率，再列出它们工作流程的不同。",
+        "医学生在参加尸检之后直接进入产房，这个环节是否可以被检验？",
+        "错误步骤把差异归给疫气或季节，却没有检验尸检接触与手部清洁这条线索。"
+      ],
+      "protectedTerms": ["过早归因", "接触传播", "消毒假说", "排除替代解释"]
+    }
+  ]
+}

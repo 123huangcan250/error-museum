@@ -1,0 +1,269 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-11-30",
+  "description": "史实案例揭晓后的「从错误到进步」解读。只与 cases.json 中的史实案例 ID 一一对应；虚构练习案例不得引用。",
+  "insights": [
+    {
+      "caseId": "literary-digest-1936",
+      "headline": "样本再大，也救不了有偏的抽样框",
+      "method": "这次民调寄出约一千万份问卷、收回约两百万份，样本绝对量远超后来的盖洛普调查，却仍然预测错误。问题不在「样本小」，而在两处系统性选择：一是抽样框来自电话簿、车牌登记与俱乐部名单，常被认为偏向当时更可能支持兰登的富裕人群，但这一解释本身也受到后续研究质疑；二是愿意寄回问卷的人也不是随机样本，无回答偏差可能更关键。大数定律只在随机抽样等条件下保证样本统计量收敛到总体参数，它不会自动抹平抽样框偏差和无回答偏差。",
+      "recognition": [
+        "先查名单从哪来：它是否覆盖目标总体的各类人，还是只覆盖了更容易被联系到的一类人？",
+        "再查回应率：被抽中的人里谁更愿意回答，回应者与未回应者在关键变量上是否不同？",
+        "最后问偏差方向：即使样本扩大到几百万，偏差会不会仍然朝同一方向累积？"
+      ],
+      "impact": "这次失败成为抽样调查史上的经典反面案例：它让调查研究者更清楚地看到，非概率的大样本并不能替代对总体的概率抽样。盖洛普当年用规模小得多的配额样本正确预测了结果；在随后的调查方法发展中，概率抽样、分层与加权逐渐成为主流。方法上的启发是区分「样本量」与「代表性」；相关后续进展是调查方法学对抽样框、无回答与加权调整的系统研究。需要说明，文献对这次失败的主因仍有抽样框偏差与无回答偏差之争，不能把它简化为单一原因，也不能说这次民调直接发明了概率抽样。",
+      "uncertainty": "主因仍有抽样框偏差与无回答偏差之争；「两百万份」等数字来自当时报道与后续研究的不同统计口径，引用时应注明具体来源。",
+      "sources": [
+        {
+          "title": "Why the 1936 Literary Digest Poll Failed",
+          "author": "Peverill Squire",
+          "org": "Public Opinion Quarterly, 52(1), 125–133",
+          "url": "https://doi.org/10.1086/269085"
+        },
+        {
+          "title": "“President” Landon and the 1936 Literary Digest Poll: Were Automobile and Telephone Owners to Blame?",
+          "author": "Dominic Lusinchi",
+          "org": "Social Science History, 36(1), 23–54",
+          "url": "https://doi.org/10.1017/S014555320001035X"
+        }
+      ]
+    },
+    {
+      "caseId": "survivor-bias-wwii",
+      "headline": "看不见的返航者，才是被遗漏的样本",
+      "method": "返航飞机上的弹孔不是「全部飞机中弹部位」的随机样本，而是条件在「最终返航」上的样本。要估计该加固哪里，需要比较返航飞机与未返航飞机的损伤分布；只看前者，会把「返航者身上稀少」误读成「该部位不易致命」。沃尔德的备忘录用可观测的返航损伤去推断不可观测的生存条件，核心是先把「谁没有进入数据」说清楚。",
+      "recognition": [
+        "先问数据是如何被筛选进来的：只有存活者、成功者或愿意回应者吗？",
+        "再问缺失是否与结果相关：未进入样本的单位，其结局是否系统性地更差或更好？",
+        "最后问能否补足分母：有没有缺失比例、被击落记录或敏感性分析，而不是只描述剩下的样本？"
+      ],
+      "impact": "沃尔德所在的统计研究小组把「未返航飞机不可观测的损伤」纳入工程判断，展示了在数据缺失条件下做决策的方法。这类选择效应后来在统计、流行病学与经济学中成为标准问题：选择偏差、缺失数据与幸存者偏差都有专门的分析框架。方法上的启发是明确样本的入选条件；相关后续进展是缺失数据与选择模型等方法，但不能说它们直接源于这一个案例。还需注意，通俗流传的「弹孔图」并非原始战损统计，不能把它当作沃尔德亲自下令加固某一部位的历史证据。",
+      "uncertainty": "沃尔德备忘录的可观测推断是历史事实，但「弹孔图」的流行版本并非原始战损统计；相关后续方法也不能说直接源自该案例。",
+      "sources": [
+        {
+          "title": "A Method of Estimating Plane Vulnerability Based on Damage of Survivors",
+          "author": "Abraham Wald",
+          "org": "Center for Naval Analyses（1980 年重印）",
+          "url": "https://www.cna.org/reports/1980/0204320000.pdf"
+        },
+        {
+          "title": "Abraham Wald's Work on Aircraft Survivability",
+          "author": "Marc Mangel & Francisco J. Samaniego",
+          "org": "Journal of the American Statistical Association, 79(386)",
+          "url": "https://people.ucsc.edu/~msmangel/Wald.pdf"
+        },
+        {
+          "title": "A Structural Approach to Selection Bias",
+          "author": "Miguel A. Hernán, Sonia Hernández-Díaz & James M. Robins",
+          "org": "Epidemiology, 15(5), 615–625",
+          "url": "https://doi.org/10.1097/01.ede.0000135174.63482.43"
+        }
+      ]
+    },
+    {
+      "caseId": "bem-precognition-2011",
+      "headline": "九项「显著」，可能只是很多次尝试里的一次",
+      "method": "Bem 的论文用多组实验、多个指标和多种分析口径支持预知效应。问题不只是某一个 p 值，而是「在多少次比较、多少个指标、多少种分析选择中，挑出了显著的那一个」。当研究者可以先看数据再决定如何分组、剔除或变换指标时，常规的 p 值阈值会高估证据强度。",
+      "recognition": [
+        "先看是否披露全部实验、全部指标和全部分析口径，而不只是报告显著结果。",
+        "再问主要结局是否预先设定，p 值是否针对多重比较做过校正。",
+        "最后看效应量是否稳定、置信区间是否很宽，以及是否有独立团队直接重复。"
+      ],
+      "impact": "Bem 2011 引发的争论，与同期关于 p-hacking、发表偏倚和统计功效的讨论汇合，推动了心理学对预注册、Registered Reports、开放数据与直接重复的重视；Wagenmakers 等人的贝叶斯再分析也示范了用另一套统计框架复核同一批数据。这些是领域内多方长期推动的改革，不能说是这一篇论文单独带来了预注册或贝叶斯方法。方法上的启发是：把「分析自由度」当作证据强度的一部分来审查。",
+      "uncertainty": "Bem 的实验是否构成「预知」证据，学界仍有争议；本条目只讨论统计方法与研究实践，不判断超感知觉是否存在。",
+      "sources": [
+        {
+          "title": "Feeling the Future: Experimental Evidence for Anomalous Retroactive Influences on Cognition and Affect",
+          "author": "Daryl J. Bem",
+          "org": "Journal of Personality and Social Psychology, 100(3), 407–425",
+          "url": "https://doi.org/10.1037/a0021524"
+        },
+        {
+          "title": "Why Psychologists Must Change the Way They Analyze Their Data: The Case of Psi",
+          "author": "Eric-Jan Wagenmakers et al.",
+          "org": "Journal of Personality and Social Psychology, 100(3), 426–432",
+          "url": "https://doi.org/10.1037/a0022790"
+        },
+        {
+          "title": "Failing the Future: Three Unsuccessful Attempts to Replicate Bem's 'Retroactive Facilitation of Recall' Effect",
+          "author": "Stuart J. Ritchie, Richard Wiseman & Christopher C. French",
+          "org": "PLOS ONE, 7(3), e33423",
+          "url": "https://doi.org/10.1371/journal.pone.0033423"
+        },
+        {
+          "title": "The Preregistration Revolution",
+          "author": "Brian A. Nosek, Charles R. Ebersole, Alexander C. DeHaven & David T. Mellor",
+          "org": "PNAS, 115(11), 2600–2606",
+          "url": "https://doi.org/10.1073/pnas.1708274114"
+        }
+      ]
+    },
+    {
+      "caseId": "breast-screening-base-rate",
+      "headline": "90% 的敏感度，不等于 90% 的患病概率",
+      "method": "筛查题混淆了两个方向相反的条件概率：P(阳性 | 患病) 与 P(患病 | 阳性)。前者是检测的敏感度，后者才决定一个阳性者实际患病的可能性，而它强烈依赖基准率。把比例换成人头数最容易看清：一万人中一百人患病，敏感度九成可得到九十名真阳性；九千九百名未患病者中约百分之九会出现假阳性，即八百九十一人；阳性共九百八十一人，其中真患病九十人，约百分之九。",
+      "recognition": [
+        "看到「准确率」先问：这是敏感度、特异度，还是阳性预测值？它们不是同一个数。",
+        "再问检测用在什么人群、什么患病率下；把基准率换掉，阳性预测值会大幅变化。",
+        "最后把百分比换成一万人中的具体人数，分别数真阳性和假阳性，避免被大百分比牵着走。"
+      ],
+      "impact": "Gigerenzer 团队的研究显示，医生、患者和媒体常把敏感度误当成阳性预测值；用自然频率（每一万人中多少人）表达，能明显改善理解和判断。这项工作推动了健康风险沟通中对绝对风险与自然频率的重视；相关后续进展包括风险沟通研究、医患共同决策，以及决策辅助材料中对自然频率的使用。方法上的启发是同时呈现基准率、敏感度和特异度。需要注意，这是统计沟通与认知研究的影响，不是某一项筛查政策的因果效果；教学参数也不代表具体筛查项目的真实性能。",
+      "uncertainty": "教学参数（患病率 1%、敏感度 90%、假阳性率 9%）用于演示，不代表任何具体筛查项目的真实性能。",
+      "sources": [
+        {
+          "title": "Helping Doctors and Patients Make Sense of Health Statistics",
+          "author": "Gerd Gigerenzer, Wolfgang Gaissmaier, Elke Kurz-Milcke, Lisa M. Schwartz & Steven Woloshin",
+          "org": "Psychological Science in the Public Interest, 8(2), 53–96",
+          "url": "https://doi.org/10.1111/j.1539-6053.2008.00033.x"
+        },
+        {
+          "title": "Simple Tools for Understanding Risks: From Innumeracy to Insight",
+          "author": "Gerd Gigerenzer & Adrian Edwards",
+          "org": "BMJ, 327(7417), 741–744",
+          "url": "https://doi.org/10.1136/bmj.327.7417.741"
+        },
+        {
+          "title": "How to Improve Bayesian Reasoning Without Instruction: Frequency Formats",
+          "author": "Gerd Gigerenzer & Ulrich Hoffrage",
+          "org": "Psychological Review, 102(4), 684–704",
+          "url": "https://doi.org/10.1037/0033-295X.102.4.684"
+        }
+      ]
+    },
+    {
+      "caseId": "replication-crisis-2015",
+      "headline": "一次系统重复，照出整条证据链的弱点",
+      "method": "100 项已发表研究只有 36% 在重复中仍得到显著结果，且重复效应量平均小于原文。这个数字不是「心理学只有 36% 的结论是真的」，而是「在这批可重复性项目的选取与条件下，约三分之一达到显著」。识别类似问题要区分：原始研究功效是否不足、是否有很多未报告的分析选择、是否只发表显著结果，以及重复研究是否忠实遵循原设计。",
+      "recognition": [
+        "先看统计功效：样本量是否足以稳定检出所声称的效应，而不是只在偶然显著时发表。",
+        "再查选择性报告：全部实验、全部指标、全部检验是否披露，是否存在 p-hacking 空间。",
+        "最后看重复与证据合成：是否有独立重复、多实验室 replication，以及效应量与置信区间，而不只看单个 p 值。"
+      ],
+      "impact": "开放科学合作组织 2015 年的多研究重复，与 Ioannidis 2005 对「研究设计与证据强度」的分析一起，成为可重复性讨论的标志性证据，推动了预注册、Registered Reports、开放数据与代码、多实验室重复等实践。影响是领域性、渐进的政策与文化变化，不能归因于单一研究；36% 也不能外推为所有心理学或所有学科的真实可重复率。方法上的启发是把「可重复性」作为证据评价的独立维度。",
+      "uncertainty": "36% 是特定重复项目、特定研究集合的结果，不能外推为整个心理学的可重复率；相关改革的成效也仍在评估中。",
+      "sources": [
+        {
+          "title": "Estimating the Reproducibility of Psychological Science",
+          "author": "Open Science Collaboration",
+          "org": "Science, 349(6251), aac4716",
+          "url": "https://doi.org/10.1126/science.aac4716"
+        },
+        {
+          "title": "Why Most Published Research Findings Are False",
+          "author": "John P. A. Ioannidis",
+          "org": "PLOS Medicine, 2(8), e124",
+          "url": "https://doi.org/10.1371/journal.pmed.0020124"
+        },
+        {
+          "title": "False-Positive Psychology: Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant",
+          "author": "Joseph P. Simmons, Leif D. Nelson & Uri Simonsohn",
+          "org": "Psychological Science, 22(11), 1359–1366",
+          "url": "https://doi.org/10.1177/0956797611417632"
+        },
+        {
+          "title": "The Preregistration Revolution",
+          "author": "Brian A. Nosek, Charles R. Ebersole, Alexander C. DeHaven & David T. Mellor",
+          "org": "PNAS, 115(11), 2600–2606",
+          "url": "https://doi.org/10.1073/pnas.1708274114"
+        }
+      ]
+    },
+    {
+      "caseId": "chocolate-nobel-2012",
+      "headline": "国家越爱吃巧克力，诺奖越多？相关不是因果",
+      "method": "这是一项国家层面的生态相关：人均巧克力消费与每千万人的诺奖得主数在散点图上同向变化。它不能说明吃巧克力提高认知，也不能说明诺奖得主更爱吃巧克力。更合理的竞争解释是第三变量：国家富裕程度、教育投入、科研基础与饮食结构可能同时影响巧克力和诺奖产出。生态相关还把国家层面的关系套到个人身上，容易产生生态谬误。",
+      "recognition": [
+        "先判断研究单位：这是国家、地区还是个人的数据？跨层推断是否被悄悄使用？",
+        "再列第三变量：收入、教育、科研投入、年龄结构等是否同时影响「原因」和「结果」？",
+        "最后问证据类型：有没有个体层面数据、时间顺序或干预证据，而不只是横截面相关？"
+      ],
+      "impact": "Messerli 在原文中把结果定位为假设生成，并提醒相关不能证明因果；这篇短文后来常被用作「相关不等于因果」与生态谬误的教学案例。它的影响主要停留在方法示范与科学传播层面：没有可靠证据表明巧克力消费提高国家诺奖产出，也不能说这篇文章推动了某项具体政策。方法上的启发是先排除第三变量与跨层推断；相关后续讨论仍集中在数据口径、混杂因素与生态谬误，结论具有明显不确定性。",
+      "uncertainty": "这是生态相关与假设生成，不能证明因果；也未见证据表明它改变了具体政策或研究规范。",
+      "sources": [
+        {
+          "title": "Chocolate Consumption, Cognitive Function, and Nobel Laureates",
+          "author": "Franz H. Messerli",
+          "org": "New England Journal of Medicine, 367(16), 1562–1564",
+          "url": "https://doi.org/10.1056/NEJMon1211064"
+        },
+        {
+          "title": "The Ecological Fallacy",
+          "author": "Steven Piantadosi, David P. Byar & Sylvan B. Green",
+          "org": "American Journal of Epidemiology, 127(5), 893–904",
+          "url": "https://doi.org/10.1093/oxfordjournals.aje.a114892"
+        }
+      ]
+    },
+    {
+      "caseId": "berkeley-admissions-1973",
+      "headline": "汇总录取率会掩盖院系里的反向结构",
+      "method": "1973 年伯克利研究生录取的汇总数据显示，男性录取率高于女性；但把六个最大院系分开看，多数院系的女性录取率并不低于男性。原因是女性更多申请了录取率较低的院系，而各院系对男女申请者的录取率相近。这是辛普森悖论式的聚合现象：总体的权重结构把院系层面的关系扭反了。",
+      "recognition": [
+        "先确认分母和范围：汇总率覆盖哪些院系、哪些申请者，是否存在不同权重？",
+        "再按关键分层变量（如院系、专业、岗位）拆开比较，检查各层方向是否与汇总一致。",
+        "最后检查样本量与缺失：某些层人数很少时，率是否稳定；分层后是否仍能支持原来的结论？"
+      ],
+      "impact": "Bickel 等 1975 年的分析让这组数据广为人知，后来成为辛普森悖论与聚合偏差的经典教学案例；因果推断与流行病学文献常用它说明分层、调整与权重的重要性。原文同时强调，这类招生数据本身难以直接度量歧视。影响主要是方法示范与统计教育，不能据此证明伯克利「不存在歧视」，也不能把六个院系的子集结论外推到全校所有院系。方法上的启发是：汇总差异出现时，先问「权重和分层是否改变了方向」。",
+      "uncertainty": "1973 年数据只覆盖六个最大院系与特定申请季，不能外推到全校所有院系；数据本身也不能直接度量歧视。",
+      "sources": [
+        {
+          "title": "Sex Bias in Graduate Admissions: Data from Berkeley",
+          "author": "Peter J. Bickel, Eugene A. Hammel & J. William O'Connell",
+          "org": "Science, 187(4175), 398–404",
+          "url": "https://doi.org/10.1126/science.187.4175.398"
+        },
+        {
+          "title": "UCBAdmissions: Student Admissions at UC Berkeley",
+          "author": "R Core Team",
+          "org": "R datasets（1973 年伯克利六系录取数据）",
+          "url": "https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/UCBAdmissions.html"
+        },
+        {
+          "title": "The Interpretation of Interaction in Contingency Tables",
+          "author": "Edward H. Simpson",
+          "org": "Journal of the Royal Statistical Society: Series B, 13(2), 238–241",
+          "url": "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x"
+        },
+        {
+          "title": "The Simpson's Paradox Unraveled",
+          "author": "Miguel A. Hernán, David Clayton & Niels Keiding",
+          "org": "International Journal of Epidemiology, 40(3), 780–785",
+          "url": "https://doi.org/10.1093/ije/dyr041"
+        }
+      ]
+    },
+    {
+      "caseId": "semmelweis-handwashing-1847",
+      "headline": "把「瘴气还是接触」之争变成可检验的清洁动作",
+      "method": "塞麦尔维斯没有停留在「产褥热由瘴气、季节或体质造成」的解释，而是比较同一医院两个产科诊室的死亡率，注意到由医生和医学生接生的诊室死亡率更高，并把「尸体解剖后不洗手就接生」作为可操作的接触线索。随后要求用氯溶液洗手，再对照干预前后的记录。这是科学方法的要点：提出可检验的机制、做同院同期比较、实施可操作的干预，并检查季节、拥挤、人员变动等竞争解释。",
+      "recognition": [
+        "先问解释能否被检验：它是否给出可观察的预测，还是只给一个无法反驳的笼统原因？",
+        "再找可操作环节：在时间、地点或流程上，哪一处差异可以被改变并比较？",
+        "最后核对分母与竞争解释：干预前后统计区间是否一致，季节、拥挤、人员变化是否同时发生？"
+      ],
+      "impact": "塞麦尔维斯的观察与氯溶液洗手措施，是医院感染控制与手卫生史上的先驱性实践之一；世界卫生组织的手卫生指南在历史回顾中把他列为早期证据来源。其影响主要在医学实践与科学方法：用同院比较、可操作干预和持续记录来检验假说，而不是停留在气质或瘴气解释。需要明确：他没有提出细菌学理论，也不是现代随机对照试验；当时的接受有限，后来细菌学与流行病学证据才补强了接触传播的解释。不能把他说成统计方法的创造者。",
+      "uncertainty": "塞麦尔维斯的研究是历史观察性比较，不是现代随机对照试验；其机制解释后来才由细菌学补强。",
+      "sources": [
+        {
+          "title": "Die Aetiologie, der Begriff und die Prophylaxis des Kindbettfiebers（《产褥热的病因、概念与预防》，1861 年英译本）",
+          "author": "Ignaz Semmelweis",
+          "org": "维也纳：Hartleben",
+          "url": "https://academia.dk/MedHist/Biblioteket/Print/semmelweis_1861.html"
+        },
+        {
+          "title": "Semmelweis and the Aetiology of Puerperal Sepsis 160 Years On: An Historical Review",
+          "author": "T. D. Noakes, et al.",
+          "org": "Epidemiology and Infection, 136(1), 1–9（2008）",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2870773/"
+        },
+        {
+          "title": "WHO Guidelines on Hand Hygiene in Health Care: First Global Patient Safety Challenge",
+          "author": "World Health Organization",
+          "org": "WHO Patient Safety（2009）",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK144018/"
+        }
+      ]
+    }
+  ]
+}

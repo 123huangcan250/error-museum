@@ -1,0 +1,564 @@
+{
+  "chunkNo": 3,
+  "vocabulary": [
+    {
+      "id": "sampling-bias",
+      "label": "抽样偏差"
+    },
+    {
+      "id": "survivorship-bias",
+      "label": "幸存者偏差"
+    },
+    {
+      "id": "reification",
+      "label": "实体化谬误"
+    },
+    {
+      "id": "prosecutor",
+      "label": "检察官谬误"
+    },
+    {
+      "id": "multiple-testing",
+      "label": "多重检验未校正"
+    },
+    {
+      "id": "texas-sharpshooter",
+      "label": "选择性报告 (德州神枪手)"
+    },
+    {
+      "id": "hasty-causal-leap",
+      "label": "因果过度推断"
+    },
+    {
+      "id": "base-rate-neglect",
+      "label": "基准率忽视"
+    },
+    {
+      "id": "ignorance",
+      "label": "诉诸无知"
+    }
+  ],
+  "instructions": "你是一名独立审题人。你只看到题目的公开内容（背景、推理步骤、证据卡），看不到答案、错误步骤标记、谬误类型或解析。\n对每道题，判断推理链中恰好哪一步存在关键推理错误，并从给定谬误词汇表中选择最匹配的一个谬误类型。\n若某一步是正确的数据/事实陈述，不要选它；只选唯一的关键错误步骤。\n输出严格 JSON 数组，每个元素：{ caseId, flawedStepIndex (1 起的整数), fallacyType (词汇表 id), reason (一句话) }。\n不要输出答案之外的解释，不要修改题目。",
+  "cases": [
+    {
+      "caseId": "fiction-reagent-contamination",
+      "contentHash": "d320dbe202501f0692042eb4b5fe1055ea12c032f5346cba5fe5b6f984fdd7e3",
+      "question": {
+        "id": "fiction-reagent-contamination",
+        "title": "低误报率试纸与污染源",
+        "subtitle": "随机匹配罕见并不锁定来源",
+        "subject": "化学",
+        "difficulty": "困难",
+        "background": "虚构水质课堂模拟一次样品污染排查，学员需要判断一种罕见显色反应能否锁定某支试管。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】样品出现特定显色，排查者发现甲试管也有相同反应，其余操作记录尚待整理。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】已知在样品未受甲试管污染的条件下，偶然出现该显色的概率被估计为万分之一。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】操作记录显示，样品与甲试管的接触顺序尚未理清，其他污染源也未被排除。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】排查者由此推断，样品未受甲试管污染的概率只有万分之一。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】排查者跳过其他潜在污染源与操作顺序检查，直接认定甲试管是唯一来源。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-reagent-contamination-ev1",
+            "type": "table",
+            "label": "显色试验说明",
+            "preview": "概率估计的条件",
+            "content": [
+              "条件：未受甲试管污染",
+              "事件：偶然出现相同显色",
+              "估计概率：1/10000"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-reagent-contamination-ev2",
+            "type": "table",
+            "label": "污染排查清单",
+            "preview": "尚未补齐的证据",
+            "content": [
+              "其他潜在污染源",
+              "样品与试管操作顺序",
+              "对照组与重复试验"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-handwriting-author",
+      "contentHash": "e390242ad9ac241dea5a811ade02152b3dcff9035605eaafc7599889a0318221",
+      "question": {
+        "id": "fiction-handwriting-author",
+        "title": "相似笔迹能证明作者吗",
+        "subtitle": "随机相似概率不能直接倒转",
+        "subject": "语言学",
+        "difficulty": "简单",
+        "background": "虚构手稿鉴赏课展示一张匿名便笺，学员需要评价关于作者身份的推理。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】匿名便笺的若干笔画特征与甲同学的书写样本相似，班上还有多名可能书写者。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】课程假设随机一名无关同学也呈现这些特征的概率为二百分之一。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】班级里还有多名可能书写者，纸张、书写时间与更多样本尚未核对。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】学员没有估计匿名便笺作者的基础可能性，也没有比较其他候选人的特征。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】有学员由此认定，甲同学不是作者的概率只有二百分之一。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】该学员主张无需考虑班级人数和其他书写证据即可确认作者。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-handwriting-author-ev1",
+            "type": "table",
+            "label": "笔迹相似记录",
+            "preview": "已知特征与估计",
+            "content": [
+              "匿名便笺与甲样本部分相似",
+              "随机无关者相似概率：1/200",
+              "未估计匿名便笺作者先验"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-handwriting-author-ev2",
+            "type": "table",
+            "label": "候选作者范围",
+            "preview": "便笺可能来自的人",
+            "content": [
+              "班级中有多名可能书写者",
+              "其他人也可能具有相似特征",
+              "书写时间与纸张线索尚未检查"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-drink-many-flavors",
+      "contentHash": "1b5978d1ba6b257df29dc686c1596e576c19784595202299b043391932e20bf3",
+      "question": {
+        "id": "fiction-drink-many-flavors",
+        "title": "二十种饮料里的一次显著",
+        "subtitle": "多次比较后的单个阳性结果",
+        "subject": "食品科学",
+        "difficulty": "简单",
+        "background": "虚构饮品实验室研究一款基础配方，试验者想找出能改善精神状态的口味。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】实验室把同一基础配方调配成 20 种口味，每种分别与清水组比较注意力得分。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】20 次独立显著性检验都采用 p<0.05 的阈值，只有荔枝味一次达到阈值，其余均未达到。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】研究者据此认定，荔枝味已被可靠证明能改善注意力，无需考虑其余 19 次检验。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】团队只保留荔枝味结果准备发布，不调整显著性标准。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-drink-many-flavors-ev1",
+            "type": "table",
+            "label": "试验比较清单",
+            "preview": "20 种口味分别检验",
+            "content": [
+              "比较数量：20 次",
+              "单次阈值：p<0.05",
+              "达到阈值：仅荔枝味"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-drink-many-flavors-ev2",
+            "type": "table",
+            "label": "分析计划记录",
+            "preview": "检验前后的处理",
+            "content": [
+              "事先未指定唯一主要口味",
+              "事后只展示荔枝味",
+              "未进行多次检验的校正"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-platform-eighteen-metrics",
+      "contentHash": "ff2574509238bf852ecaa30f067e73d3e32a8f318c2f9a59aee863959c0d1118",
+      "question": {
+        "id": "fiction-platform-eighteen-metrics",
+        "title": "学习平台的十八项改进指标",
+        "subtitle": "唯一显著指标是否足够",
+        "subject": "教育学",
+        "difficulty": "中等",
+        "background": "虚构学习平台测试一次界面改版，分析团队同时观察学习过程的多个指标。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】团队比较改版前后的 18 项指标，包括停留时长、答题数、正确率、复习次数和退出率等。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】按每项 p<0.05 的标准分别检验后，只有收藏按钮点击次数达到显著。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】预先计划没有指定主要结局，17 项未显著结果在摘要中被省略。"
+          },
+          {
+            "index": 4,
+            "kind": "assumption",
+            "text": "【虚构练习】团队随后宣布改版显著提升了整体学习效果，因为至少一项指标已经显著。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】平台准备向所有用户推送改版，并把收藏点击作为学习效果证据。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-platform-eighteen-metrics-ev1",
+            "type": "table",
+            "label": "指标汇总",
+            "preview": "18 项指标分别计算",
+            "content": [
+              "检验指标：18 项",
+              "显著指标：收藏点击次数",
+              "其余指标：17 项未显著"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-platform-eighteen-metrics-ev2",
+            "type": "table",
+            "label": "分析注册表",
+            "preview": "研究开始前未确定主要结局",
+            "content": [
+              "未指定主要学习结局",
+              "每项均采用 0.05 阈值",
+              "未记录任何多重性调整"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-plant-nutrient-grid",
+      "contentHash": "1620037b77e8a3fd1434751567209b43bd25214caab09249cbda1ed70cdd3e90",
+      "question": {
+        "id": "fiction-plant-nutrient-grid",
+        "title": "二十四组营养液里的一株高苗",
+        "subtitle": "网格试验中的偶然突出",
+        "subject": "农学",
+        "difficulty": "较难",
+        "background": "虚构温室测试一组营养液对幼苗高度的影响，研究人员采用多配方平行比较。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】温室设置 24 种营养液配方，每种配方都与同一基础液组比较平均苗高。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】24 个比较分别计算 p 值，编号 N17 的配方得到 p=0.04，其余配方均未低于 0.05。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】试验方案没有预先指定 N17 为唯一关注配方，也未调整 24 次比较的错误率。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】研究人员由此认定 N17 是确定有效的促生长配方，0.04 已排除试验整体中的偶然性。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】团队省略其他配方结果，直接开始 N17 的商业推广试验。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-plant-nutrient-grid-ev1",
+            "type": "table",
+            "label": "配方网格",
+            "preview": "24 个平行比较",
+            "content": [
+              "配方数量：24 种",
+              "共同对照：基础营养液",
+              "N17 单次 p=0.04"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-plant-nutrient-grid-ev2",
+            "type": "table",
+            "label": "统计计划",
+            "preview": "未预设单一配方",
+            "content": [
+              "所有配方均为探索对象",
+              "单次阈值固定为 0.05",
+              "无整体错误率控制"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-sleep-subgroups",
+      "contentHash": "4003962cac099dfedc92a5d873d5aaf7c506931198c28ab65d2d73ea788f01fe",
+      "question": {
+        "id": "fiction-sleep-subgroups",
+        "title": "睡眠应用里受益的唯一人群",
+        "subtitle": "分层寻找显著结果的代价",
+        "subject": "医学",
+        "difficulty": "困难",
+        "background": "虚构睡眠研究组评估一款音频应用，主要分析结束后又探索不同用户子组。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】研究原本比较全部参与者的睡眠时长，总体结果没有达到预设显著标准。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】团队随后按年龄、性别、作息类型与设备系统组合出 15 个子组，逐一重复检验。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】该子组结论来自事后划分，其他 14 个子组结果未写入简报。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】研究方案没有预先指定主要子组，也没有对 15 次检验做多重性校正。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】发现其中一个子组 p<0.05 后，团队认定该应用已被证明只对这个子组有效。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】团队把探索结果作为确定的个体化推荐依据。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-sleep-subgroups-ev1",
+            "type": "table",
+            "label": "分析顺序",
+            "preview": "总体分析之后追加子组",
+            "content": [
+              "初始分析：全部参与者",
+              "追加分析：15 个子组",
+              "事后发现：一个子组显著"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-sleep-subgroups-ev2",
+            "type": "table",
+            "label": "简报保留内容",
+            "preview": "结果呈现并不完整",
+            "content": [
+              "保留：一个显著子组",
+              "省略：其余 14 个子组",
+              "未说明：总体分析未达标准"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-intersection-scan",
+      "contentHash": "1b1d844e1bd2ac3b934a138d1d449cb775f7a6ccbd34fff53f97c36999799c32",
+      "question": {
+        "id": "fiction-intersection-scan",
+        "title": "三十个路口的一次预警",
+        "subtitle": "城市扫描中的显著信号",
+        "subject": "交通工程",
+        "difficulty": "中等",
+        "background": "虚构交通中心测试一套事故预警规则，对城区多个路口分别检查规则触发后的变化。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】中心在 30 个路口分别比较规则启用前后的事故率，每个路口独立使用 p<0.05 判断。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】槐安路口出现一次显著下降，其余 29 个路口均未达到显著。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】中心据此宣布规则已在全市证明有效，因为槐安路口提供了统计学确证。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】中心不校正 30 次检验，也不等待外部验证，便安排全市统一启用。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-intersection-scan-ev1",
+            "type": "table",
+            "label": "路口检验清单",
+            "preview": "同一规则被重复检验",
+            "content": [
+              "路口数量：30 个",
+              "显著路口：槐安路口 1 个",
+              "未显著：其余 29 个"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-intersection-scan-ev2",
+            "type": "table",
+            "label": "全市汇总规则",
+            "preview": "单次阈值与整体判断",
+            "content": [
+              "每个路口阈值均为 0.05",
+              "未做全市层面多重性校正",
+              "未安排独立复核样本"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-sales-heatmap-target",
+      "contentHash": "31c9979bcc93e691afca2a150641d1d84c137daaf87722c3c005c0e774dee773",
+      "question": {
+        "id": "fiction-sales-heatmap-target",
+        "title": "先看热图再圈出的黄金街区",
+        "subtitle": "事后画出的目标区域",
+        "subject": "市场营销",
+        "difficulty": "简单",
+        "background": "虚构零售团队分析一张城市销售热图，试图证明某街区特别适合销售新产品。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】团队起初没有指定重点区域，只把全城订单位置绘成热图供自由观察。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】分析员发现东南角有几笔密集订单，便在图上手绘一个恰好包围这些订单的不规则区域。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】团队没有记录此前尝试过的其他圈选形状，也没有比较其他区域的订单密度。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】分析员随后把该区域命名为事前确定的黄金街区，并宣称订单密集证明了明确的选址规律。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】团队只展示圈选后的区域，不保留其他区域与圈选过程的记录。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-sales-heatmap-target-ev1",
+            "type": "table",
+            "label": "热图探索过程",
+            "preview": "区域边界在观察后形成",
+            "content": [
+              "初始状态：未指定重点区域",
+              "先观察：东南角订单密集",
+              "后绘制：恰好包围密集订单"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-sales-heatmap-target-ev2",
+            "type": "table",
+            "label": "展示版本",
+            "preview": "事后区域被单独突出",
+            "content": [
+              "仅显示圈选区域",
+              "未说明边界形成时间",
+              "未比较其他可能区域"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    }
+  ]
+}

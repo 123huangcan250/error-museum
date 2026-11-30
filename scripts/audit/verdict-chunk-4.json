@@ -1,0 +1,50 @@
+[
+  {
+    "caseId": "fiction-star-pattern",
+    "flawedStepIndex": 3,
+    "fallacyType": "texas-sharpshooter",
+    "reason": "事后从随机星点中反复搜索并挑出箭矢图案，却声称它是事先预测、随机几乎不可能出现的特殊结构，未校正多次尝试带来的假阳性。"
+  },
+  {
+    "caseId": "fiction-library-borrowing-cluster",
+    "flawedStepIndex": 5,
+    "fallacyType": "texas-sharpshooter",
+    "reason": "用发现考试前信号的同一批借阅数据再去验证该信号的预测力，属于事后拟合与循环验证，且大量未形成的模式被排除在报告之外。"
+  },
+  {
+    "caseId": "fiction-orchard-peck-cluster",
+    "flawedStepIndex": 4,
+    "fallacyType": "texas-sharpshooter",
+    "reason": "先观察到高值树再按其位置画出弯曲边界，随后把边界内啄痕较多当作预先假设被验证，是典型的事后画靶。"
+  },
+  {
+    "caseId": "fiction-green-space-colds",
+    "flawedStepIndex": 3,
+    "fallacyType": "hasty-causal-leap",
+    "reason": "仅凭社区层面绿地比例与感冒就诊率的负相关，未控制收入、年龄、就医可及性等混杂因素，就断言增加绿地会降低感冒发生率。"
+  },
+  {
+    "caseId": "fiction-borrowing-grades",
+    "flawedStepIndex": 4,
+    "fallacyType": "hasty-causal-leap",
+    "reason": "借阅次数与成绩正相关，但自习时长、家庭阅读环境等可能是共同原因，校方却直接推断强制增加借阅会提高成绩。"
+  },
+  {
+    "caseId": "fiction-cafes-patents",
+    "flawedStepIndex": 4,
+    "fallacyType": "hasty-causal-leap",
+    "reason": "城区咖啡店密度与专利量的相关可能由高校、研发机构、企业规模、人口与租金等混杂因素共同驱动，报告却断言新开咖啡店本身直接提升科研产出。"
+  },
+  {
+    "caseId": "fiction-bike-lane-revenue",
+    "flawedStepIndex": 5,
+    "fallacyType": "hasty-causal-leap",
+    "reason": "同期还有节庆活动、地铁出口改造与季节变化等替代解释，且无相似对照街道，管理部门却把全部营业额增长归因于自行车道。"
+  },
+  {
+    "caseId": "fiction-meditation-sleep",
+    "flawedStepIndex": 3,
+    "fallacyType": "hasty-causal-leap",
+    "reason": "使用频率由用户自行决定，存在原有作息、健康习惯与改善睡眠动机等自我选择混杂，团队仅凭正相关就断言提高使用频率能直接改善睡眠。"
+  }
+]

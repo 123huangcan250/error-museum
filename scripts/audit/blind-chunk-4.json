@@ -1,0 +1,559 @@
+{
+  "chunkNo": 4,
+  "vocabulary": [
+    {
+      "id": "sampling-bias",
+      "label": "抽样偏差"
+    },
+    {
+      "id": "survivorship-bias",
+      "label": "幸存者偏差"
+    },
+    {
+      "id": "reification",
+      "label": "实体化谬误"
+    },
+    {
+      "id": "prosecutor",
+      "label": "检察官谬误"
+    },
+    {
+      "id": "multiple-testing",
+      "label": "多重检验未校正"
+    },
+    {
+      "id": "texas-sharpshooter",
+      "label": "选择性报告 (德州神枪手)"
+    },
+    {
+      "id": "hasty-causal-leap",
+      "label": "因果过度推断"
+    },
+    {
+      "id": "base-rate-neglect",
+      "label": "基准率忽视"
+    },
+    {
+      "id": "ignorance",
+      "label": "诉诸无知"
+    }
+  ],
+  "instructions": "你是一名独立审题人。你只看到题目的公开内容（背景、推理步骤、证据卡），看不到答案、错误步骤标记、谬误类型或解析。\n对每道题，判断推理链中恰好哪一步存在关键推理错误，并从给定谬误词汇表中选择最匹配的一个谬误类型。\n若某一步是正确的数据/事实陈述，不要选它；只选唯一的关键错误步骤。\n输出严格 JSON 数组，每个元素：{ caseId, flawedStepIndex (1 起的整数), fallacyType (词汇表 id), reason (一句话) }。\n不要输出答案之外的解释，不要修改题目。",
+  "cases": [
+    {
+      "caseId": "fiction-star-pattern",
+      "contentHash": "38a76ccba8363599b4a05db137148fa534f53617551c97d479fc7339750dd838",
+      "question": {
+        "id": "fiction-star-pattern",
+        "title": "星图里后画出的箭矢",
+        "subtitle": "从噪声中挑出的图案",
+        "subject": "天文学",
+        "difficulty": "中等",
+        "background": "虚构天文社分析一张自动巡天星点图，社员尝试寻找异常排列。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】星点图包含大量随机分布的亮点，软件允许任意旋转、缩放和连接部分星点。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】社员反复调整视图后挑出七个点，将它们连接成箭矢形状。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】社员据此宣称，这幅箭矢是事先预测的特殊结构，随机星图几乎不可能出现。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】社员没有计算尝试过的视图和点集数量，便发布特殊结构发现。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-star-pattern-ev1",
+            "type": "table",
+            "label": "视图操作日志",
+            "preview": "图案发现前的自由选择",
+            "content": [
+              "可旋转与缩放星图",
+              "可任意挑选部分星点",
+              "最终连接七个点形成箭矢"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-star-pattern-ev2",
+            "type": "table",
+            "label": "分析记录缺口",
+            "preview": "事后图案的未知搜索空间",
+            "content": [
+              "未记录尝试次数",
+              "未预先定义箭矢",
+              "未用独立星图验证"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-library-borrowing-cluster",
+      "contentHash": "a18b24e2c7780a84d20fdab85b690bce080e19cf93c630c07df1370664238f1f",
+      "question": {
+        "id": "fiction-library-borrowing-cluster",
+        "title": "借阅异常后的考试周预言",
+        "subtitle": "同一批数据被用来发现和验证",
+        "subject": "图书馆学",
+        "difficulty": "较难",
+        "background": "虚构大学图书馆分析全年借阅流水，馆员希望找出具有预测意义的借阅模式。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】系统覆盖全年每天、每类图书与每个校区，最初没有指定要寻找哪一种异常。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】馆员浏览后挑出某校区文学类图书在连续三天的小幅上升，并把三天命名为考试前信号。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】其他日期、类别和校区中大量未形成的模式没有进入报告。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】馆员没有记录尝试过的时间窗口数量，也没有保留完整的探索过程。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】馆员再用同一段借阅记录证明该信号能够预测考试周，声称模型具有稳定预测力。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】图书馆据此设置自动预测规则，不安排后续年份验证。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-library-borrowing-cluster-ev1",
+            "type": "table",
+            "label": "流水探索范围",
+            "preview": "大量维度供事后筛选",
+            "content": [
+              "全年日期",
+              "多个图书类别",
+              "多个校区与任意时间窗口"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-library-borrowing-cluster-ev2",
+            "type": "table",
+            "label": "信号报告",
+            "preview": "同一三天承担两种角色",
+            "content": [
+              "用于发现：文学类三天上升",
+              "用于验证：仍是这三天",
+              "未保留其他探索结果"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-orchard-peck-cluster",
+      "contentHash": "9f80773f9ccbe0d822b3876c18cfae59604c4d35dc32f6eab43dc1cfbd2f97de",
+      "question": {
+        "id": "fiction-orchard-peck-cluster",
+        "title": "鸟啄果实的神秘边界",
+        "subtitle": "围绕高值点事后的区域解释",
+        "subject": "生态学",
+        "difficulty": "困难",
+        "background": "虚构果园记录鸟啄位置，研究人员想判断是否存在稳定的边界效应。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】果园有数百棵树，调查前没有指定重点区域，也没有预设鸟啄聚集的形状。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】调查员发现若干相邻树的啄痕较多，便按这些树的位置画出一个弯曲边界。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】边界外零散高值树和边界内低值树未被用于调整解释。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】调查员把边界内啄痕较多当作预先假设被验证，并推断边界具有稳定的生态意义。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】报告把同一季节的同一张图作为发现和验证的唯一证据。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-orchard-peck-cluster-ev1",
+            "type": "table",
+            "label": "啄痕分布图",
+            "preview": "高值树先于边界出现",
+            "content": [
+              "记录单位：每棵树啄痕数",
+              "先观察：若干高值树",
+              "后绘制：弯曲边界"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-orchard-peck-cluster-ev2",
+            "type": "table",
+            "label": "区域定义记录",
+            "preview": "没有事前固定边界",
+            "content": [
+              "调查前无指定区域",
+              "形状随高值点调整",
+              "无跨季节独立验证"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-green-space-colds",
+      "contentHash": "4e455e0cd912d851715bf41a55a8f12e3e104629acb96112f6f70424656f7e11",
+      "question": {
+        "id": "fiction-green-space-colds",
+        "title": "绿地更多所以感冒更少",
+        "subtitle": "社区相关能否直接指导干预",
+        "subject": "公共卫生",
+        "difficulty": "简单",
+        "background": "虚构城市健康简报比较各社区的绿地比例与年度感冒就诊率。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】简报汇总各社区公开绿地比例和诊所感冒就诊记录，没有随机分配绿地。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】绿地比例较高的社区，感冒就诊率相对较低，两者呈负相关。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】作者据此断言，增加绿地本身已经证明会降低居民感冒发生率。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】简报忽略收入、年龄、就医可及性与居住环境差异，直接给出单一干预结论。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-green-space-colds-ev1",
+            "type": "table",
+            "label": "社区汇总数据",
+            "preview": "两项指标共同变化",
+            "content": [
+              "数据层级：社区",
+              "绿地比例与就诊率负相关",
+              "没有随机分配绿地"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-green-space-colds-ev2",
+            "type": "table",
+            "label": "未控制差异",
+            "preview": "各社区其他条件",
+            "content": [
+              "年龄结构",
+              "收入与住房条件",
+              "诊所可及性与报告习惯"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-borrowing-grades",
+      "contentHash": "8b4d8a371621076d66533f820ffb53d829fcff6ebb8d0c41f417f19128365af9",
+      "question": {
+        "id": "fiction-borrowing-grades",
+        "title": "多借书就会提高成绩吗",
+        "subtitle": "共同变化背后的学习投入",
+        "subject": "教育学",
+        "difficulty": "中等",
+        "background": "虚构中学分析图书馆账号与期末成绩，校方希望找到提升成绩的简单办法。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】学校把一学期的借阅次数与期末平均成绩按学生匹配，未干预任何人的借阅行为。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】借阅次数较多的学生平均成绩也较高，统计图呈正相关。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】同一批学生中，自习时长与家庭阅读环境自评也随借阅次数同步偏高。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】校方因此认定，只要强制每名学生增加借阅次数，成绩就会因此提高。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】学校把借阅数量设为成绩干预目标，不考虑原有学习投入和阅读内容差异。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-borrowing-grades-ev1",
+            "type": "table",
+            "label": "匹配数据",
+            "preview": "借阅与成绩的相关",
+            "content": [
+              "观察单位：学生",
+              "借阅次数与成绩正相关",
+              "没有随机增加借阅任务"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-borrowing-grades-ev2",
+            "type": "table",
+            "label": "未记录变量",
+            "preview": "可能同时影响两项指标",
+            "content": [
+              "原有学习投入",
+              "家庭阅读环境",
+              "借阅书籍类型与实际阅读情况"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-cafes-patents",
+      "contentHash": "fa341f636bdd7caf4594b6e1caab2e32d24c1d88cd49f7c506bc451370e65d2b",
+      "question": {
+        "id": "fiction-cafes-patents",
+        "title": "咖啡店能煮出城市专利吗",
+        "subtitle": "城市创新与商业密度的共变",
+        "subject": "经济学",
+        "difficulty": "较难",
+        "background": "虚构区域经济报告比较各城区咖啡店密度与年度专利申请量。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】报告使用城区层面年度汇总数据，咖啡店数量与专利申请都来自公开登记。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】咖啡店越密集的城区，专利申请量通常也越高。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】高校与研发机构分布、企业规模、人口和租金差异尚未进入模型。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】报告随后提出，新开咖啡店本身会直接提升当地科研产出的结论。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】报告建议把增加咖啡店数量作为提升专利数量的单一政策工具。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-cafes-patents-ev1",
+            "type": "table",
+            "label": "城区散点图",
+            "preview": "咖啡密度与专利共变",
+            "content": [
+              "观察单位：城区",
+              "两项指标正相关",
+              "数据为观察性年度汇总"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-cafes-patents-ev2",
+            "type": "table",
+            "label": "城区基础条件",
+            "preview": "可能共同影响两者的因素",
+            "content": [
+              "高校与研发机构数量",
+              "企业规模与产业结构",
+              "人口、租金与商业中心地位"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-bike-lane-revenue",
+      "contentHash": "f56f3a29a2fb22c510ae30bd26d5f5da77c0d21fa85af4fa9ddb7481e16237e7",
+      "question": {
+        "id": "fiction-bike-lane-revenue",
+        "title": "自行车道与沿街营业额",
+        "subtitle": "同期变化不只是单一工程的效果",
+        "subject": "城市规划",
+        "difficulty": "困难",
+        "background": "虚构城市在某条商业街增设自行车道，管理部门比较工程前后的店铺营业额。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】自行车道于春季启用，同一季度街区还举办了节庆活动，附近地铁出口也完成改造。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】启用后三个月沿街营业额高于启用前冬季三个月。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】分析没有设置相似对照街道，也没有调整季节和节庆影响。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】管理部门没有收集附近未改造街道的同期营业额作为参照。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】管理部门由此认定，营业额增长全部由自行车道造成，与其他同期变化无关。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】部门把全部增长归因于自行车道，并直接外推到其他街区。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-bike-lane-revenue-ev1",
+            "type": "table",
+            "label": "时间线",
+            "preview": "多项变化集中在同一时期",
+            "content": [
+              "冬季：记录改造前营业额",
+              "春季：车道、节庆与地铁出口变化",
+              "随后：营业额上升"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-bike-lane-revenue-ev2",
+            "type": "table",
+            "label": "比较设计",
+            "preview": "尚未排除的替代解释",
+            "content": [
+              "无相似对照街道",
+              "未调整季节消费",
+              "未分离活动与交通改造影响"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-meditation-sleep",
+      "contentHash": "4db1cc7c6042f1ff349249b701f3b43fec04b50dda45ab44461662654d62080e",
+      "question": {
+        "id": "fiction-meditation-sleep",
+        "title": "冥想应用让睡眠变好了吗",
+        "subtitle": "使用者差异与应用效果",
+        "subject": "心理学",
+        "difficulty": "中等",
+        "background": "虚构健康研究团队调查一款冥想应用的使用频率与用户自报睡眠质量。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】参与者自行决定是否下载应用以及使用频率，研究没有随机分配使用任务。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】使用频率较高的人自报睡眠质量也较好，两者呈正相关。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】团队据此宣称，只要提高任何人的应用使用频率，就能直接改善其睡眠。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】团队忽略原本作息、健康习惯与使用动机差异，向所有用户提出确定性效果承诺。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-meditation-sleep-ev1",
+            "type": "table",
+            "label": "用户调查",
+            "preview": "自选使用与自报结果",
+            "content": [
+              "使用频率由用户自行决定",
+              "睡眠质量来自自报",
+              "两者呈正相关"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-meditation-sleep-ev2",
+            "type": "table",
+            "label": "用户背景",
+            "preview": "使用之外的可能差异",
+            "content": [
+              "原有作息规律",
+              "运动与压力管理习惯",
+              "改善睡眠的动机"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    }
+  ]
+}

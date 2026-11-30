@@ -1,0 +1,3897 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-11-30",
+  "disclaimer": "本题库全部为虚构练习案例。人物、机构、数据与实验均为虚构，不属于史实展品。",
+  "cases": [
+    {
+      "id": "fiction-library-sleep-poll",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "深夜图书馆里的睡眠调查",
+      "subtitle": "一份便利问卷能代表全校学生吗",
+      "subject": "教育学",
+      "difficulty": "简单",
+      "background": "澄川大学学生事务组想估计全校学生的平均睡眠时长，委托学习平台在校园内开展匿名问卷。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-library-sleep-poll-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-library-sleep-poll-ev1",
+            "fiction-library-sleep-poll-ev2"
+          ],
+          "text": "【虚构练习】事务组把目标总体定义为该校全体在读学生，并希望了解不同作息学生的睡眠情况。"
+        },
+        {
+          "id": "fiction-library-sleep-poll-s2",
+          "index": 2,
+          "kind": "assumption",
+          "evidenceIds": [
+            "fiction-library-sleep-poll-ev1",
+            "fiction-library-sleep-poll-ev2"
+          ],
+          "text": "【虚构练习】事务组在调查前就认定，只要问卷总数达到上千份，这些回答者就足以代表全校所有学生。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-library-sleep-poll-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-library-sleep-poll-ev1",
+            "fiction-library-sleep-poll-ev2"
+          ],
+          "text": "【虚构练习】调查员连续一周只在晚上十一点后的图书馆出口邀请学生填写问卷，共回收 1200 份。"
+        },
+        {
+          "id": "fiction-library-sleep-poll-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-library-sleep-poll-ev1",
+            "fiction-library-sleep-poll-ev2"
+          ],
+          "text": "【虚构练习】事务组根据问卷均值安排全校作息指导，没有补充调查宿舍、校外住宿或早睡学生。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-library-sleep-poll-ev1",
+          "label": "调查实施记录",
+          "type": "table",
+          "preview": "时间、地点与回收数量",
+          "content": [
+            "地点仅为深夜图书馆出口",
+            "调查时段为连续七天 23:00 后",
+            "自愿填写者共 1200 人"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-library-sleep-poll-ev2",
+          "label": "目标与样本对照",
+          "type": "table",
+          "preview": "想估计谁，实际问到了谁",
+          "content": [
+            "目标总体：全体在读学生",
+            "未覆盖：当晚不在图书馆者",
+            "未覆盖：不愿填写问卷者"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-library-sleep-poll-s2",
+      "fallacyType": "sampling-bias",
+      "whyConvincing": "大样本降低了随机波动，却没有改变样本来自深夜图书馆这一受限渠道。早睡者、校外住宿者和不愿回应者进入样本的机会不同，样本均值可能系统性偏离全校。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，复核员补做分层抽样后，发现深夜图书馆样本与全校样本的睡眠分布并不相同，于是撤回了原来的推广结论。",
+      "correction": "先建立覆盖全体学生的抽样框，再按年级与住宿类型分层抽取，并记录无回应情况。样本量不能替代覆盖与回应机制的检查。",
+      "sources": [],
+      "hints": [
+        "比较目标总体与实际被邀请的人。",
+        "1200 份问卷能否改变调查地点带来的限制？"
+      ]
+    },
+    {
+      "id": "fiction-clinic-return-survey",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "复诊患者给出的满分服务",
+      "subtitle": "满意度调查遗漏了哪些人",
+      "subject": "医学",
+      "difficulty": "中等",
+      "background": "岚桥诊所希望评价首次就诊患者的整体服务体验，在季度报告中使用了一份自愿填写的满意度表。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-clinic-return-survey-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-clinic-return-survey-ev1",
+            "fiction-clinic-return-survey-ev2"
+          ],
+          "text": "【虚构练习】诊所在本季度服务过首次就诊患者，也服务过来复诊的旧患者。"
+        },
+        {
+          "id": "fiction-clinic-return-survey-s2",
+          "index": 2,
+          "kind": "assumption",
+          "evidenceIds": [
+            "fiction-clinic-return-survey-ev1",
+            "fiction-clinic-return-survey-ev2"
+          ],
+          "text": "【虚构练习】报告组事先假定，只要取药窗口回收的问卷足够多，得到的满意比例就能代表全部首次就诊患者。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-clinic-return-survey-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-clinic-return-survey-ev1",
+            "fiction-clinic-return-survey-ev2"
+          ],
+          "text": "【虚构练习】问卷只放在复诊取药窗口，完成取药的患者可自行扫码填写，最终 96% 的作答者给出满意评价。"
+        },
+        {
+          "id": "fiction-clinic-return-survey-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-clinic-return-survey-ev1",
+            "fiction-clinic-return-survey-ev2"
+          ],
+          "text": "【虚构练习】管理层决定不再追踪首次就诊后未返回的人群，并把该比例作为下一年度基准。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-clinic-return-survey-ev1",
+          "label": "问卷投放方式",
+          "type": "table",
+          "preview": "取药窗口的自愿问卷",
+          "content": [
+            "投放点：复诊取药窗口",
+            "填写方式：患者自愿扫码",
+            "统计对象：实际完成问卷者"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-clinic-return-survey-ev2",
+          "label": "体验调查目标",
+          "type": "table",
+          "preview": "季度报告拟回答的问题",
+          "content": [
+            "目标：首次就诊者的整体体验",
+            "未记录：未再返回者的体验",
+            "未区分：首诊与复诊作答者"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-clinic-return-survey-s2",
+      "fallacyType": "sampling-bias",
+      "whyConvincing": "复诊取药窗口天然更容易覆盖愿意回来的人，首次就诊后流失或不再取药者难以进入样本。高满意比例只描述实际作答者，不能直接推广到全部首诊患者。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，诊所改用首诊登记名单进行随访后，发现未复诊者的评价与复诊作答者存在明显差别，报告改为分别呈现各群体。",
+      "correction": "以首诊登记名册为抽样框，随机邀请首诊患者，区分首诊与复诊身份，并把未回应率及群体差异纳入报告。",
+      "sources": [],
+      "hints": [
+        "问卷放的位置决定了谁更容易看到它。",
+        "没有回来取药的人进入了样本吗？"
+      ]
+    },
+    {
+      "id": "fiction-sports-club-fitness",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "社团名册上的全校体能",
+      "subtitle": "随机抽取是否一定具有代表性",
+      "subject": "体育科学",
+      "difficulty": "较难",
+      "background": "启明中学准备估计全体学生的耐力水平，研究助理设计了一个看似随机的抽测方案。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-sports-club-fitness-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-sports-club-fitness-ev1",
+            "fiction-sports-club-fitness-ev2"
+          ],
+          "text": "【虚构练习】学校登记了全体学生名册，也维护着篮球、田径和游泳三个课外体育社团的成员名册。"
+        },
+        {
+          "id": "fiction-sports-club-fitness-s2",
+          "index": 2,
+          "kind": "assumption",
+          "evidenceIds": [
+            "fiction-sports-club-fitness-ev1",
+            "fiction-sports-club-fitness-ev2"
+          ],
+          "text": "【虚构练习】助理在抽测前就认定，只要在社团名册内使用随机数抽取，得到的均值就能无偏估计全校学生水平。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-sports-club-fitness-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-sports-club-fitness-ev1",
+            "fiction-sports-club-fitness-ev2"
+          ],
+          "text": "【虚构练习】助理从三个体育社团名册中随机抽取 300 人，每个人都完成了同一项耐力测试。"
+        },
+        {
+          "id": "fiction-sports-club-fitness-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-sports-club-fitness-ev1",
+            "fiction-sports-club-fitness-ev2"
+          ],
+          "text": "【虚构练习】测试记录完整，300 人的均值高于学校上一年度社团内部测试均值。"
+        },
+        {
+          "id": "fiction-sports-club-fitness-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-sports-club-fitness-ev1",
+            "fiction-sports-club-fitness-ev2"
+          ],
+          "text": "【虚构练习】学校据此增加体育社团的招生预算，没有另外抽取非社团学生做对照。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-sports-club-fitness-ev1",
+          "label": "抽测程序",
+          "type": "table",
+          "preview": "随机数用于哪个名册",
+          "content": [
+            "抽样框：三个体育社团成员",
+            "方法：名册内随机抽取 300 人",
+            "完成率：全部完成测试"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-sports-club-fitness-ev2",
+          "label": "校内名册覆盖",
+          "type": "table",
+          "preview": "不同名册包含的对象",
+          "content": [
+            "全校名册：所有在读学生",
+            "社团名册：自愿参加体育社团者",
+            "两份名册并不重合"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-sports-club-fitness-s2",
+      "fallacyType": "sampling-bias",
+      "whyConvincing": "随机性只保证社团名册内部的选择公平，不能扩展到未进入名册的学生。体育社团成员与非成员可能本来就有不同的体能水平。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，学校从全校名册重新分层抽测，得到了不同的均值；原报告被限定为体育社团成员的内部结果。",
+      "correction": "随机抽样必须作用于覆盖目标总体的抽样框。若只能使用社团名册，结论范围就应限定为社团成员。",
+      "sources": [],
+      "hints": [
+        "随机数是在什么名单中使用的？",
+        "随机抽样的代表性首先受哪个名单限制？"
+      ]
+    },
+    {
+      "id": "fiction-owners-group-recycling",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "业主群里的垃圾分类支持率",
+      "subtitle": "高回应率之外的沉默人群",
+      "subject": "社会学",
+      "difficulty": "中等",
+      "background": "禾风里社区准备评估一项垃圾分类方案，调研团队通过线上渠道收集居民意见。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-owners-group-recycling-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-owners-group-recycling-ev1",
+            "fiction-owners-group-recycling-ev2"
+          ],
+          "text": "【虚构练习】社区住户包括业主、租户和短期合住者，方案需要面向所有实际居住者评估。"
+        },
+        {
+          "id": "fiction-owners-group-recycling-s2",
+          "index": 2,
+          "kind": "assumption",
+          "evidenceIds": [
+            "fiction-owners-group-recycling-ev1",
+            "fiction-owners-group-recycling-ev2"
+          ],
+          "text": "【虚构练习】调研团队事先假定，只要业主群里的回收量足够大，线上意见就能代表全部实际居住者。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-owners-group-recycling-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-owners-group-recycling-ev1",
+            "fiction-owners-group-recycling-ev2"
+          ],
+          "text": "【虚构练习】团队只在业主即时通讯群发布问卷，三小时内收到 800 份回答，其中 82% 支持方案。"
+        },
+        {
+          "id": "fiction-owners-group-recycling-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-owners-group-recycling-ev1",
+            "fiction-owners-group-recycling-ev2"
+          ],
+          "text": "【虚构练习】团队把未入群者、租户和未作答者统一视为没有额外意见，不再安排线下调查。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-owners-group-recycling-ev1",
+          "label": "线上回收概况",
+          "type": "table",
+          "preview": "一个渠道形成的 800 份回答",
+          "content": [
+            "唯一渠道：业主通讯群",
+            "回收数量：800 份",
+            "表面支持率：82%"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-owners-group-recycling-ev2",
+          "label": "居住者构成",
+          "type": "table",
+          "preview": "方案涉及的不同群体",
+          "content": [
+            "登记业主",
+            "租户与短期合住者",
+            "不在群内或未作答的居民"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-owners-group-recycling-s2",
+      "fallacyType": "sampling-bias",
+      "whyConvincing": "业主群覆盖和自愿回应共同决定了样本身份。租户、未入群者和不回应者对方案可能持不同看法，高回应数量无法修复这些覆盖缺口。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，社区补充门牌抽样后，租户与业主的支持率出现差别，最终方案按居住类型增加了针对性说明。",
+      "correction": "以实际居住名册或门牌作为抽样基础，主动覆盖租户与未入群者，并分析报告中的回应率与无回应偏差。",
+      "sources": [],
+      "hints": [
+        "谁没有进入业主群？",
+        "800 个回答之外的人是否可能系统性地不同？"
+      ]
+    },
+    {
+      "id": "fiction-day-shift-breakdowns",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "只记录白班的设备故障率",
+      "subtitle": "时间窗口也是一种抽样设计",
+      "subject": "工程学",
+      "difficulty": "困难",
+      "background": "远岫工厂要估计一款包装机全天候运行时的故障频率，维护组整理了自动报警日志。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-day-shift-breakdowns-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-day-shift-breakdowns-ev1",
+            "fiction-day-shift-breakdowns-ev2"
+          ],
+          "text": "【虚构练习】设备分为白班与夜班连续运行，两个班次的负载、环境温度和维护安排并不完全相同。"
+        },
+        {
+          "id": "fiction-day-shift-breakdowns-s2",
+          "index": 2,
+          "kind": "assumption",
+          "evidenceIds": [
+            "fiction-day-shift-breakdowns-ev1",
+            "fiction-day-shift-breakdowns-ev2"
+          ],
+          "text": "【虚构练习】工程师在抽样前认定，只要在白班日志中随机抽取足够天数，结果就能代表所有班次，夜班差异会在长期平均中自动消失。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-day-shift-breakdowns-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-day-shift-breakdowns-ev1",
+            "fiction-day-shift-breakdowns-ev2"
+          ],
+          "text": "【虚构练习】维护组只导出了白班日志，并随机选取其中 60 天计算每日故障次数。"
+        },
+        {
+          "id": "fiction-day-shift-breakdowns-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-day-shift-breakdowns-ev1",
+            "fiction-day-shift-breakdowns-ev2"
+          ],
+          "text": "【虚构练习】白班样本显示故障集中在午后高负载时段，夜班日志尚未进入分析。"
+        },
+        {
+          "id": "fiction-day-shift-breakdowns-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-day-shift-breakdowns-ev1",
+            "fiction-day-shift-breakdowns-ev2"
+          ],
+          "text": "【虚构练习】工厂据此统一调整两个班次的报警阈值和维护频率。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-day-shift-breakdowns-ev1",
+          "label": "日志抽取规则",
+          "type": "table",
+          "preview": "随机抽取发生在白班内部",
+          "content": [
+            "原始数据：白班与夜班日志",
+            "本次导出：仅白班",
+            "样本：随机选取 60 个白班"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-day-shift-breakdowns-ev2",
+          "label": "运行条件记录",
+          "type": "table",
+          "preview": "两个班次的已知差异",
+          "content": [
+            "负载曲线不同",
+            "环境温度不同",
+            "维护时间不同"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-day-shift-breakdowns-s2",
+      "fallacyType": "sampling-bias",
+      "whyConvincing": "时间窗口限定了抽样框，白班内部的随机选择不能代表夜班。已知运行条件不同，更不能假设未观测差异会自行抵消。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，补入夜班日志后，维护组发现故障时段结构不同，于是按班次分别设定阈值，而非沿用统一参数。",
+      "correction": "按班次分层抽样并分别估计故障率，在确认可合并后再计算全天候指标；随机化不能弥补整个班次被排除。",
+      "sources": [],
+      "hints": [
+        "随机选取的 60 天来自哪个时段？",
+        "被完全排除的夜班会怎样影响全天候估计？"
+      ]
+    },
+    {
+      "id": "fiction-incubator-graduates",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "毕业项目总结出的创业公式",
+      "subtitle": "退出项目没有出现在访谈名单里",
+      "subject": "经济学",
+      "difficulty": "简单",
+      "background": "星港创业孵化器希望总结初创项目获得首轮融资的关键因素，委托顾问研究历年项目。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-incubator-graduates-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-incubator-graduates-ev1",
+            "fiction-incubator-graduates-ev2"
+          ],
+          "text": "【虚构练习】孵化器每年接收多个项目，有些完成孵化并继续经营，有些中途退出或停止。"
+        },
+        {
+          "id": "fiction-incubator-graduates-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-incubator-graduates-ev1",
+            "fiction-incubator-graduates-ev2"
+          ],
+          "text": "【虚构练习】顾问只访谈了仍在经营且顺利毕业的项目，整理出它们共同的作息、定价与路演习惯。"
+        },
+        {
+          "id": "fiction-incubator-graduates-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-incubator-graduates-ev1",
+            "fiction-incubator-graduates-ev2"
+          ],
+          "text": "【虚构练习】顾问据此认定，只要新项目复制这些习惯，就能提高获得融资的机会。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-incubator-graduates-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-incubator-graduates-ev1",
+            "fiction-incubator-graduates-ev2"
+          ],
+          "text": "【虚构练习】孵化器把这份共同习惯清单列为所有新项目的执行规范。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-incubator-graduates-ev1",
+          "label": "访谈样本",
+          "type": "table",
+          "preview": "名单来自仍在经营的毕业项目",
+          "content": [
+            "纳入：顺利毕业且继续经营",
+            "未纳入：中途退出项目",
+            "未纳入：停止经营项目"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-incubator-graduates-ev2",
+          "label": "习惯清单",
+          "type": "table",
+          "preview": "被整理出的共同特征",
+          "content": [
+            "固定作息安排",
+            "相似定价方式",
+            "相同路演节奏"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-incubator-graduates-s3",
+      "fallacyType": "survivorship-bias",
+      "whyConvincing": "只留下成功经营的项目，就无法知道退出项目是否也有同样习惯。共同特征可能只是结果伴随现象，而非区分成败的因素。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，顾问补查全部入孵项目后，发现不少退出项目也遵循了相同清单，原清单被改为描述性材料而非融资公式。",
+      "correction": "建立包含退出与停止项目的完整队列，比较不同结果项目的特征，并避免仅凭成功者共性作因果承诺。",
+      "sources": [],
+      "hints": [
+        "谁不在访谈名单里？",
+        "退出项目是否也可能有这些习惯？"
+      ]
+    },
+    {
+      "id": "fiction-orchard-frost-survivors",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "霜冻后果园里的耐寒冠军",
+      "subtitle": "留下的果树能说明全部苗木吗",
+      "subject": "农学",
+      "difficulty": "中等",
+      "background": "青岑试验站比较两种虚构果树的抗寒管理方案，经历一次强霜冻后开展复盘。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-orchard-frost-survivors-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-orchard-frost-survivors-ev1",
+            "fiction-orchard-frost-survivors-ev2"
+          ],
+          "text": "【虚构练习】试验站在同一片果园栽种了全部苗木，并分别记录两套覆盖保温方案。"
+        },
+        {
+          "id": "fiction-orchard-frost-survivors-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-orchard-frost-survivors-ev1",
+            "fiction-orchard-frost-survivors-ev2"
+          ],
+          "text": "【虚构练习】霜冻后，技术员只测量仍存活且能结果的树，发现甲方案存活树的果实损伤较轻。"
+        },
+        {
+          "id": "fiction-orchard-frost-survivors-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-orchard-frost-survivors-ev1",
+            "fiction-orchard-frost-survivors-ev2"
+          ],
+          "text": "【虚构练习】记录表没有纳入已经冻死或被移除的苗木，也没有比较两组存活比例。"
+        },
+        {
+          "id": "fiction-orchard-frost-survivors-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-orchard-frost-survivors-ev1",
+            "fiction-orchard-frost-survivors-ev2"
+          ],
+          "text": "【虚构练习】技术员由此推断，甲方案对全部栽种苗木的防冻效果都优于乙方案。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-orchard-frost-survivors-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-orchard-frost-survivors-ev1",
+            "fiction-orchard-frost-survivors-ev2"
+          ],
+          "text": "【虚构练习】试验站准备在下一年度全面采用甲方案。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-orchard-frost-survivors-ev1",
+          "label": "霜冻后测量表",
+          "type": "table",
+          "preview": "只含仍能结果的树",
+          "content": [
+            "指标：存活树果实损伤",
+            "缺失：冻死苗木",
+            "缺失：被移除苗木"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-orchard-frost-survivors-ev2",
+          "label": "方案比较所需记录",
+          "type": "table",
+          "preview": "完整复盘需要哪些信息",
+          "content": [
+            "各组最初栽种数量",
+            "各组存活与结果数量",
+            "存活树的果实损伤"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-orchard-frost-survivors-s4",
+      "fallacyType": "survivorship-bias",
+      "whyConvincing": "存活并结果的树已经通过霜冻筛选。若两组存活比例不同，只比较存活树的损伤会把最重要的损失排除在外。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，补回最初栽种与死亡记录后，技术员改为同时报告存活率和存活树损伤，原结论因证据不足被暂停。",
+      "correction": "以全部初始苗木为分析队列，联合比较存活、结果和损伤指标；不能只分析筛选后仍可见的个体。",
+      "sources": [],
+      "hints": [
+        "测量表中的树经历了什么筛选？",
+        "比较方案时，最初栽种数量为什么重要？"
+      ]
+    },
+    {
+      "id": "fiction-course-completers",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "结课学霸的学习经验帖",
+      "subtitle": "高分完成者之外的学习轨迹",
+      "subject": "教育学",
+      "difficulty": "中等",
+      "background": "栖云在线学院想改进一门编程课，课程团队收集学员经验以判断现有节奏是否合适。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-course-completers-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-course-completers-ev1",
+            "fiction-course-completers-ev2"
+          ],
+          "text": "【虚构练习】课程注册者包含完成全部单元的人，也包括中途停学、转班和未通过测验的人。"
+        },
+        {
+          "id": "fiction-course-completers-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-course-completers-ev1",
+            "fiction-course-completers-ev2"
+          ],
+          "text": "【虚构练习】团队只邀请结课且成绩在前 20% 的学员撰写经验，发现他们普遍能适应每日三小时的学习节奏。"
+        },
+        {
+          "id": "fiction-course-completers-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-course-completers-ev1",
+            "fiction-course-completers-ev2"
+          ],
+          "text": "【虚构练习】团队据此判断，每日三小时的节奏适合全部注册学员，不会促使学员退出。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-course-completers-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-course-completers-ev1",
+            "fiction-course-completers-ev2"
+          ],
+          "text": "【虚构练习】学院把该节奏设为统一要求，并取消对中途停学原因的追加访谈。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-course-completers-ev1",
+          "label": "经验作者筛选",
+          "type": "table",
+          "preview": "作者已经通过两道筛选",
+          "content": [
+            "条件一：完成全部课程",
+            "条件二：成绩位于前 20%",
+            "未邀请：停学与未通过者"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-course-completers-ev2",
+          "label": "注册学员去向",
+          "type": "table",
+          "preview": "完整课程队列包含不同结果",
+          "content": [
+            "结课且高分",
+            "结课但成绩一般",
+            "停学、转班或未通过"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-course-completers-s3",
+      "fallacyType": "survivorship-bias",
+      "whyConvincing": "能适应高强度节奏的人更容易结课并取得高分。只看他们，就把可能因节奏而退出的学员排除在证据之外。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，学院补充追踪全部注册者后，发现不同学员对节奏的适应差异明显，改为提供多种学习进度。",
+      "correction": "从全部注册者出发追踪完成与退出，比较不同节奏下的完成率和学习结果，不让完成者替所有人作证。",
+      "sources": [],
+      "hints": [
+        "经验帖作者已经通过了哪些筛选？",
+        "最需要了解节奏影响的人可能在哪里？"
+      ]
+    },
+    {
+      "id": "fiction-standing-bridges",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "老桥巡检得出的耐久结论",
+      "subtitle": "仍矗立结构背后的缺失样本",
+      "subject": "工程学",
+      "difficulty": "困难",
+      "background": "衡岳设施中心研究一批同龄桥梁的耐久设计，希望评估某种早期施工方法是否可靠。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-standing-bridges-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-standing-bridges-ev1",
+            "fiction-standing-bridges-ev2"
+          ],
+          "text": "【虚构练习】该施工方法曾用于一批桥梁，中心目前能直接巡检的是仍在服役的桥梁。"
+        },
+        {
+          "id": "fiction-standing-bridges-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-standing-bridges-ev1",
+            "fiction-standing-bridges-ev2"
+          ],
+          "text": "【虚构练习】巡检队发现现存桥梁的关键构件损伤普遍较轻，便汇总了这些构件的维护记录。"
+        },
+        {
+          "id": "fiction-standing-bridges-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-standing-bridges-ev1",
+            "fiction-standing-bridges-ev2"
+          ],
+          "text": "【虚构练习】早年因严重损伤而拆除或停用的桥梁没有进入本次巡检档案。"
+        },
+        {
+          "id": "fiction-standing-bridges-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-standing-bridges-ev1",
+            "fiction-standing-bridges-ev2"
+          ],
+          "text": "【虚构练习】报告由此认定，该施工方法在全部原始桥梁上都表现出了良好耐久性。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-standing-bridges-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-standing-bridges-ev1",
+            "fiction-standing-bridges-ev2"
+          ],
+          "text": "【虚构练习】中心把现存桥梁的损伤率当作整批原始桥梁的长期损伤率。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-standing-bridges-ev1",
+          "label": "本次巡检范围",
+          "type": "table",
+          "preview": "现存且仍可接近的结构",
+          "content": [
+            "纳入：仍在服役的桥梁",
+            "指标：关键构件当前损伤",
+            "未纳入：已拆除与停用桥梁"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-standing-bridges-ev2",
+          "label": "耐久评价口径",
+          "type": "table",
+          "preview": "当前状态与完整队列",
+          "content": [
+            "当前损伤率：以现存桥梁为分母",
+            "目标损伤率：以原始桥梁为分母",
+            "两种分母并不相同"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-standing-bridges-s4",
+      "fallacyType": "survivorship-bias",
+      "whyConvincing": "能保留至今的桥梁可能已经历耐久筛选，拆除和停用桥梁恰可能包含最严重的损伤。把现存者分母当作原始队列会低估长期问题。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，中心补建历史桥梁清单后，将已拆除结构纳入回顾，原报告的结论范围被缩小为现存桥梁的当前状态。",
+      "correction": "追踪全部原始桥梁的去向和拆除原因，分别报告现存状态与全寿命结果，避免把存留等同于整体耐久。",
+      "sources": [],
+      "hints": [
+        "现存桥梁是否经历过多年的筛选？",
+        "两个损伤率的分母有什么不同？"
+      ]
+    },
+    {
+      "id": "fiction-aquarium-arrivals",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "抵达水族箱的鱼都很耐运输",
+      "subtitle": "到货记录没有覆盖整次运输",
+      "subject": "生态学",
+      "difficulty": "较难",
+      "background": "蓝汐水族研究中心比较两种虚构运输包装，希望判断它们对远程运送观赏鱼的综合影响。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-aquarium-arrivals-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-aquarium-arrivals-ev1",
+            "fiction-aquarium-arrivals-ev2"
+          ],
+          "text": "【虚构练习】每批鱼在出发前都被编号，并分配到甲、乙两种包装，研究中心保存了出发清单。"
+        },
+        {
+          "id": "fiction-aquarium-arrivals-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-aquarium-arrivals-ev1",
+            "fiction-aquarium-arrivals-ev2"
+          ],
+          "text": "【虚构练习】复盘员只检查抵达时仍存活且活跃的鱼，记录显示甲包装中的这些鱼摄食恢复更快。"
+        },
+        {
+          "id": "fiction-aquarium-arrivals-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-aquarium-arrivals-ev1",
+            "fiction-aquarium-arrivals-ev2"
+          ],
+          "text": "【虚构练习】抵达前死亡或状态过弱而被隔离的鱼未进入摄食比较。"
+        },
+        {
+          "id": "fiction-aquarium-arrivals-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-aquarium-arrivals-ev1",
+            "fiction-aquarium-arrivals-ev2"
+          ],
+          "text": "【虚构练习】复盘员没有按出发编号统计两组的存活率与隔离率。"
+        },
+        {
+          "id": "fiction-aquarium-arrivals-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-aquarium-arrivals-ev1",
+            "fiction-aquarium-arrivals-ev2"
+          ],
+          "text": "【虚构练习】复盘员由此断言，甲包装对所有出发鱼苗都比乙包装更安全。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-aquarium-arrivals-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-aquarium-arrivals-ev1",
+            "fiction-aquarium-arrivals-ev2"
+          ],
+          "text": "【虚构练习】中心准备仅凭摄食恢复速度选择甲包装。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-aquarium-arrivals-ev1",
+          "label": "摄食观察对象",
+          "type": "table",
+          "preview": "到货后仍存活且活跃的鱼",
+          "content": [
+            "观察指标：恢复摄食时间",
+            "纳入：存活且活跃个体",
+            "排除：死亡与隔离个体"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-aquarium-arrivals-ev2",
+          "label": "运输安全指标",
+          "type": "table",
+          "preview": "出发清单可支持的评价",
+          "content": [
+            "各包装出发数量",
+            "到货存活与隔离数量",
+            "存活个体的恢复情况"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-aquarium-arrivals-s5",
+      "fallacyType": "survivorship-bias",
+      "whyConvincing": "摄食比较只保留到货后状态好的鱼，忽略了包装可能影响的存活与隔离结果。恢复更快不等于整批运输更安全。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，中心按出发编号补齐结局后，改为综合比较存活率、隔离率与恢复时间，不再仅凭存活者表现下结论。",
+      "correction": "对全部出发个体进行意向分组分析，优先核对死亡和缺失，再在存活者中比较恢复指标。",
+      "sources": [],
+      "hints": [
+        "哪些鱼无法参与恢复摄食的比较？",
+        "运输安全应只看抵达后的表现吗？"
+      ]
+    },
+    {
+      "id": "fiction-regression-force",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "把分数回落称为统计拉力",
+      "subtitle": "抽象规律被写成了物理作用",
+      "subject": "心理学",
+      "difficulty": "中等",
+      "background": "望津学习实验室观察一批虚构学生的前后两次测验，研究者试图解释第二次分数的变化。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-regression-force-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-regression-force-ev1",
+            "fiction-regression-force-ev2"
+          ],
+          "text": "【虚构练习】学生先后完成难度相近的测验，单次得分会受准备状态、注意力和随机波动影响。"
+        },
+        {
+          "id": "fiction-regression-force-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-regression-force-ev1",
+            "fiction-regression-force-ev2"
+          ],
+          "text": "【虚构练习】第一次得分极高的学生，第二次平均得分有所回落；第一次极低的学生则有回升。"
+        },
+        {
+          "id": "fiction-regression-force-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-regression-force-ev1",
+            "fiction-regression-force-ev2"
+          ],
+          "text": "【虚构练习】研究者据此提出，存在一种名为统计回拉力的实际力量，会主动压低高分学生的下一次表现。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-regression-force-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-regression-force-ev1",
+            "fiction-regression-force-ev2"
+          ],
+          "text": "【虚构练习】实验室据此设计所谓抵抗回拉力的训练，而不检查测量波动与抽样条件。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-regression-force-ev1",
+          "label": "两次测验概况",
+          "type": "table",
+          "preview": "分组后的平均变化",
+          "content": [
+            "首次极高分组：第二次均值回落",
+            "首次极低分组：第二次均值回升",
+            "两次测验难度相近"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-regression-force-ev2",
+          "label": "可能影响因素",
+          "type": "table",
+          "preview": "单次测量中的非系统波动",
+          "content": [
+            "当日注意力",
+            "准备状态",
+            "题目熟悉度与随机波动"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-regression-force-s3",
+      "fallacyType": "reification",
+      "whyConvincing": "按首次极端分数分组后，随机波动足以造成第二次向中间回落。把条件期望的统计规律命名成一种真实拉力，并赋予主动作用，是把抽象关系实体化。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，复核分析控制了测量误差并检查分组方式后，研究者撤回实际力量的说法，把现象改为统计描述。",
+      "correction": "用测量误差、极端分组与条件分布解释变化，避免把数学模型中的关系当作可独立干预的物理机制。",
+      "sources": [],
+      "hints": [
+        "第一次极端分数里是否包含偶然波动？",
+        "给统计现象命名是否就证明了实际力量存在？"
+      ]
+    },
+    {
+      "id": "fiction-index-gravity",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "幸福指数重心在推人迁徙",
+      "subtitle": "指标坐标能否成为迁移动力",
+      "subject": "社会学",
+      "difficulty": "较难",
+      "background": "某虚构城市研究组计算各社区生活满意指数，并用加权平均位置制作年度展示图。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-index-gravity-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-index-gravity-ev1",
+            "fiction-index-gravity-ev2"
+          ],
+          "text": "【虚构练习】研究组把人口数量作为权重，将各社区满意指数汇总为一个用于可视化的人均指标重心。"
+        },
+        {
+          "id": "fiction-index-gravity-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-index-gravity-ev1",
+            "fiction-index-gravity-ev2"
+          ],
+          "text": "【虚构练习】年度图显示指标重心向东移动，同期东部社区人口也有所增加。"
+        },
+        {
+          "id": "fiction-index-gravity-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-index-gravity-ev1",
+            "fiction-index-gravity-ev2"
+          ],
+          "text": "【虚构练习】同期住房价格、通勤线路和建设项目的记录尚未纳入分析。"
+        },
+        {
+          "id": "fiction-index-gravity-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-index-gravity-ev1",
+            "fiction-index-gravity-ev2"
+          ],
+          "text": "【虚构练习】讲解员由此声称，指标重心产生了向东的吸引力，直接推动居民迁往东部。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-index-gravity-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-index-gravity-ev1",
+            "fiction-index-gravity-ev2"
+          ],
+          "text": "【虚构练习】报告不再考察住房价格、通勤与建设变化，而把重心本身列为迁徙原因。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-index-gravity-ev1",
+          "label": "重心计算说明",
+          "type": "table",
+          "preview": "展示图中的统计构造",
+          "content": [
+            "输入：各社区满意指数",
+            "权重：社区人口",
+            "输出：加权汇总位置"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-index-gravity-ev2",
+          "label": "同期城市记录",
+          "type": "table",
+          "preview": "可能相关的实际条件",
+          "content": [
+            "东部住房供给变化",
+            "公共交通线路调整",
+            "就业岗位布局变化"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-index-gravity-s4",
+      "fallacyType": "reification",
+      "whyConvincing": "指标重心是人口与评分经过计算形成的展示量，不是独立存在的作用主体。它的移动可以描述数据变化，却不能据此获得推动人口迁移的因果力量。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，研究组把重心图保留为可视化摘要，并另行分析住房、交通和岗位等现实因素，撤回重心吸引居民的表述。",
+      "correction": "区分统计汇总量与现实机制；解释迁移需要可检验的社会过程证据，而不是赋予指标坐标物理作用。",
+      "sources": [],
+      "hints": [
+        "重心是怎样计算出来的？",
+        "计算结果的位置变化是否等于现实中的推动力？"
+      ]
+    },
+    {
+      "id": "fiction-correlation-field",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "相关图里的粒子聚集力",
+      "subtitle": "模型系数不是实验室里的场",
+      "subject": "物理学",
+      "difficulty": "困难",
+      "background": "虚构材料实验室用统计模型描述颗粒在图像中的共同出现，随后讨论颗粒聚集的原因。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-correlation-field-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-correlation-field-ev1",
+            "fiction-correlation-field-ev2"
+          ],
+          "text": "【虚构练习】研究人员从图像计算颗粒位置之间的关联系数，用于概括空间分布的相似程度。"
+        },
+        {
+          "id": "fiction-correlation-field-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-correlation-field-ev1",
+            "fiction-correlation-field-ev2"
+          ],
+          "text": "【虚构练习】某些区域的关联系数较高，图像同时显示这些区域的颗粒更密集。"
+        },
+        {
+          "id": "fiction-correlation-field-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-correlation-field-ev1",
+            "fiction-correlation-field-ev2"
+          ],
+          "text": "【虚构练习】现有记录没有测量任何新的相互作用，也没有排除气流和液体黏附。"
+        },
+        {
+          "id": "fiction-correlation-field-s4",
+          "index": 4,
+          "kind": "assumption",
+          "evidenceIds": [
+            "fiction-correlation-field-ev1",
+            "fiction-correlation-field-ev2"
+          ],
+          "text": "【虚构练习】研究人员把高关联系数解释为一种真实的相关场，并认为该场像引力一样把颗粒拉到一起。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-correlation-field-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-correlation-field-ev1",
+            "fiction-correlation-field-ev2"
+          ],
+          "text": "【虚构练习】团队准备根据相关系数直接计算所谓场强，替代物理实验。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-correlation-field-ev1",
+          "label": "图像统计量",
+          "type": "table",
+          "preview": "模型实际计算的内容",
+          "content": [
+            "输入：颗粒位置坐标",
+            "输出：空间关联系数",
+            "用途：描述共同分布模式"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-correlation-field-ev2",
+          "label": "待检验物理机制",
+          "type": "table",
+          "preview": "尚未排除的现实过程",
+          "content": [
+            "气流输送",
+            "液体黏附",
+            "其他未测量相互作用"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-correlation-field-s4",
+      "fallacyType": "reification",
+      "whyConvincing": "相关系数是位置数据的函数，不是仪器测得的物理场。给高系数附加吸引作用，混淆了描述模型与实体机制。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，团队改用受控物理实验检验气流和黏附，统计图仅用于定位现象，不再被当作新场的证据。",
+      "correction": "模型量可以指导机制假设，但实体作用需要独立测量与干预证据，不能从统计系数直接命名出来。",
+      "sources": [],
+      "hints": [
+        "相关系数的输入和输出是什么？",
+        "描述分布的统计量何时变成了物理实体？"
+      ]
+    },
+    {
+      "id": "fiction-standard-deviation-spring",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "标准差弹簧与成绩回升",
+      "subtitle": "离散程度被当成干预机制",
+      "subject": "教育学",
+      "difficulty": "简单",
+      "background": "松崖培训学校发现不同虚构学生的周测成绩有高有低，教研员用一种形象说法解释后续变化。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-standard-deviation-spring-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-standard-deviation-spring-ev1",
+            "fiction-standard-deviation-spring-ev2"
+          ],
+          "text": "【虚构练习】教研组用标准差概括班级成绩的离散程度，每次周测都会重新计算。"
+        },
+        {
+          "id": "fiction-standard-deviation-spring-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-standard-deviation-spring-ev1",
+            "fiction-standard-deviation-spring-ev2"
+          ],
+          "text": "【虚构练习】一名学生某周成绩远离班级均值，下一周成绩更接近均值。"
+        },
+        {
+          "id": "fiction-standard-deviation-spring-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-standard-deviation-spring-ev1",
+            "fiction-standard-deviation-spring-ev2"
+          ],
+          "text": "【虚构练习】教研员认为，标准差像弹簧一样伸长了，因此产生了把学生拉回均值的实际恢复力。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-standard-deviation-spring-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-standard-deviation-spring-ev1",
+            "fiction-standard-deviation-spring-ev2"
+          ],
+          "text": "【虚构练习】教研组据此宣称无需了解学习过程，标准差本身就会改善偏离学生的成绩。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-standard-deviation-spring-ev1",
+          "label": "周测统计",
+          "type": "table",
+          "preview": "每次成绩分布的摘要",
+          "content": [
+            "均值：描述集中位置",
+            "标准差：描述离散程度",
+            "本次变化：个别成绩更接近均值"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-standard-deviation-spring-ev2",
+          "label": "学生周记录",
+          "type": "table",
+          "preview": "统计量未包含的信息",
+          "content": [
+            "每周学习时长",
+            "身体与情绪状态",
+            "题目难度与偶然发挥"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-standard-deviation-spring-s3",
+      "fallacyType": "reification",
+      "whyConvincing": "标准差只是成绩分布的摘要，不会对学生施加恢复力。个别成绩变化需要从学习、测量和随机波动等实际过程解释。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，教研员把弹簧说法限定为不恰当的比喻并撤回，后续改用具体学习记录分析成绩变化。",
+      "correction": "把标准差严格用作离散程度指标，不让统计量替代学习与测量机制，也不由其推导自动改善。",
+      "sources": [],
+      "hints": [
+        "标准差在计算中承担什么功能？",
+        "一个描述离散程度的数值能主动改变学生吗？"
+      ]
+    },
+    {
+      "id": "fiction-shoeprint-match",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "稀有鞋印与唯一的嫌疑人",
+      "subtitle": "证据巧合概率被当成有罪概率",
+      "subject": "法学",
+      "difficulty": "中等",
+      "background": "虚构侦探社演练一宗仓库失窃案，学员需要根据鞋印证据评价一条指控。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-shoeprint-match-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-shoeprint-match-ev1",
+            "fiction-shoeprint-match-ev2"
+          ],
+          "text": "【虚构练习】现场留下一种鞋底花纹，调查员找到一名穿同款鞋的嫌疑人，并假设城市中有大量其他可能穿鞋者。"
+        },
+        {
+          "id": "fiction-shoeprint-match-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-shoeprint-match-ev1",
+            "fiction-shoeprint-match-ev2"
+          ],
+          "text": "【虚构练习】实验室估计，随机一名无关人员恰好拥有同款鞋的概率约为五千分之一。"
+        },
+        {
+          "id": "fiction-shoeprint-match-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-shoeprint-match-ev1",
+            "fiction-shoeprint-match-ev2"
+          ],
+          "text": "【虚构练习】指控者据此断言，该嫌疑人无罪的概率只有五千分之一，因此有罪概率为 99.98%。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-shoeprint-match-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-shoeprint-match-ev1",
+            "fiction-shoeprint-match-ev2"
+          ],
+          "text": "【虚构练习】指控者没有估计同城同款鞋人数，也没有考虑其他证据便要求定案。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-shoeprint-match-ev1",
+          "label": "鞋印检验",
+          "type": "table",
+          "preview": "已知的条件概率",
+          "content": [
+            "同款鞋在无关人群中的估计比例：1/5000",
+            "现场鞋印与嫌疑人鞋底花纹一致",
+            "检验未计算嫌疑人有罪概率"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-shoeprint-match-ev2",
+          "label": "人群规模问题",
+          "type": "table",
+          "preview": "城市中可能出现的同款鞋",
+          "content": [
+            "需要同城鞋款持有情况",
+            "需要进入现场者的基础信息",
+            "需要结合其他独立证据"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-shoeprint-match-s3",
+      "fallacyType": "prosecutor",
+      "whyConvincing": "随机无关者拥有同款鞋的概率很小，不等于拥有同款鞋者无罪的概率同样小。若城市中同款鞋持有者很多，仍会出现多个可能人选。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，演练复核员补充同城持有者与进入现场机会后，要求把鞋印仅作为一项证据，而不是直接给出有罪概率。",
+      "correction": "区分 P(同款鞋｜无关) 与 P(有罪｜同款鞋)，结合可能人选数量、先验信息和其他证据进行更新。",
+      "sources": [],
+      "hints": [
+        "五千分之一描述的是哪个条件下的概率？",
+        "如果城市很大，同款鞋可能有多少人？"
+      ]
+    },
+    {
+      "id": "fiction-email-coincidence",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "罕见邮箱名指向谁",
+      "subtitle": "低巧合率不等于低误认率",
+      "subject": "信息安全",
+      "difficulty": "较难",
+      "background": "虚构平台安全课程给出一次账号归属调查，要求学员审查仅凭邮箱名称作出的身份判断。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-email-coincidence-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-email-coincidence-ev1",
+            "fiction-email-coincidence-ev2"
+          ],
+          "text": "【虚构练习】一个匿名账号使用了罕见邮箱名，调查者发现候选人林某也曾在公开页面使用相同名称。"
+        },
+        {
+          "id": "fiction-email-coincidence-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-email-coincidence-ev1",
+            "fiction-email-coincidence-ev2"
+          ],
+          "text": "【虚构练习】课程设定随机一名无关用户使用该邮箱名的概率为十万分之一。"
+        },
+        {
+          "id": "fiction-email-coincidence-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-email-coincidence-ev1",
+            "fiction-email-coincidence-ev2"
+          ],
+          "text": "【虚构练习】平台核查显示，该匿名账号与林某尚无登录、设备或时间层面的共同记录。"
+        },
+        {
+          "id": "fiction-email-coincidence-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-email-coincidence-ev1",
+            "fiction-email-coincidence-ev2"
+          ],
+          "text": "【虚构练习】调查者由此声称，林某被误认的概率仅为十万分之一，所以匿名账号几乎可以确定属于林某。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-email-coincidence-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-email-coincidence-ev1",
+            "fiction-email-coincidence-ev2"
+          ],
+          "text": "【虚构练习】调查者忽略平台用户规模、名称共享来源和登录记录，直接作出归属结论。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-email-coincidence-ev1",
+          "label": "名称比对记录",
+          "type": "table",
+          "preview": "一个极低的名义巧合概率",
+          "content": [
+            "随机无关用户使用同名概率：1/100000",
+            "候选人与匿名账号出现同名",
+            "尚无登录或设备证据"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-email-coincidence-ev2",
+          "label": "归属判断信息",
+          "type": "table",
+          "preview": "名称之外仍需核查的内容",
+          "content": [
+            "平台用户总体规模",
+            "名称是否来自共享素材",
+            "登录、设备与时间记录"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-email-coincidence-s4",
+      "fallacyType": "prosecutor",
+      "whyConvincing": "无关用户使用同名的低概率是在无关条件下计算，不能直接倒转为林某被误认的概率。用户基数和共享来源会改变出现同名者的期望数量。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，课程要求学员补充账号证据后，姓名巧合被降级为线索，不再单独用于确认账号归属。",
+      "correction": "用合适的参考总体和先验可能性计算证据更新，并寻找登录、设备等独立信息，避免交换条件与结论。",
+      "sources": [],
+      "hints": [
+        "十万分之一的前提条件是什么？",
+        "把条件与结论交换后，还是同一个概率吗？"
+      ]
+    },
+    {
+      "id": "fiction-reagent-contamination",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "低误报率试纸与污染源",
+      "subtitle": "随机匹配罕见并不锁定来源",
+      "subject": "化学",
+      "difficulty": "困难",
+      "background": "虚构水质课堂模拟一次样品污染排查，学员需要判断一种罕见显色反应能否锁定某支试管。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-reagent-contamination-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-reagent-contamination-ev1",
+            "fiction-reagent-contamination-ev2"
+          ],
+          "text": "【虚构练习】样品出现特定显色，排查者发现甲试管也有相同反应，其余操作记录尚待整理。"
+        },
+        {
+          "id": "fiction-reagent-contamination-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-reagent-contamination-ev1",
+            "fiction-reagent-contamination-ev2"
+          ],
+          "text": "【虚构练习】已知在样品未受甲试管污染的条件下，偶然出现该显色的概率被估计为万分之一。"
+        },
+        {
+          "id": "fiction-reagent-contamination-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-reagent-contamination-ev1",
+            "fiction-reagent-contamination-ev2"
+          ],
+          "text": "【虚构练习】操作记录显示，样品与甲试管的接触顺序尚未理清，其他污染源也未被排除。"
+        },
+        {
+          "id": "fiction-reagent-contamination-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-reagent-contamination-ev1",
+            "fiction-reagent-contamination-ev2"
+          ],
+          "text": "【虚构练习】排查者由此推断，样品未受甲试管污染的概率只有万分之一。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-reagent-contamination-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-reagent-contamination-ev1",
+            "fiction-reagent-contamination-ev2"
+          ],
+          "text": "【虚构练习】排查者跳过其他潜在污染源与操作顺序检查，直接认定甲试管是唯一来源。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-reagent-contamination-ev1",
+          "label": "显色试验说明",
+          "type": "table",
+          "preview": "概率估计的条件",
+          "content": [
+            "条件：未受甲试管污染",
+            "事件：偶然出现相同显色",
+            "估计概率：1/10000"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-reagent-contamination-ev2",
+          "label": "污染排查清单",
+          "type": "table",
+          "preview": "尚未补齐的证据",
+          "content": [
+            "其他潜在污染源",
+            "样品与试管操作顺序",
+            "对照组与重复试验"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-reagent-contamination-s4",
+      "fallacyType": "prosecutor",
+      "whyConvincing": "万分之一描述未受甲试管污染时观察到显色的机会，不是观察到显色后未受污染的概率。后者还需要不同污染源的先验可能性与证据。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，课堂加入对照实验和操作记录后，学员被要求比较多个污染假设，不再把显色概率直接倒转为结论。",
+      "correction": "分别评估各污染假设下出现证据的可能性，再结合基础可能性与操作记录更新，严格区分两个条件概率方向。",
+      "sources": [],
+      "hints": [
+        "概率估计以什么条件开头？",
+        "观察到显色后，原条件能直接换到结论位置吗？"
+      ]
+    },
+    {
+      "id": "fiction-handwriting-author",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "相似笔迹能证明作者吗",
+      "subtitle": "随机相似概率不能直接倒转",
+      "subject": "语言学",
+      "difficulty": "简单",
+      "background": "虚构手稿鉴赏课展示一张匿名便笺，学员需要评价关于作者身份的推理。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-handwriting-author-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-handwriting-author-ev1",
+            "fiction-handwriting-author-ev2"
+          ],
+          "text": "【虚构练习】匿名便笺的若干笔画特征与甲同学的书写样本相似，班上还有多名可能书写者。"
+        },
+        {
+          "id": "fiction-handwriting-author-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-handwriting-author-ev1",
+            "fiction-handwriting-author-ev2"
+          ],
+          "text": "【虚构练习】课程假设随机一名无关同学也呈现这些特征的概率为二百分之一。"
+        },
+        {
+          "id": "fiction-handwriting-author-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-handwriting-author-ev1",
+            "fiction-handwriting-author-ev2"
+          ],
+          "text": "【虚构练习】班级里还有多名可能书写者，纸张、书写时间与更多样本尚未核对。"
+        },
+        {
+          "id": "fiction-handwriting-author-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-handwriting-author-ev1",
+            "fiction-handwriting-author-ev2"
+          ],
+          "text": "【虚构练习】学员没有估计匿名便笺作者的基础可能性，也没有比较其他候选人的特征。"
+        },
+        {
+          "id": "fiction-handwriting-author-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-handwriting-author-ev1",
+            "fiction-handwriting-author-ev2"
+          ],
+          "text": "【虚构练习】有学员由此认定，甲同学不是作者的概率只有二百分之一。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-handwriting-author-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-handwriting-author-ev1",
+            "fiction-handwriting-author-ev2"
+          ],
+          "text": "【虚构练习】该学员主张无需考虑班级人数和其他书写证据即可确认作者。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-handwriting-author-ev1",
+          "label": "笔迹相似记录",
+          "type": "table",
+          "preview": "已知特征与估计",
+          "content": [
+            "匿名便笺与甲样本部分相似",
+            "随机无关者相似概率：1/200",
+            "未估计匿名便笺作者先验"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-handwriting-author-ev2",
+          "label": "候选作者范围",
+          "type": "table",
+          "preview": "便笺可能来自的人",
+          "content": [
+            "班级中有多名可能书写者",
+            "其他人也可能具有相似特征",
+            "书写时间与纸张线索尚未检查"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-handwriting-author-s5",
+      "fallacyType": "prosecutor",
+      "whyConvincing": "随机无关者相似的概率不是甲在相似证据下无罪或非作者的概率。候选人数与其他证据都会影响后验判断。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，课程把笔迹相似作为有限强度的线索，并加入纸张、时间和更多样本比较，撤回直接确认作者的说法。",
+      "correction": "明确概率的条件方向，结合候选作者基础范围与多项证据；不能把 1/200 直接改写成甲非作者的概率。",
+      "sources": [],
+      "hints": [
+        "二百分之一说的是无关者出现什么？",
+        "甲是不是作者的概率还缺哪些信息？"
+      ]
+    },
+    {
+      "id": "fiction-drink-many-flavors",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "二十种饮料里的一次显著",
+      "subtitle": "多次比较后的单个阳性结果",
+      "subject": "食品科学",
+      "difficulty": "简单",
+      "background": "虚构饮品实验室研究一款基础配方，试验者想找出能改善精神状态的口味。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-drink-many-flavors-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-drink-many-flavors-ev1",
+            "fiction-drink-many-flavors-ev2"
+          ],
+          "text": "【虚构练习】实验室把同一基础配方调配成 20 种口味，每种分别与清水组比较注意力得分。"
+        },
+        {
+          "id": "fiction-drink-many-flavors-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-drink-many-flavors-ev1",
+            "fiction-drink-many-flavors-ev2"
+          ],
+          "text": "【虚构练习】20 次独立显著性检验都采用 p<0.05 的阈值，只有荔枝味一次达到阈值，其余均未达到。"
+        },
+        {
+          "id": "fiction-drink-many-flavors-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-drink-many-flavors-ev1",
+            "fiction-drink-many-flavors-ev2"
+          ],
+          "text": "【虚构练习】研究者据此认定，荔枝味已被可靠证明能改善注意力，无需考虑其余 19 次检验。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-drink-many-flavors-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-drink-many-flavors-ev1",
+            "fiction-drink-many-flavors-ev2"
+          ],
+          "text": "【虚构练习】团队只保留荔枝味结果准备发布，不调整显著性标准。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-drink-many-flavors-ev1",
+          "label": "试验比较清单",
+          "type": "table",
+          "preview": "20 种口味分别检验",
+          "content": [
+            "比较数量：20 次",
+            "单次阈值：p<0.05",
+            "达到阈值：仅荔枝味"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-drink-many-flavors-ev2",
+          "label": "分析计划记录",
+          "type": "table",
+          "preview": "检验前后的处理",
+          "content": [
+            "事先未指定唯一主要口味",
+            "事后只展示荔枝味",
+            "未进行多次检验的校正"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-drink-many-flavors-s3",
+      "fallacyType": "multiple-testing",
+      "whyConvincing": "检验次数越多，即使各口味都无效，也更容易出现至少一次偶然显著。单独摘出一次 p<0.05 而忽略 20 次比较，会夸大证据强度。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，复核员按 20 次比较重新评估后，荔枝味结果不再被单独宣称有效，团队决定预注册并重复针对性试验。",
+      "correction": "披露全部比较，采用合适的多重检验校正，并将事后发现作为待验证假设，而非确证结论。",
+      "sources": [],
+      "hints": [
+        "一次显著是在多少次机会中出现的？",
+        "如果全部口味都无效，做 20 次检验会发生什么？"
+      ]
+    },
+    {
+      "id": "fiction-platform-eighteen-metrics",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "学习平台的十八项改进指标",
+      "subtitle": "唯一显著指标是否足够",
+      "subject": "教育学",
+      "difficulty": "中等",
+      "background": "虚构学习平台测试一次界面改版，分析团队同时观察学习过程的多个指标。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-platform-eighteen-metrics-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-platform-eighteen-metrics-ev1",
+            "fiction-platform-eighteen-metrics-ev2"
+          ],
+          "text": "【虚构练习】团队比较改版前后的 18 项指标，包括停留时长、答题数、正确率、复习次数和退出率等。"
+        },
+        {
+          "id": "fiction-platform-eighteen-metrics-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-platform-eighteen-metrics-ev1",
+            "fiction-platform-eighteen-metrics-ev2"
+          ],
+          "text": "【虚构练习】按每项 p<0.05 的标准分别检验后，只有收藏按钮点击次数达到显著。"
+        },
+        {
+          "id": "fiction-platform-eighteen-metrics-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-platform-eighteen-metrics-ev1",
+            "fiction-platform-eighteen-metrics-ev2"
+          ],
+          "text": "【虚构练习】预先计划没有指定主要结局，17 项未显著结果在摘要中被省略。"
+        },
+        {
+          "id": "fiction-platform-eighteen-metrics-s4",
+          "index": 4,
+          "kind": "assumption",
+          "evidenceIds": [
+            "fiction-platform-eighteen-metrics-ev1",
+            "fiction-platform-eighteen-metrics-ev2"
+          ],
+          "text": "【虚构练习】团队随后宣布改版显著提升了整体学习效果，因为至少一项指标已经显著。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-platform-eighteen-metrics-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-platform-eighteen-metrics-ev1",
+            "fiction-platform-eighteen-metrics-ev2"
+          ],
+          "text": "【虚构练习】平台准备向所有用户推送改版，并把收藏点击作为学习效果证据。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-platform-eighteen-metrics-ev1",
+          "label": "指标汇总",
+          "type": "table",
+          "preview": "18 项指标分别计算",
+          "content": [
+            "检验指标：18 项",
+            "显著指标：收藏点击次数",
+            "其余指标：17 项未显著"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-platform-eighteen-metrics-ev2",
+          "label": "分析注册表",
+          "type": "table",
+          "preview": "研究开始前未确定主要结局",
+          "content": [
+            "未指定主要学习结局",
+            "每项均采用 0.05 阈值",
+            "未记录任何多重性调整"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-platform-eighteen-metrics-s4",
+      "fallacyType": "multiple-testing",
+      "whyConvincing": "整体学习效果不能由 18 次尝试中的一次显著自动建立。未校正的多重检验增加假阳性机会，且收藏点击与核心学习结局并非同一概念。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，平台公开全部 18 项结果并重新指定主要结局，把收藏点击变化视为界面行为信号，而非整体学习提升证明。",
+      "correction": "预注册少量主要结局，对其余探索性分析进行多重性控制并完整报告，同时区分操作行为与学习效果。",
+      "sources": [],
+      "hints": [
+        "团队一共获得了多少次显著机会？",
+        "一项操作指标显著能否替整体学习效果作答？"
+      ]
+    },
+    {
+      "id": "fiction-plant-nutrient-grid",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "二十四组营养液里的一株高苗",
+      "subtitle": "网格试验中的偶然突出",
+      "subject": "农学",
+      "difficulty": "较难",
+      "background": "虚构温室测试一组营养液对幼苗高度的影响，研究人员采用多配方平行比较。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-plant-nutrient-grid-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-plant-nutrient-grid-ev1",
+            "fiction-plant-nutrient-grid-ev2"
+          ],
+          "text": "【虚构练习】温室设置 24 种营养液配方，每种配方都与同一基础液组比较平均苗高。"
+        },
+        {
+          "id": "fiction-plant-nutrient-grid-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-plant-nutrient-grid-ev1",
+            "fiction-plant-nutrient-grid-ev2"
+          ],
+          "text": "【虚构练习】24 个比较分别计算 p 值，编号 N17 的配方得到 p=0.04，其余配方均未低于 0.05。"
+        },
+        {
+          "id": "fiction-plant-nutrient-grid-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-plant-nutrient-grid-ev1",
+            "fiction-plant-nutrient-grid-ev2"
+          ],
+          "text": "【虚构练习】试验方案没有预先指定 N17 为唯一关注配方，也未调整 24 次比较的错误率。"
+        },
+        {
+          "id": "fiction-plant-nutrient-grid-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-plant-nutrient-grid-ev1",
+            "fiction-plant-nutrient-grid-ev2"
+          ],
+          "text": "【虚构练习】研究人员由此认定 N17 是确定有效的促生长配方，0.04 已排除试验整体中的偶然性。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-plant-nutrient-grid-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-plant-nutrient-grid-ev1",
+            "fiction-plant-nutrient-grid-ev2"
+          ],
+          "text": "【虚构练习】团队省略其他配方结果，直接开始 N17 的商业推广试验。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-plant-nutrient-grid-ev1",
+          "label": "配方网格",
+          "type": "table",
+          "preview": "24 个平行比较",
+          "content": [
+            "配方数量：24 种",
+            "共同对照：基础营养液",
+            "N17 单次 p=0.04"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-plant-nutrient-grid-ev2",
+          "label": "统计计划",
+          "type": "table",
+          "preview": "未预设单一配方",
+          "content": [
+            "所有配方均为探索对象",
+            "单次阈值固定为 0.05",
+            "无整体错误率控制"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-plant-nutrient-grid-s4",
+      "fallacyType": "multiple-testing",
+      "whyConvincing": "N17 的 p=0.04 是从 24 个结果中挑出的最小显著结果，不能仍按单一独立试验解释。整体出现偶然显著的概率高于 0.05。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，复核后团队把 N17 标记为候选配方，重新开展以其为唯一主要假设的独立试验，并完整保留首轮全部结果。",
+      "correction": "控制探索网格的族系错误率或错误发现率，并在后续试验中单独验证筛选出的配方。",
+      "sources": [],
+      "hints": [
+        "p=0.04 是唯一一次试验还是从 24 次中挑出的？",
+        "单次阈值能否控制整组试验的偶然显著？"
+      ]
+    },
+    {
+      "id": "fiction-sleep-subgroups",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "睡眠应用里受益的唯一人群",
+      "subtitle": "分层寻找显著结果的代价",
+      "subject": "医学",
+      "difficulty": "困难",
+      "background": "虚构睡眠研究组评估一款音频应用，主要分析结束后又探索不同用户子组。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-sleep-subgroups-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-sleep-subgroups-ev1",
+            "fiction-sleep-subgroups-ev2"
+          ],
+          "text": "【虚构练习】研究原本比较全部参与者的睡眠时长，总体结果没有达到预设显著标准。"
+        },
+        {
+          "id": "fiction-sleep-subgroups-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-sleep-subgroups-ev1",
+            "fiction-sleep-subgroups-ev2"
+          ],
+          "text": "【虚构练习】团队随后按年龄、性别、作息类型与设备系统组合出 15 个子组，逐一重复检验。"
+        },
+        {
+          "id": "fiction-sleep-subgroups-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-sleep-subgroups-ev1",
+            "fiction-sleep-subgroups-ev2"
+          ],
+          "text": "【虚构练习】该子组结论来自事后划分，其他 14 个子组结果未写入简报。"
+        },
+        {
+          "id": "fiction-sleep-subgroups-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-sleep-subgroups-ev1",
+            "fiction-sleep-subgroups-ev2"
+          ],
+          "text": "【虚构练习】研究方案没有预先指定主要子组，也没有对 15 次检验做多重性校正。"
+        },
+        {
+          "id": "fiction-sleep-subgroups-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-sleep-subgroups-ev1",
+            "fiction-sleep-subgroups-ev2"
+          ],
+          "text": "【虚构练习】发现其中一个子组 p<0.05 后，团队认定该应用已被证明只对这个子组有效。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-sleep-subgroups-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-sleep-subgroups-ev1",
+            "fiction-sleep-subgroups-ev2"
+          ],
+          "text": "【虚构练习】团队把探索结果作为确定的个体化推荐依据。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-sleep-subgroups-ev1",
+          "label": "分析顺序",
+          "type": "table",
+          "preview": "总体分析之后追加子组",
+          "content": [
+            "初始分析：全部参与者",
+            "追加分析：15 个子组",
+            "事后发现：一个子组显著"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-sleep-subgroups-ev2",
+          "label": "简报保留内容",
+          "type": "table",
+          "preview": "结果呈现并不完整",
+          "content": [
+            "保留：一个显著子组",
+            "省略：其余 14 个子组",
+            "未说明：总体分析未达标准"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-sleep-subgroups-s5",
+      "fallacyType": "multiple-testing",
+      "whyConvincing": "在总体未显著后反复切分人群，会增加偶然发现的机会。一个事后子组结果不能不经多重性评估就变成确定有效证据。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，研究组把该子组结论降级为探索线索，公开全部分析，并要求在新样本中预先指定子组后复验。",
+      "correction": "区分验证性与探索性分析，报告所有子组并控制多重性；子组效应还需交互检验和独立验证。",
+      "sources": [],
+      "hints": [
+        "这 15 个子组是在什么时候确定的？",
+        "只报告一个子组会隐藏多少失败尝试？"
+      ]
+    },
+    {
+      "id": "fiction-intersection-scan",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "三十个路口的一次预警",
+      "subtitle": "城市扫描中的显著信号",
+      "subject": "交通工程",
+      "difficulty": "中等",
+      "background": "虚构交通中心测试一套事故预警规则，对城区多个路口分别检查规则触发后的变化。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-intersection-scan-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-intersection-scan-ev1",
+            "fiction-intersection-scan-ev2"
+          ],
+          "text": "【虚构练习】中心在 30 个路口分别比较规则启用前后的事故率，每个路口独立使用 p<0.05 判断。"
+        },
+        {
+          "id": "fiction-intersection-scan-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-intersection-scan-ev1",
+            "fiction-intersection-scan-ev2"
+          ],
+          "text": "【虚构练习】槐安路口出现一次显著下降，其余 29 个路口均未达到显著。"
+        },
+        {
+          "id": "fiction-intersection-scan-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-intersection-scan-ev1",
+            "fiction-intersection-scan-ev2"
+          ],
+          "text": "【虚构练习】中心据此宣布规则已在全市证明有效，因为槐安路口提供了统计学确证。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-intersection-scan-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-intersection-scan-ev1",
+            "fiction-intersection-scan-ev2"
+          ],
+          "text": "【虚构练习】中心不校正 30 次检验，也不等待外部验证，便安排全市统一启用。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-intersection-scan-ev1",
+          "label": "路口检验清单",
+          "type": "table",
+          "preview": "同一规则被重复检验",
+          "content": [
+            "路口数量：30 个",
+            "显著路口：槐安路口 1 个",
+            "未显著：其余 29 个"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-intersection-scan-ev2",
+          "label": "全市汇总规则",
+          "type": "table",
+          "preview": "单次阈值与整体判断",
+          "content": [
+            "每个路口阈值均为 0.05",
+            "未做全市层面多重性校正",
+            "未安排独立复核样本"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-intersection-scan-s3",
+      "fallacyType": "multiple-testing",
+      "whyConvincing": "槐安路口是 30 个机会中唯一越线的结果，不能直接提升为全市确证。多重比较会放大至少一个偶然显著的概率，且单点结果不能代表全市。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，中心补充校正后将该路口列为候选点，并在不同时间段复核，暂缓以单次显著支持全市推广。",
+      "correction": "预先确定全市主要分析，校正路口层面的多重比较，并用独立时段或地区验证候选效果。",
+      "sources": [],
+      "hints": [
+        "显著结果来自多少个路口的比较？",
+        "一个路口的结果如何支持全市结论？"
+      ]
+    },
+    {
+      "id": "fiction-sales-heatmap-target",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "先看热图再圈出的黄金街区",
+      "subtitle": "事后画出的目标区域",
+      "subject": "市场营销",
+      "difficulty": "简单",
+      "background": "虚构零售团队分析一张城市销售热图，试图证明某街区特别适合销售新产品。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-sales-heatmap-target-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-sales-heatmap-target-ev1",
+            "fiction-sales-heatmap-target-ev2"
+          ],
+          "text": "【虚构练习】团队起初没有指定重点区域，只把全城订单位置绘成热图供自由观察。"
+        },
+        {
+          "id": "fiction-sales-heatmap-target-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-sales-heatmap-target-ev1",
+            "fiction-sales-heatmap-target-ev2"
+          ],
+          "text": "【虚构练习】分析员发现东南角有几笔密集订单，便在图上手绘一个恰好包围这些订单的不规则区域。"
+        },
+        {
+          "id": "fiction-sales-heatmap-target-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-sales-heatmap-target-ev1",
+            "fiction-sales-heatmap-target-ev2"
+          ],
+          "text": "【虚构练习】团队没有记录此前尝试过的其他圈选形状，也没有比较其他区域的订单密度。"
+        },
+        {
+          "id": "fiction-sales-heatmap-target-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-sales-heatmap-target-ev1",
+            "fiction-sales-heatmap-target-ev2"
+          ],
+          "text": "【虚构练习】分析员随后把该区域命名为事前确定的黄金街区，并宣称订单密集证明了明确的选址规律。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-sales-heatmap-target-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-sales-heatmap-target-ev1",
+            "fiction-sales-heatmap-target-ev2"
+          ],
+          "text": "【虚构练习】团队只展示圈选后的区域，不保留其他区域与圈选过程的记录。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-sales-heatmap-target-ev1",
+          "label": "热图探索过程",
+          "type": "table",
+          "preview": "区域边界在观察后形成",
+          "content": [
+            "初始状态：未指定重点区域",
+            "先观察：东南角订单密集",
+            "后绘制：恰好包围密集订单"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-sales-heatmap-target-ev2",
+          "label": "展示版本",
+          "type": "table",
+          "preview": "事后区域被单独突出",
+          "content": [
+            "仅显示圈选区域",
+            "未说明边界形成时间",
+            "未比较其他可能区域"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-sales-heatmap-target-s4",
+      "fallacyType": "texas-sharpshooter",
+      "whyConvincing": "围绕已知密集订单事后画边界，再检验同一批订单是否密集，相当于先看到落点再画靶心。区域形状的自由度没有被计入证据。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，团队把该区域改称为探索线索，在下一周期预先固定边界后重新收集订单，不再把原热图当作独立验证。",
+      "correction": "保存探索过程，预先定义候选区域和指标，并使用新数据验证；事后圈选只能生成假设。",
+      "sources": [],
+      "hints": [
+        "区域边界是在看订单之前还是之后画的？",
+        "用同一批订单画圈又证明圈内密集是否独立？"
+      ]
+    },
+    {
+      "id": "fiction-star-pattern",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "星图里后画出的箭矢",
+      "subtitle": "从噪声中挑出的图案",
+      "subject": "天文学",
+      "difficulty": "中等",
+      "background": "虚构天文社分析一张自动巡天星点图，社员尝试寻找异常排列。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-star-pattern-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-star-pattern-ev1",
+            "fiction-star-pattern-ev2"
+          ],
+          "text": "【虚构练习】星点图包含大量随机分布的亮点，软件允许任意旋转、缩放和连接部分星点。"
+        },
+        {
+          "id": "fiction-star-pattern-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-star-pattern-ev1",
+            "fiction-star-pattern-ev2"
+          ],
+          "text": "【虚构练习】社员反复调整视图后挑出七个点，将它们连接成箭矢形状。"
+        },
+        {
+          "id": "fiction-star-pattern-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-star-pattern-ev1",
+            "fiction-star-pattern-ev2"
+          ],
+          "text": "【虚构练习】社员据此宣称，这幅箭矢是事先预测的特殊结构，随机星图几乎不可能出现。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-star-pattern-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-star-pattern-ev1",
+            "fiction-star-pattern-ev2"
+          ],
+          "text": "【虚构练习】社员没有计算尝试过的视图和点集数量，便发布特殊结构发现。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-star-pattern-ev1",
+          "label": "视图操作日志",
+          "type": "table",
+          "preview": "图案发现前的自由选择",
+          "content": [
+            "可旋转与缩放星图",
+            "可任意挑选部分星点",
+            "最终连接七个点形成箭矢"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-star-pattern-ev2",
+          "label": "分析记录缺口",
+          "type": "table",
+          "preview": "事后图案的未知搜索空间",
+          "content": [
+            "未记录尝试次数",
+            "未预先定义箭矢",
+            "未用独立星图验证"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-star-pattern-s3",
+      "fallacyType": "texas-sharpshooter",
+      "whyConvincing": "从大量点和无限连接方式中事后挑出一个像箭矢的组合并不罕见。把事后图案说成事前预测，忽略了庞大的选择空间。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，天文社把发现改为视觉练习，随后预先定义图案规则并在新星图上检验，不再使用原图同时承担发现与证明。",
+      "correction": "量化搜索空间并预先固定图案定义，使用独立数据检验；不能事后挑点后再声称图案罕见。",
+      "sources": [],
+      "hints": [
+        "七个点是从多少可能点集中选出的？",
+        "图案规则是在观察前还是观察后确定？"
+      ]
+    },
+    {
+      "id": "fiction-library-borrowing-cluster",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "借阅异常后的考试周预言",
+      "subtitle": "同一批数据被用来发现和验证",
+      "subject": "图书馆学",
+      "difficulty": "较难",
+      "background": "虚构大学图书馆分析全年借阅流水，馆员希望找出具有预测意义的借阅模式。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-library-borrowing-cluster-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-library-borrowing-cluster-ev1",
+            "fiction-library-borrowing-cluster-ev2"
+          ],
+          "text": "【虚构练习】系统覆盖全年每天、每类图书与每个校区，最初没有指定要寻找哪一种异常。"
+        },
+        {
+          "id": "fiction-library-borrowing-cluster-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-library-borrowing-cluster-ev1",
+            "fiction-library-borrowing-cluster-ev2"
+          ],
+          "text": "【虚构练习】馆员浏览后挑出某校区文学类图书在连续三天的小幅上升，并把三天命名为考试前信号。"
+        },
+        {
+          "id": "fiction-library-borrowing-cluster-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-library-borrowing-cluster-ev1",
+            "fiction-library-borrowing-cluster-ev2"
+          ],
+          "text": "【虚构练习】其他日期、类别和校区中大量未形成的模式没有进入报告。"
+        },
+        {
+          "id": "fiction-library-borrowing-cluster-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-library-borrowing-cluster-ev1",
+            "fiction-library-borrowing-cluster-ev2"
+          ],
+          "text": "【虚构练习】馆员没有记录尝试过的时间窗口数量，也没有保留完整的探索过程。"
+        },
+        {
+          "id": "fiction-library-borrowing-cluster-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-library-borrowing-cluster-ev1",
+            "fiction-library-borrowing-cluster-ev2"
+          ],
+          "text": "【虚构练习】馆员再用同一段借阅记录证明该信号能够预测考试周，声称模型具有稳定预测力。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-library-borrowing-cluster-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-library-borrowing-cluster-ev1",
+            "fiction-library-borrowing-cluster-ev2"
+          ],
+          "text": "【虚构练习】图书馆据此设置自动预测规则，不安排后续年份验证。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-library-borrowing-cluster-ev1",
+          "label": "流水探索范围",
+          "type": "table",
+          "preview": "大量维度供事后筛选",
+          "content": [
+            "全年日期",
+            "多个图书类别",
+            "多个校区与任意时间窗口"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-library-borrowing-cluster-ev2",
+          "label": "信号报告",
+          "type": "table",
+          "preview": "同一三天承担两种角色",
+          "content": [
+            "用于发现：文学类三天上升",
+            "用于验证：仍是这三天",
+            "未保留其他探索结果"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-library-borrowing-cluster-s5",
+      "fallacyType": "texas-sharpshooter",
+      "whyConvincing": "从大量维度中挑出一段巧合上升，再用同一段数据证明其预测力，会重复利用随机特征。未报告搜索范围使模式显得比实际更特殊。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，馆员将该模式标为候选规则，预先锁定定义后在新一年流水中检验，并公开原探索的筛选范围。",
+      "correction": "把探索集与验证集分开，记录全部尝试和时间窗口，不能用触发假设的数据再次证明该假设。",
+      "sources": [],
+      "hints": [
+        "这三天是如何从全年记录中被选中的？",
+        "用于验证的数据与用于发现的数据相同吗？"
+      ]
+    },
+    {
+      "id": "fiction-orchard-peck-cluster",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "鸟啄果实的神秘边界",
+      "subtitle": "围绕高值点事后的区域解释",
+      "subject": "生态学",
+      "difficulty": "困难",
+      "background": "虚构果园记录鸟啄位置，研究人员想判断是否存在稳定的边界效应。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-orchard-peck-cluster-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-orchard-peck-cluster-ev1",
+            "fiction-orchard-peck-cluster-ev2"
+          ],
+          "text": "【虚构练习】果园有数百棵树，调查前没有指定重点区域，也没有预设鸟啄聚集的形状。"
+        },
+        {
+          "id": "fiction-orchard-peck-cluster-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-orchard-peck-cluster-ev1",
+            "fiction-orchard-peck-cluster-ev2"
+          ],
+          "text": "【虚构练习】调查员发现若干相邻树的啄痕较多，便按这些树的位置画出一个弯曲边界。"
+        },
+        {
+          "id": "fiction-orchard-peck-cluster-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-orchard-peck-cluster-ev1",
+            "fiction-orchard-peck-cluster-ev2"
+          ],
+          "text": "【虚构练习】边界外零散高值树和边界内低值树未被用于调整解释。"
+        },
+        {
+          "id": "fiction-orchard-peck-cluster-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-orchard-peck-cluster-ev1",
+            "fiction-orchard-peck-cluster-ev2"
+          ],
+          "text": "【虚构练习】调查员把边界内啄痕较多当作预先假设被验证，并推断边界具有稳定的生态意义。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-orchard-peck-cluster-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-orchard-peck-cluster-ev1",
+            "fiction-orchard-peck-cluster-ev2"
+          ],
+          "text": "【虚构练习】报告把同一季节的同一张图作为发现和验证的唯一证据。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-orchard-peck-cluster-ev1",
+          "label": "啄痕分布图",
+          "type": "table",
+          "preview": "高值树先于边界出现",
+          "content": [
+            "记录单位：每棵树啄痕数",
+            "先观察：若干高值树",
+            "后绘制：弯曲边界"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-orchard-peck-cluster-ev2",
+          "label": "区域定义记录",
+          "type": "table",
+          "preview": "没有事前固定边界",
+          "content": [
+            "调查前无指定区域",
+            "形状随高值点调整",
+            "无跨季节独立验证"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-orchard-peck-cluster-s4",
+      "fallacyType": "texas-sharpshooter",
+      "whyConvincing": "边界是为了包围已知高值点而绘制，内部高值自然是被选择出来的结果。再给这条边界附加稳定生态意义，需要独立数据而非同图重复确认。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，研究人员将该边界视为待检验假设，在下一季节前固定边界并重新测量，撤回已经验证的说法。",
+      "correction": "预先注册区域形状与比较指标，或使用空间统计考虑多重搜索，并在新季节数据上检验稳定性。",
+      "sources": [],
+      "hints": [
+        "弯曲边界为什么恰好围住高值树？",
+        "同一张图能否同时发现和证明边界效应？"
+      ]
+    },
+    {
+      "id": "fiction-green-space-colds",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "绿地更多所以感冒更少",
+      "subtitle": "社区相关能否直接指导干预",
+      "subject": "公共卫生",
+      "difficulty": "简单",
+      "background": "虚构城市健康简报比较各社区的绿地比例与年度感冒就诊率。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-green-space-colds-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-green-space-colds-ev1",
+            "fiction-green-space-colds-ev2"
+          ],
+          "text": "【虚构练习】简报汇总各社区公开绿地比例和诊所感冒就诊记录，没有随机分配绿地。"
+        },
+        {
+          "id": "fiction-green-space-colds-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-green-space-colds-ev1",
+            "fiction-green-space-colds-ev2"
+          ],
+          "text": "【虚构练习】绿地比例较高的社区，感冒就诊率相对较低，两者呈负相关。"
+        },
+        {
+          "id": "fiction-green-space-colds-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-green-space-colds-ev1",
+            "fiction-green-space-colds-ev2"
+          ],
+          "text": "【虚构练习】作者据此断言，增加绿地本身已经证明会降低居民感冒发生率。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-green-space-colds-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-green-space-colds-ev1",
+            "fiction-green-space-colds-ev2"
+          ],
+          "text": "【虚构练习】简报忽略收入、年龄、就医可及性与居住环境差异，直接给出单一干预结论。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-green-space-colds-ev1",
+          "label": "社区汇总数据",
+          "type": "table",
+          "preview": "两项指标共同变化",
+          "content": [
+            "数据层级：社区",
+            "绿地比例与就诊率负相关",
+            "没有随机分配绿地"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-green-space-colds-ev2",
+          "label": "未控制差异",
+          "type": "table",
+          "preview": "各社区其他条件",
+          "content": [
+            "年龄结构",
+            "收入与住房条件",
+            "诊所可及性与报告习惯"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-green-space-colds-s3",
+      "fallacyType": "hasty-causal-leap",
+      "whyConvincing": "绿地与就诊率相关可能来自社区经济、年龄或医疗记录差异。就诊率也不等于真实感染率，现有观察数据不能单独确认绿地的因果作用。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，作者把结论改为值得进一步研究的关联，并补充个体感染资料和混杂因素分析，不再宣称绿地已被证明有效。",
+      "correction": "明确目标结局，控制社区差异并考虑反向路径与测量偏差；因果主张需要更强的纵向或干预证据。",
+      "sources": [],
+      "hints": [
+        "绿地更多的社区还有哪些方面可能不同？",
+        "就诊率与真实感染率是否完全相同？"
+      ]
+    },
+    {
+      "id": "fiction-borrowing-grades",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "多借书就会提高成绩吗",
+      "subtitle": "共同变化背后的学习投入",
+      "subject": "教育学",
+      "difficulty": "中等",
+      "background": "虚构中学分析图书馆账号与期末成绩，校方希望找到提升成绩的简单办法。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-borrowing-grades-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-borrowing-grades-ev1",
+            "fiction-borrowing-grades-ev2"
+          ],
+          "text": "【虚构练习】学校把一学期的借阅次数与期末平均成绩按学生匹配，未干预任何人的借阅行为。"
+        },
+        {
+          "id": "fiction-borrowing-grades-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-borrowing-grades-ev1",
+            "fiction-borrowing-grades-ev2"
+          ],
+          "text": "【虚构练习】借阅次数较多的学生平均成绩也较高，统计图呈正相关。"
+        },
+        {
+          "id": "fiction-borrowing-grades-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-borrowing-grades-ev1",
+            "fiction-borrowing-grades-ev2"
+          ],
+          "text": "【虚构练习】同一批学生中，自习时长与家庭阅读环境自评也随借阅次数同步偏高。"
+        },
+        {
+          "id": "fiction-borrowing-grades-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-borrowing-grades-ev1",
+            "fiction-borrowing-grades-ev2"
+          ],
+          "text": "【虚构练习】校方因此认定，只要强制每名学生增加借阅次数，成绩就会因此提高。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-borrowing-grades-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-borrowing-grades-ev1",
+            "fiction-borrowing-grades-ev2"
+          ],
+          "text": "【虚构练习】学校把借阅数量设为成绩干预目标，不考虑原有学习投入和阅读内容差异。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-borrowing-grades-ev1",
+          "label": "匹配数据",
+          "type": "table",
+          "preview": "借阅与成绩的相关",
+          "content": [
+            "观察单位：学生",
+            "借阅次数与成绩正相关",
+            "没有随机增加借阅任务"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-borrowing-grades-ev2",
+          "label": "未记录变量",
+          "type": "table",
+          "preview": "可能同时影响两项指标",
+          "content": [
+            "原有学习投入",
+            "家庭阅读环境",
+            "借阅书籍类型与实际阅读情况"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-borrowing-grades-s4",
+      "fallacyType": "hasty-causal-leap",
+      "whyConvincing": "学习投入高的学生可能既多借书又成绩好，借书次数也可能只是伴生指标。强制增加数量不等于复制原本的学习过程。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，学校把强制借阅计划改为阅读支持试点，并使用对照设计评估，不再从原相关直接承诺提分。",
+      "correction": "识别共同原因和反向因果，测量实际阅读行为，通过随机或准实验评估干预，而非只干预表面指标。",
+      "sources": [],
+      "hints": [
+        "什么因素可能同时推动借阅和成绩？",
+        "强制增加借书次数是否等于增加有效阅读？"
+      ]
+    },
+    {
+      "id": "fiction-cafes-patents",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "咖啡店能煮出城市专利吗",
+      "subtitle": "城市创新与商业密度的共变",
+      "subject": "经济学",
+      "difficulty": "较难",
+      "background": "虚构区域经济报告比较各城区咖啡店密度与年度专利申请量。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-cafes-patents-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-cafes-patents-ev1",
+            "fiction-cafes-patents-ev2"
+          ],
+          "text": "【虚构练习】报告使用城区层面年度汇总数据，咖啡店数量与专利申请都来自公开登记。"
+        },
+        {
+          "id": "fiction-cafes-patents-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-cafes-patents-ev1",
+            "fiction-cafes-patents-ev2"
+          ],
+          "text": "【虚构练习】咖啡店越密集的城区，专利申请量通常也越高。"
+        },
+        {
+          "id": "fiction-cafes-patents-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-cafes-patents-ev1",
+            "fiction-cafes-patents-ev2"
+          ],
+          "text": "【虚构练习】高校与研发机构分布、企业规模、人口和租金差异尚未进入模型。"
+        },
+        {
+          "id": "fiction-cafes-patents-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-cafes-patents-ev1",
+            "fiction-cafes-patents-ev2"
+          ],
+          "text": "【虚构练习】报告随后提出，新开咖啡店本身会直接提升当地科研产出的结论。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-cafes-patents-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-cafes-patents-ev1",
+            "fiction-cafes-patents-ev2"
+          ],
+          "text": "【虚构练习】报告建议把增加咖啡店数量作为提升专利数量的单一政策工具。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-cafes-patents-ev1",
+          "label": "城区散点图",
+          "type": "table",
+          "preview": "咖啡密度与专利共变",
+          "content": [
+            "观察单位：城区",
+            "两项指标正相关",
+            "数据为观察性年度汇总"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-cafes-patents-ev2",
+          "label": "城区基础条件",
+          "type": "table",
+          "preview": "可能共同影响两者的因素",
+          "content": [
+            "高校与研发机构数量",
+            "企业规模与产业结构",
+            "人口、租金与商业中心地位"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-cafes-patents-s4",
+      "fallacyType": "hasty-causal-leap",
+      "whyConvincing": "高校和企业集中的城区可能同时拥有更多咖啡店与专利，商业中心地位也会影响两者。观察相关不能锁定咖啡店的直接因果贡献。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，报告补充城区产业结构后，把咖啡店结果降为描述性关联，政策建议改为需要专门评估的研究问题。",
+      "correction": "控制产业结构和机构分布，考虑共同原因与时间顺序，并使用更可信的干预或准实验识别因果。",
+      "sources": [],
+      "hints": [
+        "哪类城区会同时有很多咖啡店和研发机构？",
+        "共同变化是否已经说明咖啡店是原因？"
+      ]
+    },
+    {
+      "id": "fiction-bike-lane-revenue",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "自行车道与沿街营业额",
+      "subtitle": "同期变化不只是单一工程的效果",
+      "subject": "城市规划",
+      "difficulty": "困难",
+      "background": "虚构城市在某条商业街增设自行车道，管理部门比较工程前后的店铺营业额。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-bike-lane-revenue-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-bike-lane-revenue-ev1",
+            "fiction-bike-lane-revenue-ev2"
+          ],
+          "text": "【虚构练习】自行车道于春季启用，同一季度街区还举办了节庆活动，附近地铁出口也完成改造。"
+        },
+        {
+          "id": "fiction-bike-lane-revenue-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-bike-lane-revenue-ev1",
+            "fiction-bike-lane-revenue-ev2"
+          ],
+          "text": "【虚构练习】启用后三个月沿街营业额高于启用前冬季三个月。"
+        },
+        {
+          "id": "fiction-bike-lane-revenue-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-bike-lane-revenue-ev1",
+            "fiction-bike-lane-revenue-ev2"
+          ],
+          "text": "【虚构练习】分析没有设置相似对照街道，也没有调整季节和节庆影响。"
+        },
+        {
+          "id": "fiction-bike-lane-revenue-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-bike-lane-revenue-ev1",
+            "fiction-bike-lane-revenue-ev2"
+          ],
+          "text": "【虚构练习】管理部门没有收集附近未改造街道的同期营业额作为参照。"
+        },
+        {
+          "id": "fiction-bike-lane-revenue-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-bike-lane-revenue-ev1",
+            "fiction-bike-lane-revenue-ev2"
+          ],
+          "text": "【虚构练习】管理部门由此认定，营业额增长全部由自行车道造成，与其他同期变化无关。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-bike-lane-revenue-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-bike-lane-revenue-ev1",
+            "fiction-bike-lane-revenue-ev2"
+          ],
+          "text": "【虚构练习】部门把全部增长归因于自行车道，并直接外推到其他街区。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-bike-lane-revenue-ev1",
+          "label": "时间线",
+          "type": "table",
+          "preview": "多项变化集中在同一时期",
+          "content": [
+            "冬季：记录改造前营业额",
+            "春季：车道、节庆与地铁出口变化",
+            "随后：营业额上升"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-bike-lane-revenue-ev2",
+          "label": "比较设计",
+          "type": "table",
+          "preview": "尚未排除的替代解释",
+          "content": [
+            "无相似对照街道",
+            "未调整季节消费",
+            "未分离活动与交通改造影响"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-bike-lane-revenue-s5",
+      "fallacyType": "hasty-causal-leap",
+      "whyConvincing": "前后变化同时包含季节、节庆和地铁改造的影响。没有对照街道，无法把增长唯一分配给自行车道，更不能直接外推。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，部门选择相似街道并加入季节对照后重新评估，将原结论改为多项同期变化下的初步观察。",
+      "correction": "采用对照街道和多年同期数据，分离同期干预，再评估工程效果；前后相关不等于唯一因果。",
+      "sources": [],
+      "hints": [
+        "春季还发生了哪些变化？",
+        "没有对照街道时，怎样排除季节消费上升？"
+      ]
+    },
+    {
+      "id": "fiction-meditation-sleep",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "冥想应用让睡眠变好了吗",
+      "subtitle": "使用者差异与应用效果",
+      "subject": "心理学",
+      "difficulty": "中等",
+      "background": "虚构健康研究团队调查一款冥想应用的使用频率与用户自报睡眠质量。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-meditation-sleep-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-meditation-sleep-ev1",
+            "fiction-meditation-sleep-ev2"
+          ],
+          "text": "【虚构练习】参与者自行决定是否下载应用以及使用频率，研究没有随机分配使用任务。"
+        },
+        {
+          "id": "fiction-meditation-sleep-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-meditation-sleep-ev1",
+            "fiction-meditation-sleep-ev2"
+          ],
+          "text": "【虚构练习】使用频率较高的人自报睡眠质量也较好，两者呈正相关。"
+        },
+        {
+          "id": "fiction-meditation-sleep-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-meditation-sleep-ev1",
+            "fiction-meditation-sleep-ev2"
+          ],
+          "text": "【虚构练习】团队据此宣称，只要提高任何人的应用使用频率，就能直接改善其睡眠。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-meditation-sleep-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-meditation-sleep-ev1",
+            "fiction-meditation-sleep-ev2"
+          ],
+          "text": "【虚构练习】团队忽略原本作息、健康习惯与使用动机差异，向所有用户提出确定性效果承诺。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-meditation-sleep-ev1",
+          "label": "用户调查",
+          "type": "table",
+          "preview": "自选使用与自报结果",
+          "content": [
+            "使用频率由用户自行决定",
+            "睡眠质量来自自报",
+            "两者呈正相关"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-meditation-sleep-ev2",
+          "label": "用户背景",
+          "type": "table",
+          "preview": "使用之外的可能差异",
+          "content": [
+            "原有作息规律",
+            "运动与压力管理习惯",
+            "改善睡眠的动机"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-meditation-sleep-s3",
+      "fallacyType": "hasty-causal-leap",
+      "whyConvincing": "本来就更重视健康或作息稳定的人可能更常使用应用，也有更好睡眠。自选使用形成的相关不能直接变成对所有人的干预承诺。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，团队把结论改为用户群体中的关联，并设计随机分配使用方案的后续试验，不再向所有用户保证效果。",
+      "correction": "控制自我选择与健康习惯，使用随机干预和更客观的睡眠指标，检验提高使用频率是否真的改变结果。",
+      "sources": [],
+      "hints": [
+        "谁更可能坚持使用应用？",
+        "自选使用形成的相关能否等于应用干预效果？"
+      ]
+    },
+    {
+      "id": "fiction-drone-defect-alarm",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "无人机报警后九成有缺陷吗",
+      "subtitle": "高灵敏度之外的缺陷基准率",
+      "subject": "工程学",
+      "difficulty": "简单",
+      "background": "虚构工厂用自动检测仪筛查无人机主板，质检员需要解释一次报警的含义。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-drone-defect-alarm-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-drone-defect-alarm-ev1",
+            "fiction-drone-defect-alarm-ev2"
+          ],
+          "text": "【虚构练习】每 10000 块主板中实际约有 10 块存在目标缺陷，检测仪对缺陷板的报警率为 90%。"
+        },
+        {
+          "id": "fiction-drone-defect-alarm-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-drone-defect-alarm-ev1",
+            "fiction-drone-defect-alarm-ev2"
+          ],
+          "text": "【虚构练习】无缺陷主板也有 5% 会误报，一块送检主板刚刚触发报警。"
+        },
+        {
+          "id": "fiction-drone-defect-alarm-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-drone-defect-alarm-ev1",
+            "fiction-drone-defect-alarm-ev2"
+          ],
+          "text": "【虚构练习】质检员尚未把 9990 块无缺陷主板的 5% 误报换算成具体数量，也没有合并两类报警。"
+        },
+        {
+          "id": "fiction-drone-defect-alarm-s4",
+          "index": 4,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-drone-defect-alarm-ev1",
+            "fiction-drone-defect-alarm-ev2"
+          ],
+          "text": "【虚构练习】质检员由此认为，灵敏度为 90%，所以报警主板有 90% 的概率真的有缺陷。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-drone-defect-alarm-s5",
+          "index": 5,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-drone-defect-alarm-ev1",
+            "fiction-drone-defect-alarm-ev2"
+          ],
+          "text": "【虚构练习】质检员不计算大量无缺陷主板产生的误报，准备按九成把握处置。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-drone-defect-alarm-ev1",
+          "label": "检测参数",
+          "type": "table",
+          "preview": "低缺陷率与两个条件概率",
+          "content": [
+            "缺陷基准率：10/10000",
+            "缺陷板报警率：90%",
+            "无缺陷板误报率：5%"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-drone-defect-alarm-ev2",
+          "label": "万人换算表",
+          "type": "table",
+          "preview": "需要合并的两类报警",
+          "content": [
+            "实际缺陷约 10 块，其中约 9 块报警",
+            "无缺陷约 9990 块，其中约 499.5 块误报",
+            "报警者同时来自缺陷与无缺陷群体"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-drone-defect-alarm-s4",
+      "fallacyType": "base-rate-neglect",
+      "whyConvincing": "90% 描述缺陷板被报警的比例，不是报警板有缺陷的比例。由于缺陷极少，大量无缺陷板产生的误报会占报警的大多数。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，质检员用自然频率计算后得到约 1.8% 的阳性预测值，改为报警后复检而非按九成把握报废。",
+      "correction": "结合基准率、灵敏度与误报率计算 P(缺陷｜报警)，不能把 P(报警｜缺陷) 直接当成前者。",
+      "sources": [],
+      "hints": [
+        "90% 的条件是有缺陷还是已经报警？",
+        "9990 块无缺陷主板会产生多少误报？"
+      ]
+    },
+    {
+      "id": "fiction-rare-allergy-test",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "罕见过敏筛查阳性之后",
+      "subtitle": "灵敏度不是阳性预测值",
+      "subject": "医学",
+      "difficulty": "中等",
+      "background": "虚构健康课堂使用一种罕见食物过敏的筛查练习，学员需要解释阳性报告。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-rare-allergy-test-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-rare-allergy-test-ev1",
+            "fiction-rare-allergy-test-ev2"
+          ],
+          "text": "【虚构练习】假设目标人群患病率为 0.1%，筛查对患病者的阳性检出率为 95%。"
+        },
+        {
+          "id": "fiction-rare-allergy-test-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-rare-allergy-test-ev1",
+            "fiction-rare-allergy-test-ev2"
+          ],
+          "text": "【虚构练习】未患病者中有 4% 会得到假阳性，一名虚构参与者收到阳性结果。"
+        },
+        {
+          "id": "fiction-rare-allergy-test-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-rare-allergy-test-ev1",
+            "fiction-rare-allergy-test-ev2"
+          ],
+          "text": "【虚构练习】学员据此判断，阳性检出率为 95%，所以该参与者有 95% 的概率确实患病。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-rare-allergy-test-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-rare-allergy-test-ev1",
+            "fiction-rare-allergy-test-ev2"
+          ],
+          "text": "【虚构练习】学员没有把低患病率与未患病人群的假阳性数量纳入解释。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-rare-allergy-test-ev1",
+          "label": "课堂筛查参数",
+          "type": "table",
+          "preview": "三项参数分别描述不同内容",
+          "content": [
+            "患病率：0.1%",
+            "患病者检出率：95%",
+            "未患病者假阳性率：4%"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-rare-allergy-test-ev2",
+          "label": "十万人分组",
+          "type": "table",
+          "preview": "把百分比换成人数",
+          "content": [
+            "患病约 100 人，其中约 95 人阳性",
+            "未患病约 99900 人，其中约 3996 人假阳性",
+            "全部阳性包含真阳性与假阳性"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-rare-allergy-test-s3",
+      "fallacyType": "base-rate-neglect",
+      "whyConvincing": "95% 是患病者中被检出的比例，不是阳性者中患病的比例。罕见病的低基准率使大量未患病者的假阳性非常重要。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，学员按十万人计算后得到约 2.3% 的阳性预测值，课堂要求阳性者接受进一步确认而非直接下诊断。",
+      "correction": "使用基准率和检测性能共同计算阳性预测值，优先用自然频率呈现真阳性与假阳性人数。",
+      "sources": [],
+      "hints": [
+        "95% 是在哪一类人中计算的？",
+        "阳性结果里有多少来自庞大的未患病人群？"
+      ]
+    },
+    {
+      "id": "fiction-counterfeit-detector",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "假货识别器亮起红灯",
+      "subtitle": "低假货率平台上的报警构成",
+      "subject": "电子商务",
+      "difficulty": "较难",
+      "background": "虚构二手平台引入一款商品识别器，运营人员需要判断红灯商品是假货的可能性。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-counterfeit-detector-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-counterfeit-detector-ev1",
+            "fiction-counterfeit-detector-ev2"
+          ],
+          "text": "【虚构练习】平台抽检设定每 20000 件商品约有 20 件假货，识别器能标记 90% 的假货。"
+        },
+        {
+          "id": "fiction-counterfeit-detector-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-counterfeit-detector-ev1",
+            "fiction-counterfeit-detector-ev2"
+          ],
+          "text": "【虚构练习】正品商品也有 3% 被误标，一件商品被识别器亮起红灯。"
+        },
+        {
+          "id": "fiction-counterfeit-detector-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-counterfeit-detector-ev1",
+            "fiction-counterfeit-detector-ev2"
+          ],
+          "text": "【虚构练习】平台尚未计算近 19980 件正品中会出现多少误标。"
+        },
+        {
+          "id": "fiction-counterfeit-detector-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-counterfeit-detector-ev1",
+            "fiction-counterfeit-detector-ev2"
+          ],
+          "text": "【虚构练习】红灯总数尚未按自然频率拆分为真正假货与正品误标两部分。"
+        },
+        {
+          "id": "fiction-counterfeit-detector-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-counterfeit-detector-ev1",
+            "fiction-counterfeit-detector-ev2"
+          ],
+          "text": "【虚构练习】运营人员由此认定，识别率有 90%，所以红灯商品约有 90% 的概率是假货。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-counterfeit-detector-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-counterfeit-detector-ev1",
+            "fiction-counterfeit-detector-ev2"
+          ],
+          "text": "【虚构练习】运营人员准备仅凭红灯直接下架，而不安排复核。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-counterfeit-detector-ev1",
+          "label": "识别器性能",
+          "type": "table",
+          "preview": "条件概率与总体比例",
+          "content": [
+            "假货比例：20/20000",
+            "假货识别率：90%",
+            "正品误标率：3%"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-counterfeit-detector-ev2",
+          "label": "两万件演算",
+          "type": "table",
+          "preview": "红灯商品的来源",
+          "content": [
+            "假货约 20 件，其中约 18 件红灯",
+            "正品约 19980 件，其中约 599.4 件红灯",
+            "红灯总数由两部分相加"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-counterfeit-detector-s5",
+      "fallacyType": "base-rate-neglect",
+      "whyConvincing": "90% 是假货被识别的能力，不是红灯商品为假货的概率。假货极少而正品极多，少量正品误标率也会产生大量红灯。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，运营人员计算后得到约 2.9% 的阳性预测值，改为红灯后进入人工复核，而非直接认定假货。",
+      "correction": "以平台真实假货率为先验，联合识别率和误标率计算后验，并根据复核结果持续校准。",
+      "sources": [],
+      "hints": [
+        "红灯中有多少可能来自正品误标？",
+        "识别率与红灯后的假货概率是同一件事吗？"
+      ]
+    },
+    {
+      "id": "fiction-fire-sensor-base-rate",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "仓库火灾报警的可信度",
+      "subtitle": "罕见事件与高灵敏传感器",
+      "subject": "安全工程",
+      "difficulty": "困难",
+      "background": "虚构仓储中心评估一种火灾传感器，安全员需要解释单次报警后真正发生火灾的概率。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-fire-sensor-base-rate-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-fire-sensor-base-rate-ev1",
+            "fiction-fire-sensor-base-rate-ev2"
+          ],
+          "text": "【虚构练习】历史模拟设定任一监测时段实际起火概率为 0.02%，传感器对真实起火的报警率为 99%。"
+        },
+        {
+          "id": "fiction-fire-sensor-base-rate-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-fire-sensor-base-rate-ev1",
+            "fiction-fire-sensor-base-rate-ev2"
+          ],
+          "text": "【虚构练习】无火时段仍有 2% 的误报率，当前传感器发出一次报警。"
+        },
+        {
+          "id": "fiction-fire-sensor-base-rate-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-fire-sensor-base-rate-ev1",
+            "fiction-fire-sensor-base-rate-ev2"
+          ],
+          "text": "【虚构练习】安全员没有使用极低起火基准率，也没有估算大量无火时段中的误报。"
+        },
+        {
+          "id": "fiction-fire-sensor-base-rate-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-fire-sensor-base-rate-ev1",
+            "fiction-fire-sensor-base-rate-ev2"
+          ],
+          "text": "【虚构练习】报警次数尚未按自然频率拆分为真实报警与误报两部分。"
+        },
+        {
+          "id": "fiction-fire-sensor-base-rate-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-fire-sensor-base-rate-ev1",
+            "fiction-fire-sensor-base-rate-ev2"
+          ],
+          "text": "【虚构练习】安全员由此推断，传感器灵敏度为 99%，所以当前报警有 99% 的概率对应真实火灾。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-fire-sensor-base-rate-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-fire-sensor-base-rate-ev1",
+            "fiction-fire-sensor-base-rate-ev2"
+          ],
+          "text": "【虚构练习】报告把灵敏度直接写成报警可信度，而不区分为两种条件概率。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-fire-sensor-base-rate-ev1",
+          "label": "传感器试验参数",
+          "type": "table",
+          "preview": "极低事件率与误报",
+          "content": [
+            "真实起火基准率：0.02%",
+            "真实起火报警率：99%",
+            "无火时段误报率：2%"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-fire-sensor-base-rate-ev2",
+          "label": "百万时段模型",
+          "type": "table",
+          "preview": "报警总数如何形成",
+          "content": [
+            "真实起火约 200 次，其中约 198 次报警",
+            "无火约 999800 次，其中约 19996 次误报",
+            "报警可信度需比较两类报警数量"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-fire-sensor-base-rate-s5",
+      "fallacyType": "base-rate-neglect",
+      "whyConvincing": "99% 是起火时被报警的概率，不是报警后起火的概率。无火时段占绝大多数，2% 的误报率足以产生远多于真实报警的数量。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，安全员换算后得到不足 1% 的近似报警可信度，改为报警触发现场核查与多传感器确认，同时保留应急流程。",
+      "correction": "用基准率和误报率共同解释报警，区分 P(报警｜起火) 与 P(起火｜报警)，并结合现场信息更新。",
+      "sources": [],
+      "hints": [
+        "99% 的前提是不是已经起火？",
+        "近百万个无火时段会产生多少误报？"
+      ]
+    },
+    {
+      "id": "fiction-material-no-corrosion",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "尚未发现腐蚀就等于永不腐蚀",
+      "subtitle": "有限观察能否证明不存在",
+      "subject": "材料科学",
+      "difficulty": "简单",
+      "background": "虚构材料实验室测试一种新涂层，项目宣传组准备总结短期试验结果。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-material-no-corrosion-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-material-no-corrosion-ev1",
+            "fiction-material-no-corrosion-ev2"
+          ],
+          "text": "【虚构练习】实验室把涂层样品置于一种中性溶液中观察 30 天，试验没有覆盖高温、盐雾和长期循环。"
+        },
+        {
+          "id": "fiction-material-no-corrosion-s2",
+          "index": 2,
+          "kind": "assumption",
+          "evidenceIds": [
+            "fiction-material-no-corrosion-ev1",
+            "fiction-material-no-corrosion-ev2"
+          ],
+          "text": "【虚构练习】宣传组在试验开始前就认定，只要短期试验看不到腐蚀，就能证明该涂层在任何环境下永不腐蚀。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-material-no-corrosion-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-material-no-corrosion-ev1",
+            "fiction-material-no-corrosion-ev2"
+          ],
+          "text": "【虚构练习】30 天内样品表面未观察到可见腐蚀，检测记录完整。"
+        },
+        {
+          "id": "fiction-material-no-corrosion-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-material-no-corrosion-ev1",
+            "fiction-material-no-corrosion-ev2"
+          ],
+          "text": "【虚构练习】宣传组取消更严苛条件下的后续测试，并把永不腐蚀写进宣传材料。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-material-no-corrosion-ev1",
+          "label": "短期试验范围",
+          "type": "table",
+          "preview": "一种条件下的 30 天观察",
+          "content": [
+            "环境：中性溶液",
+            "时长：30 天",
+            "结果：未见可见腐蚀"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-material-no-corrosion-ev2",
+          "label": "未测试条件",
+          "type": "table",
+          "preview": "试验尚未覆盖的环境",
+          "content": [
+            "高温与盐雾",
+            "长期干湿循环",
+            "其他化学介质"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-material-no-corrosion-s2",
+      "fallacyType": "ignorance",
+      "whyConvincing": "短期单一条件下没有观察到腐蚀，只说明这次试验未检出，不能证明所有环境与无限时间中都不会发生。结论范围远超证据范围。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，宣传组把措辞改为在本试验条件下暂未观察到腐蚀，并继续开展盐雾和长期循环测试。",
+      "correction": "把未检出限定在试验灵敏度、环境和时长内，通过更广泛的试验逐步缩小未知，而非用缺少证据否定一切可能。",
+      "sources": [],
+      "hints": [
+        "这次观察覆盖了哪些环境和时长？",
+        "没有发现与证明不存在是同一个结论吗？"
+      ]
+    },
+    {
+      "id": "fiction-herbal-null-result",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "小样本未显差异就证明无效",
+      "subtitle": "没有检出效果与没有效果",
+      "subject": "医学",
+      "difficulty": "中等",
+      "background": "虚构植物饮片研究课堂比较一种饮品与普通温水对短时放松评分的影响。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-herbal-null-result-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-herbal-null-result-ev1",
+            "fiction-herbal-null-result-ev2"
+          ],
+          "text": "【虚构练习】课堂试验每组仅 8 人，评分差异较大，研究方案未进行充分的统计功效评估。"
+        },
+        {
+          "id": "fiction-herbal-null-result-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-herbal-null-result-ev1",
+            "fiction-herbal-null-result-ev2"
+          ],
+          "text": "【虚构练习】两组平均差值的置信区间很宽，p 值大于 0.05，未达到统计显著。"
+        },
+        {
+          "id": "fiction-herbal-null-result-s3",
+          "index": 3,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-herbal-null-result-ev1",
+            "fiction-herbal-null-result-ev2"
+          ],
+          "text": "【虚构练习】研究者据此宣称，试验已经证明该饮品对任何人都没有任何放松效果。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-herbal-null-result-s4",
+          "index": 4,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-herbal-null-result-ev1",
+            "fiction-herbal-null-result-ev2"
+          ],
+          "text": "【虚构练习】研究者把未显著解释为效果精确等于零，不再讨论可能遗漏的真实效应。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-herbal-null-result-ev1",
+          "label": "试验规模",
+          "type": "table",
+          "preview": "小组样本与较大评分波动",
+          "content": [
+            "每组人数：8 人",
+            "评分差异较大",
+            "功效评估不足"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-herbal-null-result-ev2",
+          "label": "结果摘要",
+          "type": "table",
+          "preview": "未显著且区间很宽",
+          "content": [
+            "p>0.05",
+            "置信区间包含有益与无益的可能",
+            "点估计未证明精确为零"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-herbal-null-result-s3",
+      "fallacyType": "ignorance",
+      "whyConvincing": "小样本和宽置信区间意味着研究可能没有足够能力检出效应。未达到显著是证据不足，不是证明效应不存在或精确为零。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，课堂把结论改为未获得明确效果证据，并根据功效分析设计更大样本，而非宣称绝对无效。",
+      "correction": "同时报告效应估计与置信区间，评估统计功效；证明等效或无效需要相应的等效性设计和足够精度。",
+      "sources": [],
+      "hints": [
+        "宽置信区间还允许哪些可能？",
+        "未检出显著差异是否等于证明效果为零？"
+      ]
+    },
+    {
+      "id": "fiction-archaeology-no-tools",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "没有找到石器的古代遗址",
+      "subtitle": "保存与发掘范围的限制",
+      "subject": "考古学",
+      "difficulty": "较难",
+      "background": "虚构考古课程分析一处假定遗址，学员需要评价关于古代工具使用的推断。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-archaeology-no-tools-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-archaeology-no-tools-ev1",
+            "fiction-archaeology-no-tools-ev2"
+          ],
+          "text": "【虚构练习】课程只完成遗址表层两个小探方的发掘，地下大部分区域与周边区域尚未勘探。"
+        },
+        {
+          "id": "fiction-archaeology-no-tools-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-archaeology-no-tools-ev1",
+            "fiction-archaeology-no-tools-ev2"
+          ],
+          "text": "【虚构练习】已发掘区域没有发现可辨认的石制工具，土壤条件也不利于有机物保存。"
+        },
+        {
+          "id": "fiction-archaeology-no-tools-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-archaeology-no-tools-ev1",
+            "fiction-archaeology-no-tools-ev2"
+          ],
+          "text": "【虚构练习】现有记录不能排除未发掘区域、非石质工具或保存条件造成的缺失。"
+        },
+        {
+          "id": "fiction-archaeology-no-tools-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-archaeology-no-tools-ev1",
+            "fiction-archaeology-no-tools-ev2"
+          ],
+          "text": "【虚构练习】课程也没有对其他材质工具或更大范围进行勘探。"
+        },
+        {
+          "id": "fiction-archaeology-no-tools-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-archaeology-no-tools-ev1",
+            "fiction-archaeology-no-tools-ev2"
+          ],
+          "text": "【虚构练习】学员由此断言，该遗址全部历史时期的所有居民都从未使用过任何工具。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-archaeology-no-tools-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-archaeology-no-tools-ev1",
+            "fiction-archaeology-no-tools-ev2"
+          ],
+          "text": "【虚构练习】学员把证据缺口写成确定的全面否定结论。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-archaeology-no-tools-ev1",
+          "label": "发掘日志",
+          "type": "table",
+          "preview": "有限区域中的未发现",
+          "content": [
+            "范围：两个表层小探方",
+            "结果：未见可辨认石制工具",
+            "大部分遗址尚未勘探"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-archaeology-no-tools-ev2",
+          "label": "保存条件",
+          "type": "table",
+          "preview": "哪些证据可能无法留下",
+          "content": [
+            "有机物保存条件较差",
+            "工具可能不限于石质",
+            "未发现也可能受发掘范围影响"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-archaeology-no-tools-s5",
+      "fallacyType": "ignorance",
+      "whyConvincing": "有限区域未发现石制工具，只说明当前探方没有检出。保存条件、工具材质与未发掘区域都留下其他可能，不能支持全部历史的绝对否定。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，课程把结论改为已发掘范围内尚未发现相关证据，并建议扩大勘探和检测其他材质痕迹。",
+      "correction": "把未发现限定于搜索范围与检测能力，结合保存过程评估证据缺失，逐步扩大调查而不是诉诸无知。",
+      "sources": [],
+      "hints": [
+        "两个探方能覆盖整个遗址吗？",
+        "哪些过程可能让工具证据没有保存下来？"
+      ]
+    },
+    {
+      "id": "fiction-fuzzing-safe-software",
+      "type": "fiction",
+      "hall": "practice-lab",
+      "title": "模糊测试没报错就绝对安全",
+      "subtitle": "测试未覆盖路径中的未知",
+      "subject": "信息安全",
+      "difficulty": "困难",
+      "background": "虚构软件课程评估一个文件解析器，学生根据一轮自动测试撰写安全结论。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+      "steps": [
+        {
+          "id": "fiction-fuzzing-safe-software-s1",
+          "index": 1,
+          "kind": "background",
+          "evidenceIds": [
+            "fiction-fuzzing-safe-software-ev1",
+            "fiction-fuzzing-safe-software-ev2"
+          ],
+          "text": "【虚构练习】学生对解析器运行了 24 小时模糊测试，输入生成器只覆盖两种文件格式和有限字段组合。"
+        },
+        {
+          "id": "fiction-fuzzing-safe-software-s2",
+          "index": 2,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-fuzzing-safe-software-ev1",
+            "fiction-fuzzing-safe-software-ev2"
+          ],
+          "text": "【虚构练习】本轮测试没有触发崩溃，也没有发现内存错误，覆盖率报告显示仍有多条解析分支未执行。"
+        },
+        {
+          "id": "fiction-fuzzing-safe-software-s3",
+          "index": 3,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-fuzzing-safe-software-ev1",
+            "fiction-fuzzing-safe-software-ev2"
+          ],
+          "text": "【虚构练习】尚未测试其他格式、极端长度、并发解析和未覆盖代码分支。"
+        },
+        {
+          "id": "fiction-fuzzing-safe-software-s4",
+          "index": 4,
+          "kind": "data",
+          "evidenceIds": [
+            "fiction-fuzzing-safe-software-ev1",
+            "fiction-fuzzing-safe-software-ev2"
+          ],
+          "text": "【虚构练习】输入生成器覆盖有限，学生也没有结合静态分析和代码审计。"
+        },
+        {
+          "id": "fiction-fuzzing-safe-software-s5",
+          "index": 5,
+          "kind": "inference",
+          "evidenceIds": [
+            "fiction-fuzzing-safe-software-ev1",
+            "fiction-fuzzing-safe-software-ev2"
+          ],
+          "text": "【虚构练习】学生由此认定，该解析器对所有输入都不存在任何安全漏洞。",
+          "isFlawed": true
+        },
+        {
+          "id": "fiction-fuzzing-safe-software-s6",
+          "index": 6,
+          "kind": "decision",
+          "evidenceIds": [
+            "fiction-fuzzing-safe-software-ev1",
+            "fiction-fuzzing-safe-software-ev2"
+          ],
+          "text": "【虚构练习】学生把未发现漏洞等同于证明不存在漏洞，并建议结束安全测试。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "fiction-fuzzing-safe-software-ev1",
+          "label": "模糊测试报告",
+          "type": "table",
+          "preview": "一轮有限覆盖的未检出",
+          "content": [
+            "运行时长：24 小时",
+            "本轮结果：未发现崩溃或内存错误",
+            "多条分支未执行"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        },
+        {
+          "id": "fiction-fuzzing-safe-software-ev2",
+          "label": "未覆盖输入空间",
+          "type": "table",
+          "preview": "仍然未知的测试区域",
+          "content": [
+            "其他文件格式",
+            "极端长度与字段组合",
+            "并发解析与未覆盖分支"
+          ],
+          "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+        }
+      ],
+      "flawedStepId": "fiction-fuzzing-safe-software-s5",
+      "fallacyType": "ignorance",
+      "whyConvincing": "模糊测试未触发问题只能支持本轮输入和覆盖范围内未检出。输入空间与代码路径仍有大片未知，不能据此证明所有漏洞不存在。",
+      "whatReallyHappened": "本题没有真实历史后续。在虚构设定中，学生把结论改为本轮测试未发现相关问题，并补充覆盖率导向测试和其他格式用例，不再宣称绝对安全。",
+      "correction": "报告测试覆盖与能力边界，结合静态分析、代码审计和更多输入测试降低未知；缺少漏洞证据不是安全证明。",
+      "sources": [],
+      "hints": [
+        "本轮输入生成器覆盖了哪些格式和分支？",
+        "未发现漏洞能否证明未测试路径也安全？"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  Suspense,
+  type ReactNode,
+} from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { SSAOPass } from "three/addons/postprocessing/SSAOPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { Link, useNavigate } from "react-router-dom";
+import Room from "./Room";
+import ThemeWall from "./ThemeWall";
+import Exhibit from "./Exhibit";
+import IslandExhibit from "./IslandExhibit";
+import HistoricalFrame from "./HistoricalFrame";
+import PlayerController from "./PlayerController";
+import Joystick from "./Joystick";
+import FallbackLobby from "./FallbackLobby";
+import { useCoarsePointer, useReducedMotion } from "./hooks";
+import {
+  EXHIBITS,
+  SPAWN,
+  getQualityLevel,
+  readQueryFov,
+  type QualityLevel,
+  isWebGLAvailable,
+  wantsFallback,
+  type MuseumInputState,
+  type ExhibitKind,
+} from "./state";
+
+type IslandKind = "bem" | "screening" | "replication" | "chocolate";
+
+const ISLAND_KINDS = new Set<ExhibitKind>(["bem", "screening", "replication", "chocolate"]);
+
+function isIslandKind(kind: ExhibitKind): kind is IslandKind {
+  return ISLAND_KINDS.has(kind);
+}
+
+function EnvironmentLighting({ quality }: { quality: QualityLevel }) {
+  const { gl, scene } = useThree();
+  // 必须在首次绘制前写入 scene.environment：若放到 useEffect（首帧之后），
+  // 全部受光材质会因 envMap 变化而重新编译一遍，冷启动会多出约 8–9 秒。
+  useLayoutEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const environment = new RoomEnvironment();
+    const target = pmrem.fromScene(environment, 0.04);
+    scene.environment = target.texture;
+    scene.environmentIntensity = quality === "low" ? 0.14 : quality === "balanced" ? 0.2 : 0.26;
+    environment.dispose();
+    pmrem.dispose();
+    return () => {
+      scene.environment = null;
+      target.dispose();
+    };
+  }, [gl, scene, quality]);
+  return null;
+}
+
+function PostProcessing() {
+  const { gl, scene, camera, size } = useThree();
+  const composer = useMemo(() => {
+    const target = new THREE.WebGLRenderTarget(size.width, size.height, { type: THREE.HalfFloatType, samples: 4 });
+    const result = new EffectComposer(gl, target);
+    result.addPass(new RenderPass(scene, camera));
+    const ao = new SSAOPass(scene, camera, size.width, size.height, 16);
+    ao.kernelRadius = 2.1;
+    ao.minDistance = 0.0008;
+    ao.maxDistance = 0.042;
+    result.addPass(ao);
+    result.addPass(new OutputPass());
+    return result;
+  }, [gl, scene, camera]);
+  useEffect(() => {
+    composer.setSize(size.width, size.height);
+  }, [composer, size]);
+  useEffect(() => () => {
+    composer.passes.forEach((pass) => pass.dispose());
+    composer.dispose();
+  }, [composer]);
+  useFrame((_, delta) => composer.render(delta), 1);
+  return null;
+}
+
+function DebugStats({ quality, onFrame }: { quality: QualityLevel; onFrame?: () => void }) {
+  const { gl } = useThree();
+  const elapsed = useRef(0);
+  const frames = useRef(0);
+  useFrame((_, delta) => {
+    // useFrame 在本次 gl.render 之前执行，只能说明渲染循环已启动，
+    // 不代表画面已出现在屏幕上；遮罩退场交给 SceneReadySignal 确认。
+    onFrame?.();
+    elapsed.current += delta;
+    frames.current += 1;
+    if (elapsed.current >= 1) {
+      window.__museumDebug = {
+        ...(window.__museumDebug ?? { pos: [...SPAWN], yaw: 0, pitch: 0, near: null }),
+        quality,
+        fps: Math.round(frames.current / elapsed.current),
+        calls: gl.info.render.calls,
+        triangles: gl.info.render.triangles,
+        textures: gl.info.memory.textures,
+        geometries: gl.info.memory.geometries,
+      };
+      elapsed.current = 0;
+      frames.current = 0;
+    }
+    gl.info.reset();
+  });
+  return null;
+}
+
+function recordLoadEvent(name: string) {
+  window.__museumLoad?.events.push({ name, t: performance.now() });
+}
+
+// 等画面真正被绘制出来再宣布就绪：useFrame 在渲染前执行，若在回调里直接
+// 隐藏遮罩，遮罩会在 4–7 秒的着色器编译长任务之前消失，用户看到的仍是黑画布。
+// 这里等 gl.render 真正跑完（info.render.frame 递增）并再过一个合成帧后才回调。
+function SceneReadySignal({ onVisible }: { onVisible: () => void }) {
+  const { gl } = useThree();
+  const baseline = useRef<number | null>(null);
+  const advancedTicks = useRef(0);
+  const done = useRef(false);
+
+  // 不用 rAF 自调度：窗口被遮挡/主线程长任务期间排队中的 rAF 可能丢失，
+  // 会让遮罩永久不消失。改为复用 R3F 的 useFrame 循环逐帧检查：
+  // gl.info.render.frame 在 renderer.render 内部递增，下一次 useFrame 能看到它，
+  // 说明上一帧确实完整绘制过；再连续观察两帧，确保画面已提交到屏幕。
+  useFrame(() => {
+    if (done.current) return;
+    const frame = gl.info.render.frame;
+    if (baseline.current === null) {
+      baseline.current = frame;
+      return;
+    }
+    if (frame <= baseline.current) return;
+    advancedTicks.current += 1;
+    if (advancedTicks.current >= 2) {
+      done.current = true;
+      onVisible();
+    }
+  });
+  return null;
+}
+
+class SceneBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: unknown) {
+    console.error("Museum scene failed:", error);
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
+function MuseumInner() {
+  const reducedMotion = useReducedMotion();
+  const coarse = useCoarsePointer();
+  const quality = useMemo(() => getQualityLevel(coarse), [coarse]);
+  const navigate = useNavigate();
+
+  const fallbackReason = useMemo<"unsupported" | "manual" | null>(() => {
+    if (wantsFallback()) return "manual";
+    if (!isWebGLAvailable()) return "unsupported";
+    return null;
+  }, []);
+  const hFov = useMemo(() => readQueryFov() ?? 66, []);
+
+  const input = useRef<MuseumInputState>({
+    keys: new Set<string>(),
+    joystick: { x: 0, y: 0 },
+    lookDelta: { x: 0, y: 0 },
+  });
+
+  const [nearId, setNearId] = useState<string | null>(null);
+  const nearRef = useRef<string | null>(null);
+  const [fading, setFading] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [stalled, setStalled] = useState(false);
+  // 加载态：等“首个真实画面”“展厅建筑”和“B-17 模型”都就绪后才退场，
+  // 避免提前宣告就绪，也避免 B-17 首次编译落在遮罩退场之后。
+  const [painted, setPainted] = useState(false);
+  const [hallReady, setHallReady] = useState(false);
+  const [b17Ready, setB17Ready] = useState(quality === "low");
+  const [sceneReady, setSceneReady] = useState(false);
+  const [loadPhase, setLoadPhase] = useState<"loading" | "slow">("loading");
+  const framesSeen = useRef(0);
+  const sessionId = useRef(`${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
+
+  const handleFrame = useCallback(() => {
+    if (framesSeen.current === 0) recordLoadEvent("render-loop-started");
+    framesSeen.current += 1;
+  }, []);
+  const handleSceneVisible = useCallback(() => {
+    recordLoadEvent("first-painted");
+    setPainted(true);
+  }, []);
+  const handleHallReady = useCallback(() => {
+    recordLoadEvent("hall-ready");
+    setHallReady(true);
+  }, []);
+  const handleB17Ready = useCallback(() => {
+    recordLoadEvent("b17-ready");
+    setB17Ready(true);
+  }, []);
+
+  // 三个条件都满足后再等两个合成帧，确保包含展厅建筑与 B-17 的画面已经提交到屏幕。
+  useEffect(() => {
+    if (!painted || !hallReady || !b17Ready || sceneReady) return;
+    let cancelled = false;
+    requestAnimationFrame(() => {
+      if (cancelled) return;
+      requestAnimationFrame(() => {
+        if (cancelled) return;
+        recordLoadEvent("ready");
+        setSceneReady(true);
+      });
+    });
+    return () => { cancelled = true; };
+  }, [painted, hallReady, b17Ready, sceneReady]);
+
+  // 每次挂载记录新的加载轨迹；并清掉上次会话（案例页返回展厅时）残留的
+  // __museumDebug，避免任何逻辑或外部工具误读旧帧统计。
+  useLayoutEffect(() => {
+    window.__museumDebug = undefined;
+    window.__museumLoad = { session: sessionId.current, startedAt: performance.now(), events: [] };
+    recordLoadEvent("overlay-shown");
+  }, []);
+
+  useEffect(() => {
+    if (sceneReady) recordLoadEvent("overlay-removed");
+  }, [sceneReady]);
+
+  const handleNear = useCallback((id: string | null) => {
+    nearRef.current = id;
+    setNearId(id);
+  }, []);
+
+  const activate = useCallback(
+    (id: string | null) => {
+      if (!id || !input.current.requestActivate) return;
+      // 三个通道（E 键、提示卡按钮、点击/轻触）都先经同一几何判定复核。
+      if (input.current.resolveTarget && !input.current.resolveTarget(id)) return;
+      setFading(true);
+      window.setTimeout(
+        () => input.current.requestActivate?.(id),
+        reducedMotion ? 0 : 70
+      );
+    },
+    [reducedMotion]
+  );
+
+  const handleEnter = useCallback(
+    (id: string) => {
+      navigate(`/case/${id}`);
+    },
+    [navigate]
+  );
+
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (
+        ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(
+          e.code
+        )
+      ) {
+        e.preventDefault();
+      }
+      input.current.keys.add(e.code);
+      if ((e.code === "KeyE" || e.code === "Enter") && nearRef.current) {
+        activate(nearRef.current);
+      }
+    };
+    const up = (e: KeyboardEvent) => {
+      input.current.keys.delete(e.code);
+    };
+    const blur = () => input.current.keys.clear();
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", blur);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", blur);
+    };
+  }, [activate]);
+
+  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const d = drag.current;
+      if (!d || d.id !== e.pointerId) return;
+      input.current.lookDelta.x += e.clientX - d.x;
+      input.current.lookDelta.y += e.clientY - d.y;
+      d.x = e.clientX;
+      d.y = e.clientY;
+    };
+    const end = (e: PointerEvent) => {
+      if (drag.current?.id === e.pointerId) drag.current = null;
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+    };
+  }, []);
+
+  // 看门狗只看“本次挂载”的帧计数，不读 window.__museumDebug：
+  // 案例页返回展厅时该对象仍保留上次会话的 calls，会被误判成“已经渲染”。
+  // 12 秒没有任何帧 → 判定加载较慢，保留遮罩并给出文字展厅出口；
+  // 不自动降级，避免把慢资源/慢设备误判成失败，同时保证不会永久卡在无出口的遮罩上。
+  useEffect(() => {
+    if (fallbackReason || sceneReady) return;
+    const zeroFrameTimer = window.setTimeout(() => {
+      if (framesSeen.current === 0) {
+        recordLoadEvent("slow-zero-frame");
+        setLoadPhase("slow");
+      }
+    }, 12000);
+    const notReadyTimer = window.setTimeout(() => {
+      if (!sceneReady) {
+        recordLoadEvent("slow-not-ready");
+        setLoadPhase("slow");
+      }
+    }, 20000);
+    return () => {
+      window.clearTimeout(zeroFrameTimer);
+      window.clearTimeout(notReadyTimer);
+    };
+  }, [fallbackReason, sceneReady]);
+
+  if (fallbackReason || stalled) {
+    return <FallbackLobby reason={fallbackReason ?? "error"} />;
+  }
+
+  const nearExhibit = EXHIBITS.find((e) => e.id === nearId) ?? null;
+  const dpr: [number, number] = quality === "high" ? [1, 1.75] : quality === "balanced" ? [1, 1.4] : [1, 1.15];
+
+  return (
+    <div
+      className="relative h-[100svh] w-full select-none overflow-hidden bg-grotto-950"
+      style={{ touchAction: "none", overscrollBehavior: "none" }}
+      onPointerDown={(e) => {
+        if ((e.target as HTMLElement).closest("[data-museum-ui]")) return;
+        drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      }}
+    >
+      <Canvas
+        dpr={dpr}
+        camera={{ fov: hFov, near: 0.05, far: 70, position: SPAWN }}
+        gl={{ antialias: quality !== "low", powerPreference: "high-performance" }}
+        shadows={quality === "low" ? false : { type: THREE.PCFSoftShadowMap }}
+        performance={{ min: 0.6 }}
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = quality === "low" ? 1.02 : 0.96;
+          gl.outputColorSpace = THREE.SRGBColorSpace;
+          gl.info.autoReset = false;
+        }}
+      >
+        <Suspense fallback={null}>
+        <EnvironmentLighting quality={quality} />
+        <DebugStats quality={quality} onFrame={handleFrame} />
+        <SceneReadySignal onVisible={handleSceneVisible} />
+        {quality === "high" && <PostProcessing />}
+        <PlayerController
+          input={input}
+          onNear={handleNear}
+          onEnter={handleEnter}
+          reducedMotion={reducedMotion}
+          initialYaw={coarse ? -0.32 : -0.46}
+        />
+        <Room reducedMotion={reducedMotion} quality={quality} onHallReady={handleHallReady} />
+        <ThemeWall quality={quality} />
+        {EXHIBITS.map((ex) =>
+          ex.imageId ? (
+            <HistoricalFrame
+              key={`frame-${ex.id}`}
+              imageId={ex.imageId}
+              x={ex.x}
+              z={ex.z - 2.18}
+              quality={quality}
+            />
+          ) : null
+        )}
+        {[
+          { imageId: "berkeley-oaks-1900", x: -8.18, z: 5.72, rotationY: Math.PI / 2 },
+          { imageId: "berkeley-library-1903", x: -8.18, z: 9.62, rotationY: Math.PI / 2 },
+          { imageId: "semmelweis-portrait-1860", x: 8.18, z: 5.72, rotationY: -Math.PI / 2 },
+          { imageId: "vienna-general-hospital-1787", x: 8.18, z: 9.62, rotationY: -Math.PI / 2 },
+        ].map((frame) => (
+          <HistoricalFrame
+            key={`extra-frame-${frame.imageId}`}
+            imageId={frame.imageId}
+            x={frame.x}
+            z={frame.z}
+            rotationY={frame.rotationY}
+            scale={0.6}
+            quality={quality}
+          />
+        ))}
+        {EXHIBITS.map((ex) => {
+          if (!isIslandKind(ex.kind)) {
+            return (
+              <Exhibit
+                key={ex.id}
+                id={ex.id}
+                x={ex.x}
+                z={ex.z}
+                kind={ex.kind}
+                kicker={ex.kicker}
+                titleLines={ex.titleLines}
+                rotationY={ex.rotationY}
+                scale={ex.scale}
+                near={nearId === ex.id}
+                reducedMotion={reducedMotion}
+                quality={quality}
+                onSelect={activate}
+                onModelReady={ex.kind === "plane" ? handleB17Ready : undefined}
+              />
+            );
+          }
+          return (
+            <group
+              key={ex.id}
+              position={[ex.x, 0, ex.z]}
+              rotation={[0, ex.rotationY, 0]}
+              onClick={(event) => {
+                event.stopPropagation();
+                if (event.delta <= 8) activate(ex.id);
+              }}
+              onPointerOver={() => { document.body.style.cursor = "pointer"; }}
+              onPointerOut={() => { document.body.style.cursor = ""; }}
+            >
+              <IslandExhibit
+                kind={ex.kind}
+                kicker={ex.kicker}
+                titleLines={ex.titleLines}
+                near={nearId === ex.id}
+                reducedMotion={reducedMotion}
+                quality={quality}
+              />
+            </group>
+          );
+        })}
+        </Suspense>
+      </Canvas>
+
+      {/* 画面真正绘制前保持可见加载态，避免黑屏或提前宣告就绪 */}
+      {!sceneReady && (
+        <div data-loading-overlay className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-grotto-950">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-amber-glow-500/30 border-t-amber-glow-400" />
+          <div className="plaque text-[11px] tracking-[0.22em] text-parchment-200/70">
+            正在布置展厅…
+          </div>
+          {loadPhase === "slow" && (
+            <div
+              data-loading-slow
+              className="pointer-events-auto mt-2 w-[min(88vw,360px)] rounded-md border border-grotto-600 bg-grotto-900/90 p-3 text-center backdrop-blur-sm"
+            >
+              <p className="text-[12px] leading-relaxed text-parchment-300">
+                3D 场景加载较慢，仍在准备中。可以继续等待，或先进入文字展厅。
+              </p>
+              <div className="mt-2 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setStalled(true)}
+                  className="rounded-sm border border-grotto-600 bg-grotto-800/60 px-3 py-1.5 text-[12px] text-parchment-200 transition hover:border-plaque-gold/60"
+                >
+                  进入文字展厅
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Top chrome */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-6">
+        <div>
+          <div className="plaque text-[10px] tracking-[0.24em] sm:text-[11px]">
+            THE MUSEUM OF ERRORS IN REASONING
+          </div>
+          <h1 className="font-serif text-lg text-parchment-100 sm:text-2xl">
+            错误博物馆 · 统计思维展厅
+          </h1>
+        </div>
+        <div data-museum-ui className="pointer-events-auto flex gap-2">
+          <Link
+            to="/practice"
+            className="whitespace-nowrap rounded-sm border border-amber-glow-500/50 bg-grotto-900/70 px-2.5 py-1.5 text-[11px] text-amber-glow-400 no-underline backdrop-blur-sm transition hover:border-plaque-gold/60 sm:text-xs"
+          >
+            虚构练习
+          </Link>
+          <Link
+            to="/hall/statistics-hall"
+            className="whitespace-nowrap rounded-sm border border-grotto-600 bg-grotto-900/70 px-2.5 py-1.5 text-[11px] text-parchment-200 no-underline backdrop-blur-sm transition hover:border-plaque-gold/60 sm:text-xs"
+          >
+            文字展厅
+          </Link>
+          <button
+            type="button"
+            onClick={() => setHelpOpen((v) => !v)}
+            aria-label="操作帮助"
+            className="h-7 w-7 rounded-full border border-grotto-600 bg-grotto-900/70 text-xs text-parchment-200 backdrop-blur-sm transition hover:border-plaque-gold/60"
+          >
+            ?
+          </button>
+        </div>
+      </div>
+
+      {/* Crosshair */}
+      {!coarse && (
+        <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-parchment-200/45" />
+      )}
+
+      {/* Desktop hint */}
+      <div className="pointer-events-none absolute bottom-4 left-1/2 z-10 hidden w-max -translate-x-1/2 rounded-full border border-grotto-700/60 bg-grotto-950/60 px-3 py-1 text-[11px] text-grotto-300 backdrop-blur-sm sm:block">
+        WASD / 方向键 行走 · 按住拖动观察 · 靠近按 E 进入
+      </div>
+
+      {/* Mobile hint */}
+      <div className="pointer-events-none absolute left-1/2 top-[70px] z-10 w-max max-w-[92vw] -translate-x-1/2 rounded-full border border-grotto-700/60 bg-grotto-950/60 px-3 py-1 text-center text-[10px] text-grotto-300 backdrop-blur-sm sm:hidden">
+        左下摇杆移动 · 拖动屏幕观察 · 走近后轻触展品进入
+      </div>
+
+      {/* Joystick */}
+      {coarse && (
+        <div className="absolute bottom-5 left-5 z-20">
+          <Joystick input={input} />
+        </div>
+      )}
+
+      {/* Near prompt */}
+      {nearExhibit && !helpOpen && (
+        <div
+          data-museum-ui
+          className="pointer-events-auto absolute bottom-24 left-1/2 z-20 w-[min(92vw,420px)] -translate-x-1/2 rounded-md border border-plaque-gold-dim/50 bg-grotto-900/85 p-3 backdrop-blur-sm sm:bottom-6 sm:left-auto sm:right-6 sm:w-[360px] sm:translate-x-0"
+        >
+          <div className="plaque text-[10px] tracking-[0.18em]">EXHIBIT IN RANGE</div>
+          <div className="mt-0.5 font-serif text-base text-parchment-100">
+            {nearExhibit.name}
+          </div>
+          <button
+            type="button"
+            onClick={() => activate(nearExhibit.id)}
+            className="mt-2 w-full rounded-sm border border-amber-glow-500/70 bg-amber-glow-500/20 px-3 py-2 text-sm font-semibold text-amber-glow-400 transition hover:bg-amber-glow-500/30"
+          >
+            进入展品{coarse ? "" : "（E）"}
+          </button>
+        </div>
+      )}
+
+      {/* Help panel */}
+      {helpOpen && (
+        <div
+          data-museum-ui
+          className="pointer-events-auto absolute inset-0 z-30 flex items-center justify-center bg-black/65 p-4"
+          onClick={() => setHelpOpen(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-md border border-plaque-gold-dim/50 bg-grotto-900/95 p-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="plaque text-[11px] tracking-[0.2em]">HOW TO VISIT</div>
+            <h2 className="mt-1 font-serif text-xl text-parchment-100">参观指引</h2>
+            <ul className="mt-3 space-y-2 text-[13px] leading-relaxed text-parchment-300">
+              <li>桌面：WASD 或方向键行走，Shift 加速。</li>
+              <li>观察：按住鼠标左键拖动视角。</li>
+              <li>进入展品：走近展台，按 E 或点击展品。</li>
+              <li>手机：左下摇杆行走，拖动屏幕观察，轻触展品进入。</li>
+              <li>展品内可随时返回博物馆，位置会被记住。</li>
+            </ul>
+            <button
+              type="button"
+              onClick={() => setHelpOpen(false)}
+              className="mt-4 w-full rounded-sm border border-grotto-600 bg-grotto-800/60 py-2 text-sm text-parchment-200 transition hover:border-plaque-gold/60"
+            >
+              继续参观
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Fade for scene transition */}
+      <div
+        className="pointer-events-none absolute inset-0 z-40 bg-black"
+        style={{
+          opacity: fading ? 1 : 0,
+          transition: `opacity ${reducedMotion ? 80 : 420}ms ease`,
+        }}
+      />
+    </div>
+  );
+}
+
+export default function MuseumExperience() {
+  return (
+    <SceneBoundary fallback={<FallbackLobby reason="error" />}>
+      <MuseumInner />
+    </SceneBoundary>
+  );
+}

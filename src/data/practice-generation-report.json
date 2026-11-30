@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "createdAt": "2026-11-30T04:53:33.713Z",
+  "requested": 40,
+  "retained": 40,
+  "generated": 40,
+  "accepted": 40,
+  "discarded": 0,
+  "retries": 0,
+  "failureReasons": [],
+  "verification": {
+    "status": "independently-audited",
+    "structuralCheck": {
+      "performed": true,
+      "passed": 40,
+      "source": "derived-from-annotation",
+      "note": "由题库标注派生，仅校验结构一致性，不是独立审核。"
+    },
+    "independentBlindAudit": {
+      "performed": true,
+      "auditedCount": 40,
+      "agreedCount": 40,
+      "disagreementCount": 0,
+      "unauditedCount": 0,
+      "evidenceMatchesCurrentContent": true,
+      "method": "context-isolated-subagent",
+      "record": "scripts/practice-verifications.json"
+    }
+  },
+  "diversity": {
+    "uniqueTitles": 40,
+    "uniqueBackgrounds": 40,
+    "uniqueFlawedSteps": 40,
+    "fallacyTypes": 9,
+    "subjects": 25,
+    "flawedStepPositions": {
+      "2": 6,
+      "3": 12,
+      "4": 13,
+      "5": 9
+    }
+  },
+  "notes": [
+    "只有同时通过结构一致性检查、且存在与当前题目内容哈希匹配并结论一致的独立盲审证据的条目，才被写入静态题库。",
+    "结构一致性检查由脚本按题库标注派生，不是独立审核；独立盲审证据与状态以 scripts/practice-verifications.json 为准，报告必须与之一致，不得误报。",
+    "错误步骤必须分布在多个位置，生成脚本在写盘前执行题库级位置分布校验，避免全部集中在同一步。",
+    "脚本与报告不记录 API key、模型原始异常堆栈或请求密钥。"
+  ]
+}

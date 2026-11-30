@@ -1,0 +1,50 @@
+[
+  {
+    "caseId": "fiction-drone-defect-alarm",
+    "flawedStepIndex": 4,
+    "fallacyType": "base-rate-neglect",
+    "reason": "把缺陷板的报警灵敏度 90% 直接当成报警后真有缺陷的概率，忽略了缺陷基准率极低会导致大量误报。"
+  },
+  {
+    "caseId": "fiction-rare-allergy-test",
+    "flawedStepIndex": 3,
+    "fallacyType": "base-rate-neglect",
+    "reason": "把患病者阳性检出率 95% 当成阳性后患病概率，未考虑 0.1% 低患病率与未患病人群的大量假阳性。"
+  },
+  {
+    "caseId": "fiction-counterfeit-detector",
+    "flawedStepIndex": 5,
+    "fallacyType": "base-rate-neglect",
+    "reason": "把假货识别率 90% 当成红灯商品为假货的概率，忽略假货基准率很低、正品误标数量远超真假货。"
+  },
+  {
+    "caseId": "fiction-fire-sensor-base-rate",
+    "flawedStepIndex": 5,
+    "fallacyType": "base-rate-neglect",
+    "reason": "把真实起火的报警灵敏度 99% 当成报警后真起火的概率，未用极低起火基准率合并误报数量。"
+  },
+  {
+    "caseId": "fiction-material-no-corrosion",
+    "flawedStepIndex": 2,
+    "fallacyType": "ignorance",
+    "reason": "将短期有限条件下未观察到腐蚀当作证明涂层在任何环境永不腐蚀，属于以未发现证据证明不存在。"
+  },
+  {
+    "caseId": "fiction-herbal-null-result",
+    "flawedStepIndex": 3,
+    "fallacyType": "ignorance",
+    "reason": "把小样本未达统计显著解读为已证明饮品完全无效，混淆了未检出效果与证明无效果。"
+  },
+  {
+    "caseId": "fiction-archaeology-no-tools",
+    "flawedStepIndex": 5,
+    "fallacyType": "ignorance",
+    "reason": "由有限发掘未发现石器就断言所有时期居民从未使用任何工具，把证据缺口当成否定性证明。"
+  },
+  {
+    "caseId": "fiction-fuzzing-safe-software",
+    "flawedStepIndex": 5,
+    "fallacyType": "ignorance",
+    "reason": "将一轮有限覆盖测试未发现漏洞当作证明解析器不存在任何漏洞，以未检出证明不存在。"
+  }
+]

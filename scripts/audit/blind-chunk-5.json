@@ -1,0 +1,569 @@
+{
+  "chunkNo": 5,
+  "vocabulary": [
+    {
+      "id": "sampling-bias",
+      "label": "抽样偏差"
+    },
+    {
+      "id": "survivorship-bias",
+      "label": "幸存者偏差"
+    },
+    {
+      "id": "reification",
+      "label": "实体化谬误"
+    },
+    {
+      "id": "prosecutor",
+      "label": "检察官谬误"
+    },
+    {
+      "id": "multiple-testing",
+      "label": "多重检验未校正"
+    },
+    {
+      "id": "texas-sharpshooter",
+      "label": "选择性报告 (德州神枪手)"
+    },
+    {
+      "id": "hasty-causal-leap",
+      "label": "因果过度推断"
+    },
+    {
+      "id": "base-rate-neglect",
+      "label": "基准率忽视"
+    },
+    {
+      "id": "ignorance",
+      "label": "诉诸无知"
+    }
+  ],
+  "instructions": "你是一名独立审题人。你只看到题目的公开内容（背景、推理步骤、证据卡），看不到答案、错误步骤标记、谬误类型或解析。\n对每道题，判断推理链中恰好哪一步存在关键推理错误，并从给定谬误词汇表中选择最匹配的一个谬误类型。\n若某一步是正确的数据/事实陈述，不要选它；只选唯一的关键错误步骤。\n输出严格 JSON 数组，每个元素：{ caseId, flawedStepIndex (1 起的整数), fallacyType (词汇表 id), reason (一句话) }。\n不要输出答案之外的解释，不要修改题目。",
+  "cases": [
+    {
+      "caseId": "fiction-drone-defect-alarm",
+      "contentHash": "7e8df51ccb92a1f866c474abe8542dffc1154fff594fb6ca1c5047e82114c7d3",
+      "question": {
+        "id": "fiction-drone-defect-alarm",
+        "title": "无人机报警后九成有缺陷吗",
+        "subtitle": "高灵敏度之外的缺陷基准率",
+        "subject": "工程学",
+        "difficulty": "简单",
+        "background": "虚构工厂用自动检测仪筛查无人机主板，质检员需要解释一次报警的含义。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】每 10000 块主板中实际约有 10 块存在目标缺陷，检测仪对缺陷板的报警率为 90%。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】无缺陷主板也有 5% 会误报，一块送检主板刚刚触发报警。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】质检员尚未把 9990 块无缺陷主板的 5% 误报换算成具体数量，也没有合并两类报警。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】质检员由此认为，灵敏度为 90%，所以报警主板有 90% 的概率真的有缺陷。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】质检员不计算大量无缺陷主板产生的误报，准备按九成把握处置。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-drone-defect-alarm-ev1",
+            "type": "table",
+            "label": "检测参数",
+            "preview": "低缺陷率与两个条件概率",
+            "content": [
+              "缺陷基准率：10/10000",
+              "缺陷板报警率：90%",
+              "无缺陷板误报率：5%"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-drone-defect-alarm-ev2",
+            "type": "table",
+            "label": "万人换算表",
+            "preview": "需要合并的两类报警",
+            "content": [
+              "实际缺陷约 10 块，其中约 9 块报警",
+              "无缺陷约 9990 块，其中约 499.5 块误报",
+              "报警者同时来自缺陷与无缺陷群体"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-rare-allergy-test",
+      "contentHash": "9e8bc8f1ab08130ef61dcc27b5f58edcdbb6c95a29771f77af7267040f68a2f4",
+      "question": {
+        "id": "fiction-rare-allergy-test",
+        "title": "罕见过敏筛查阳性之后",
+        "subtitle": "灵敏度不是阳性预测值",
+        "subject": "医学",
+        "difficulty": "中等",
+        "background": "虚构健康课堂使用一种罕见食物过敏的筛查练习，学员需要解释阳性报告。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】假设目标人群患病率为 0.1%，筛查对患病者的阳性检出率为 95%。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】未患病者中有 4% 会得到假阳性，一名虚构参与者收到阳性结果。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】学员据此判断，阳性检出率为 95%，所以该参与者有 95% 的概率确实患病。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】学员没有把低患病率与未患病人群的假阳性数量纳入解释。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-rare-allergy-test-ev1",
+            "type": "table",
+            "label": "课堂筛查参数",
+            "preview": "三项参数分别描述不同内容",
+            "content": [
+              "患病率：0.1%",
+              "患病者检出率：95%",
+              "未患病者假阳性率：4%"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-rare-allergy-test-ev2",
+            "type": "table",
+            "label": "十万人分组",
+            "preview": "把百分比换成人数",
+            "content": [
+              "患病约 100 人，其中约 95 人阳性",
+              "未患病约 99900 人，其中约 3996 人假阳性",
+              "全部阳性包含真阳性与假阳性"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-counterfeit-detector",
+      "contentHash": "7ef0ab2b1586e92ec5ad102896e2524ed4e1ed38596e3c02bb6eb164fc6c593a",
+      "question": {
+        "id": "fiction-counterfeit-detector",
+        "title": "假货识别器亮起红灯",
+        "subtitle": "低假货率平台上的报警构成",
+        "subject": "电子商务",
+        "difficulty": "较难",
+        "background": "虚构二手平台引入一款商品识别器，运营人员需要判断红灯商品是假货的可能性。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】平台抽检设定每 20000 件商品约有 20 件假货，识别器能标记 90% 的假货。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】正品商品也有 3% 被误标，一件商品被识别器亮起红灯。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】平台尚未计算近 19980 件正品中会出现多少误标。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】红灯总数尚未按自然频率拆分为真正假货与正品误标两部分。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】运营人员由此认定，识别率有 90%，所以红灯商品约有 90% 的概率是假货。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】运营人员准备仅凭红灯直接下架，而不安排复核。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-counterfeit-detector-ev1",
+            "type": "table",
+            "label": "识别器性能",
+            "preview": "条件概率与总体比例",
+            "content": [
+              "假货比例：20/20000",
+              "假货识别率：90%",
+              "正品误标率：3%"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-counterfeit-detector-ev2",
+            "type": "table",
+            "label": "两万件演算",
+            "preview": "红灯商品的来源",
+            "content": [
+              "假货约 20 件，其中约 18 件红灯",
+              "正品约 19980 件，其中约 599.4 件红灯",
+              "红灯总数由两部分相加"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-fire-sensor-base-rate",
+      "contentHash": "753260ca5243265c5d5531451bd104b05924940ceee81c75c017d326d0bcfdf5",
+      "question": {
+        "id": "fiction-fire-sensor-base-rate",
+        "title": "仓库火灾报警的可信度",
+        "subtitle": "罕见事件与高灵敏传感器",
+        "subject": "安全工程",
+        "difficulty": "困难",
+        "background": "虚构仓储中心评估一种火灾传感器，安全员需要解释单次报警后真正发生火灾的概率。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】历史模拟设定任一监测时段实际起火概率为 0.02%，传感器对真实起火的报警率为 99%。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】无火时段仍有 2% 的误报率，当前传感器发出一次报警。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】安全员没有使用极低起火基准率，也没有估算大量无火时段中的误报。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】报警次数尚未按自然频率拆分为真实报警与误报两部分。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】安全员由此推断，传感器灵敏度为 99%，所以当前报警有 99% 的概率对应真实火灾。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】报告把灵敏度直接写成报警可信度，而不区分为两种条件概率。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-fire-sensor-base-rate-ev1",
+            "type": "table",
+            "label": "传感器试验参数",
+            "preview": "极低事件率与误报",
+            "content": [
+              "真实起火基准率：0.02%",
+              "真实起火报警率：99%",
+              "无火时段误报率：2%"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-fire-sensor-base-rate-ev2",
+            "type": "table",
+            "label": "百万时段模型",
+            "preview": "报警总数如何形成",
+            "content": [
+              "真实起火约 200 次，其中约 198 次报警",
+              "无火约 999800 次，其中约 19996 次误报",
+              "报警可信度需比较两类报警数量"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-material-no-corrosion",
+      "contentHash": "bb8a8b326f25530344b7d3f70a28b8bfb55d59812edbab08a6e075776c884771",
+      "question": {
+        "id": "fiction-material-no-corrosion",
+        "title": "尚未发现腐蚀就等于永不腐蚀",
+        "subtitle": "有限观察能否证明不存在",
+        "subject": "材料科学",
+        "difficulty": "简单",
+        "background": "虚构材料实验室测试一种新涂层，项目宣传组准备总结短期试验结果。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】实验室把涂层样品置于一种中性溶液中观察 30 天，试验没有覆盖高温、盐雾和长期循环。"
+          },
+          {
+            "index": 2,
+            "kind": "assumption",
+            "text": "【虚构练习】宣传组在试验开始前就认定，只要短期试验看不到腐蚀，就能证明该涂层在任何环境下永不腐蚀。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】30 天内样品表面未观察到可见腐蚀，检测记录完整。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】宣传组取消更严苛条件下的后续测试，并把永不腐蚀写进宣传材料。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-material-no-corrosion-ev1",
+            "type": "table",
+            "label": "短期试验范围",
+            "preview": "一种条件下的 30 天观察",
+            "content": [
+              "环境：中性溶液",
+              "时长：30 天",
+              "结果：未见可见腐蚀"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-material-no-corrosion-ev2",
+            "type": "table",
+            "label": "未测试条件",
+            "preview": "试验尚未覆盖的环境",
+            "content": [
+              "高温与盐雾",
+              "长期干湿循环",
+              "其他化学介质"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-herbal-null-result",
+      "contentHash": "20a19cd8660cd1c2cc7e5a7118460e7d6bab2fbe79652ee1165ed24aeffdb487",
+      "question": {
+        "id": "fiction-herbal-null-result",
+        "title": "小样本未显差异就证明无效",
+        "subtitle": "没有检出效果与没有效果",
+        "subject": "医学",
+        "difficulty": "中等",
+        "background": "虚构植物饮片研究课堂比较一种饮品与普通温水对短时放松评分的影响。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】课堂试验每组仅 8 人，评分差异较大，研究方案未进行充分的统计功效评估。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】两组平均差值的置信区间很宽，p 值大于 0.05，未达到统计显著。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】研究者据此宣称，试验已经证明该饮品对任何人都没有任何放松效果。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】研究者把未显著解释为效果精确等于零，不再讨论可能遗漏的真实效应。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-herbal-null-result-ev1",
+            "type": "table",
+            "label": "试验规模",
+            "preview": "小组样本与较大评分波动",
+            "content": [
+              "每组人数：8 人",
+              "评分差异较大",
+              "功效评估不足"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-herbal-null-result-ev2",
+            "type": "table",
+            "label": "结果摘要",
+            "preview": "未显著且区间很宽",
+            "content": [
+              "p>0.05",
+              "置信区间包含有益与无益的可能",
+              "点估计未证明精确为零"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-archaeology-no-tools",
+      "contentHash": "a5a4e9f3f3b32ba1fa92cdb4c87a295978cd534e02050918ba7fd1d6fabe8fe3",
+      "question": {
+        "id": "fiction-archaeology-no-tools",
+        "title": "没有找到石器的古代遗址",
+        "subtitle": "保存与发掘范围的限制",
+        "subject": "考古学",
+        "difficulty": "较难",
+        "background": "虚构考古课程分析一处假定遗址，学员需要评价关于古代工具使用的推断。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】课程只完成遗址表层两个小探方的发掘，地下大部分区域与周边区域尚未勘探。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】已发掘区域没有发现可辨认的石制工具，土壤条件也不利于有机物保存。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】现有记录不能排除未发掘区域、非石质工具或保存条件造成的缺失。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】课程也没有对其他材质工具或更大范围进行勘探。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】学员由此断言，该遗址全部历史时期的所有居民都从未使用过任何工具。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】学员把证据缺口写成确定的全面否定结论。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-archaeology-no-tools-ev1",
+            "type": "table",
+            "label": "发掘日志",
+            "preview": "有限区域中的未发现",
+            "content": [
+              "范围：两个表层小探方",
+              "结果：未见可辨认石制工具",
+              "大部分遗址尚未勘探"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-archaeology-no-tools-ev2",
+            "type": "table",
+            "label": "保存条件",
+            "preview": "哪些证据可能无法留下",
+            "content": [
+              "有机物保存条件较差",
+              "工具可能不限于石质",
+              "未发现也可能受发掘范围影响"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-fuzzing-safe-software",
+      "contentHash": "d3bcf23563a9dacefb0435dd8ddc0fd3260ffb8e8be454e9b09666753c343a5f",
+      "question": {
+        "id": "fiction-fuzzing-safe-software",
+        "title": "模糊测试没报错就绝对安全",
+        "subtitle": "测试未覆盖路径中的未知",
+        "subject": "信息安全",
+        "difficulty": "困难",
+        "background": "虚构软件课程评估一个文件解析器，学生根据一轮自动测试撰写安全结论。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】学生对解析器运行了 24 小时模糊测试，输入生成器只覆盖两种文件格式和有限字段组合。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】本轮测试没有触发崩溃，也没有发现内存错误，覆盖率报告显示仍有多条解析分支未执行。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】尚未测试其他格式、极端长度、并发解析和未覆盖代码分支。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】输入生成器覆盖有限，学生也没有结合静态分析和代码审计。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】学生由此认定，该解析器对所有输入都不存在任何安全漏洞。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】学生把未发现漏洞等同于证明不存在漏洞，并建议结束安全测试。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-fuzzing-safe-software-ev1",
+            "type": "table",
+            "label": "模糊测试报告",
+            "preview": "一轮有限覆盖的未检出",
+            "content": [
+              "运行时长：24 小时",
+              "本轮结果：未发现崩溃或内存错误",
+              "多条分支未执行"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-fuzzing-safe-software-ev2",
+            "type": "table",
+            "label": "未覆盖输入空间",
+            "preview": "仍然未知的测试区域",
+            "content": [
+              "其他文件格式",
+              "极端长度与字段组合",
+              "并发解析与未覆盖分支"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    }
+  ]
+}

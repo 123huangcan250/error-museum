@@ -1,0 +1,366 @@
+{
+  "boundAt": "2026-11-30T04:53:32.828Z",
+  "total": 40,
+  "bindings": [
+    {
+      "caseId": "fiction-library-sleep-poll",
+      "chunkNo": 1,
+      "inputContentHash": "9e205be8bb59aa4419a252a7c90bfbbaacc75f13cdf52c1d4d69f72c23229c04",
+      "flawedStepIndex": 2,
+      "fallacyType": "sampling-bias",
+      "reason": "误把问卷数量上千等同于样本具有代表性，忽视了仅在深夜图书馆出口取样会系统性遗漏早睡、住校外等学生，导致抽样框偏离目标总体。",
+      "boundAt": "2026-11-30T04:53:32.826Z"
+    },
+    {
+      "caseId": "fiction-clinic-return-survey",
+      "chunkNo": 1,
+      "inputContentHash": "4420d4fc3fb704d07e1b4e311a5bec735823bff5b59179d4ab0f329845544cb1",
+      "flawedStepIndex": 2,
+      "fallacyType": "sampling-bias",
+      "reason": "假定复诊取药窗口回收的问卷足够多就能代表全部首诊患者，但抽样框是复诊人群，与目标总体首诊患者不匹配，且未覆盖不再返回者。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-sports-club-fitness",
+      "chunkNo": 1,
+      "inputContentHash": "7b959c23d1b26051caf6fe1fd4bc0f4875c2ec9fd17f06981f8b15b8b9241470",
+      "flawedStepIndex": 2,
+      "fallacyType": "sampling-bias",
+      "reason": "以为在体育社团名册内随机抽取就能无偏估计全校水平，但社团成员是自选择的体能偏好人群，抽样框遗漏了非社团学生。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-owners-group-recycling",
+      "chunkNo": 1,
+      "inputContentHash": "c38e8d0174b3237816303a59dd30cd836bdeb12b42ecf5030e406f2b43cc8369",
+      "flawedStepIndex": 2,
+      "fallacyType": "sampling-bias",
+      "reason": "假定业主群内回收量足够大就能代表全部实际居住者，但仅通过业主群渠道取样遗漏了租户、短期合住者和未入群未作答居民。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-day-shift-breakdowns",
+      "chunkNo": 1,
+      "inputContentHash": "1d96a0ad249d1a2027da6f2870770726cfcbe695edb99c8441430db6aab320c8",
+      "flawedStepIndex": 2,
+      "fallacyType": "sampling-bias",
+      "reason": "假定在白班日志内随机抽取足够天数就能代表所有班次，而白班与夜班负载、温度、维护均不同，时间窗口抽样遗漏了夜班数据。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-incubator-graduates",
+      "chunkNo": 1,
+      "inputContentHash": "9bfc8fdf55a4bd5eccf7104501e21ab5ad4ee3d88b7420392de6a8556e7067f9",
+      "flawedStepIndex": 3,
+      "fallacyType": "survivorship-bias",
+      "reason": "仅访谈顺利毕业且仍在经营的项目就推断复制其习惯能提高融资机会，完全忽略了中途退出或停止经营的项目可能具有相同习惯。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-orchard-frost-survivors",
+      "chunkNo": 1,
+      "inputContentHash": "58cbcda8824cfef64c723a7402a601ce3e334f8860c24332facfa4e13db933ca",
+      "flawedStepIndex": 4,
+      "fallacyType": "survivorship-bias",
+      "reason": "只测量霜冻后仍存活结果的树就断言甲方案对全部栽种苗木更优，遗漏了冻死和被移除苗木，未比较两组存活比例。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-course-completers",
+      "chunkNo": 1,
+      "inputContentHash": "6522aa7dc2f32899236527b84a5e5cb59f092a084e369874c5476284cea59e1b",
+      "flawedStepIndex": 3,
+      "fallacyType": "survivorship-bias",
+      "reason": "只邀请结课且成绩前20%的学员就断定每日三小时节奏适合全部注册学员，忽略了中途停学、转班和未通过者可能正因该节奏退出。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-standing-bridges",
+      "chunkNo": 2,
+      "inputContentHash": "5f1e36363519ccc48019b03b9224733510437ef17fde8e518b7ead829cde9142",
+      "flawedStepIndex": 4,
+      "fallacyType": "survivorship-bias",
+      "reason": "仅以仍在服役的桥梁（幸存者）的损伤较轻，就推断全部原始桥梁都耐久，忽略了因严重损伤被拆除而未入档的桥梁。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-aquarium-arrivals",
+      "chunkNo": 2,
+      "inputContentHash": "5a141bb592b60bb550fdcbc44d163182bf98be7f768b36fd06ce7cc8f550a3f8",
+      "flawedStepIndex": 5,
+      "fallacyType": "survivorship-bias",
+      "reason": "只观察抵达后仍存活且活跃的鱼并比较摄食恢复，就断言甲包装对所有出发鱼苗更安全，忽略了途中死亡或被隔离的个体。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-regression-force",
+      "chunkNo": 2,
+      "inputContentHash": "502820411bca116821ea571c9a4dc3536812b61cd5ff24cbdce65f6b79860d44",
+      "flawedStepIndex": 3,
+      "fallacyType": "reification",
+      "reason": "把向均值回归这一统计抽象规律实体化为一种能主动压低高分的实际力量（统计回拉力）。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-index-gravity",
+      "chunkNo": 2,
+      "inputContentHash": "2f4e4839fc2b1ad94c972119ce79bbdb0c76b7ea739de366cfda7b164aae2841",
+      "flawedStepIndex": 4,
+      "fallacyType": "reification",
+      "reason": "把加权平均得到的可视化指标重心当成能产生吸引力、推动居民迁徙的真实实体。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-correlation-field",
+      "chunkNo": 2,
+      "inputContentHash": "7e8503431ad72f78b87d847445f9cad92c225720a1e553020bb22891b0ff90cf",
+      "flawedStepIndex": 4,
+      "fallacyType": "reification",
+      "reason": "把描述空间分布的关联系数这一统计量当成真实存在的物理场，认为它像引力一样把颗粒拉到一起。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-standard-deviation-spring",
+      "chunkNo": 2,
+      "inputContentHash": "fe4e1eba493267d80098620de0388b4435de79d9866a950bed41a097a1f3473d",
+      "flawedStepIndex": 3,
+      "fallacyType": "reification",
+      "reason": "把描述成绩离散程度的标准差当成能产生恢复力、把学生拉回均值的弹簧实体。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-shoeprint-match",
+      "chunkNo": 2,
+      "inputContentHash": "76a55acba6738efb2d6081b33cc344b5191036ea33c90fed166beb6039b35bae",
+      "flawedStepIndex": 3,
+      "fallacyType": "prosecutor",
+      "reason": "把随机无关人员拥有同款鞋的概率（P(证据|无罪) 五千分之一）直接当成嫌疑人无罪的概率，得出有罪概率 99.98%。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-email-coincidence",
+      "chunkNo": 2,
+      "inputContentHash": "7873e3dbce2082765b966acf94e274ec8a7b0764780582c38164cbce8dd33cca",
+      "flawedStepIndex": 4,
+      "fallacyType": "prosecutor",
+      "reason": "把随机无关用户使用同名邮箱的概率（十万分之一）直接当成林某被误认的概率，混淆了条件概率的方向。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-reagent-contamination",
+      "chunkNo": 3,
+      "inputContentHash": "d320dbe202501f0692042eb4b5fe1055ea12c032f5346cba5fe5b6f984fdd7e3",
+      "flawedStepIndex": 4,
+      "fallacyType": "prosecutor",
+      "reason": "把“未受甲试管污染时偶然显色的概率为万分之一”直接倒转为“样品未受甲试管污染的概率为万分之一”，混淆了 P(E|¬H) 与 P(¬H|E)。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-handwriting-author",
+      "chunkNo": 3,
+      "inputContentHash": "e390242ad9ac241dea5a811ade02152b3dcff9035605eaafc7599889a0318221",
+      "flawedStepIndex": 5,
+      "fallacyType": "prosecutor",
+      "reason": "把“随机无关者呈现这些特征的概率为二百分之一”直接倒转为“甲同学不是作者的概率为二百分之一”，未考虑班级人数等先验即倒置条件概率。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-drink-many-flavors",
+      "chunkNo": 3,
+      "inputContentHash": "1b5978d1ba6b257df29dc686c1596e576c19784595202299b043391932e20bf3",
+      "flawedStepIndex": 3,
+      "fallacyType": "multiple-testing",
+      "reason": "20 次独立检验各用 p<0.05 而不校正，把其中一次偶然显著当作“荔枝味已被可靠证明”，整体假阳性率被大幅放大。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-platform-eighteen-metrics",
+      "chunkNo": 3,
+      "inputContentHash": "ff2574509238bf852ecaa30f067e73d3e32a8f318c2f9a59aee863959c0d1118",
+      "flawedStepIndex": 4,
+      "fallacyType": "multiple-testing",
+      "reason": "同时检验 18 项指标且未指定主要结局、未做多重性校正，仅因一项指标显著就宣称整体学习效果提升，忽视了多次比较带来的假阳性。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-plant-nutrient-grid",
+      "chunkNo": 3,
+      "inputContentHash": "1620037b77e8a3fd1434751567209b43bd25214caab09249cbda1ed70cdd3e90",
+      "flawedStepIndex": 4,
+      "fallacyType": "multiple-testing",
+      "reason": "24 个平行比较均用 0.05 阈值且未控制整体错误率，却用 N17 单次 p=0.04 宣称已排除整体偶然性，属于多重检验未校正。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-sleep-subgroups",
+      "chunkNo": 3,
+      "inputContentHash": "4003962cac099dfedc92a5d873d5aaf7c506931198c28ab65d2d73ea788f01fe",
+      "flawedStepIndex": 5,
+      "fallacyType": "multiple-testing",
+      "reason": "总体不显著后事后切分 15 个子组逐一重复检验且不校正，仅一个子组 p<0.05 就认定应用对该子组确定有效，是多重检验未校正。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-intersection-scan",
+      "chunkNo": 3,
+      "inputContentHash": "1b1d844e1bd2ac3b934a138d1d449cb775f7a6ccbd34fff53f97c36999799c32",
+      "flawedStepIndex": 3,
+      "fallacyType": "multiple-testing",
+      "reason": "在 30 个路口各自用 p<0.05 检验而不做全市层面校正，仅凭槐安路一次显著就宣布规则全市有效，忽略了多次比较的偶然性。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-sales-heatmap-target",
+      "chunkNo": 3,
+      "inputContentHash": "31c9979bcc93e691afca2a150641d1d84c137daaf87722c3c005c0e774dee773",
+      "flawedStepIndex": 4,
+      "fallacyType": "texas-sharpshooter",
+      "reason": "先观察热图再手绘恰好包围密集订单的区域，事后把它称作“事前确定的黄金街区”并宣称证明了选址规律，是典型的先打枪后画靶。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-star-pattern",
+      "chunkNo": 4,
+      "inputContentHash": "38a76ccba8363599b4a05db137148fa534f53617551c97d479fc7339750dd838",
+      "flawedStepIndex": 3,
+      "fallacyType": "texas-sharpshooter",
+      "reason": "事后从随机星点中反复搜索并挑出箭矢图案，却声称它是事先预测、随机几乎不可能出现的特殊结构，未校正多次尝试带来的假阳性。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-library-borrowing-cluster",
+      "chunkNo": 4,
+      "inputContentHash": "a18b24e2c7780a84d20fdab85b690bce080e19cf93c630c07df1370664238f1f",
+      "flawedStepIndex": 5,
+      "fallacyType": "texas-sharpshooter",
+      "reason": "用发现考试前信号的同一批借阅数据再去验证该信号的预测力，属于事后拟合与循环验证，且大量未形成的模式被排除在报告之外。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-orchard-peck-cluster",
+      "chunkNo": 4,
+      "inputContentHash": "9f80773f9ccbe0d822b3876c18cfae59604c4d35dc32f6eab43dc1cfbd2f97de",
+      "flawedStepIndex": 4,
+      "fallacyType": "texas-sharpshooter",
+      "reason": "先观察到高值树再按其位置画出弯曲边界，随后把边界内啄痕较多当作预先假设被验证，是典型的事后画靶。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-green-space-colds",
+      "chunkNo": 4,
+      "inputContentHash": "4e455e0cd912d851715bf41a55a8f12e3e104629acb96112f6f70424656f7e11",
+      "flawedStepIndex": 3,
+      "fallacyType": "hasty-causal-leap",
+      "reason": "仅凭社区层面绿地比例与感冒就诊率的负相关，未控制收入、年龄、就医可及性等混杂因素，就断言增加绿地会降低感冒发生率。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-borrowing-grades",
+      "chunkNo": 4,
+      "inputContentHash": "8b4d8a371621076d66533f820ffb53d829fcff6ebb8d0c41f417f19128365af9",
+      "flawedStepIndex": 4,
+      "fallacyType": "hasty-causal-leap",
+      "reason": "借阅次数与成绩正相关，但自习时长、家庭阅读环境等可能是共同原因，校方却直接推断强制增加借阅会提高成绩。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-cafes-patents",
+      "chunkNo": 4,
+      "inputContentHash": "fa341f636bdd7caf4594b6e1caab2e32d24c1d88cd49f7c506bc451370e65d2b",
+      "flawedStepIndex": 4,
+      "fallacyType": "hasty-causal-leap",
+      "reason": "城区咖啡店密度与专利量的相关可能由高校、研发机构、企业规模、人口与租金等混杂因素共同驱动，报告却断言新开咖啡店本身直接提升科研产出。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-bike-lane-revenue",
+      "chunkNo": 4,
+      "inputContentHash": "f56f3a29a2fb22c510ae30bd26d5f5da77c0d21fa85af4fa9ddb7481e16237e7",
+      "flawedStepIndex": 5,
+      "fallacyType": "hasty-causal-leap",
+      "reason": "同期还有节庆活动、地铁出口改造与季节变化等替代解释，且无相似对照街道，管理部门却把全部营业额增长归因于自行车道。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-meditation-sleep",
+      "chunkNo": 4,
+      "inputContentHash": "4db1cc7c6042f1ff349249b701f3b43fec04b50dda45ab44461662654d62080e",
+      "flawedStepIndex": 3,
+      "fallacyType": "hasty-causal-leap",
+      "reason": "使用频率由用户自行决定，存在原有作息、健康习惯与改善睡眠动机等自我选择混杂，团队仅凭正相关就断言提高使用频率能直接改善睡眠。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-drone-defect-alarm",
+      "chunkNo": 5,
+      "inputContentHash": "7e8df51ccb92a1f866c474abe8542dffc1154fff594fb6ca1c5047e82114c7d3",
+      "flawedStepIndex": 4,
+      "fallacyType": "base-rate-neglect",
+      "reason": "把缺陷板的报警灵敏度 90% 直接当成报警后真有缺陷的概率，忽略了缺陷基准率极低会导致大量误报。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-rare-allergy-test",
+      "chunkNo": 5,
+      "inputContentHash": "9e8bc8f1ab08130ef61dcc27b5f58edcdbb6c95a29771f77af7267040f68a2f4",
+      "flawedStepIndex": 3,
+      "fallacyType": "base-rate-neglect",
+      "reason": "把患病者阳性检出率 95% 当成阳性后患病概率，未考虑 0.1% 低患病率与未患病人群的大量假阳性。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-counterfeit-detector",
+      "chunkNo": 5,
+      "inputContentHash": "7ef0ab2b1586e92ec5ad102896e2524ed4e1ed38596e3c02bb6eb164fc6c593a",
+      "flawedStepIndex": 5,
+      "fallacyType": "base-rate-neglect",
+      "reason": "把假货识别率 90% 当成红灯商品为假货的概率，忽略假货基准率很低、正品误标数量远超真假货。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-fire-sensor-base-rate",
+      "chunkNo": 5,
+      "inputContentHash": "753260ca5243265c5d5531451bd104b05924940ceee81c75c017d326d0bcfdf5",
+      "flawedStepIndex": 5,
+      "fallacyType": "base-rate-neglect",
+      "reason": "把真实起火的报警灵敏度 99% 当成报警后真起火的概率，未用极低起火基准率合并误报数量。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-material-no-corrosion",
+      "chunkNo": 5,
+      "inputContentHash": "bb8a8b326f25530344b7d3f70a28b8bfb55d59812edbab08a6e075776c884771",
+      "flawedStepIndex": 2,
+      "fallacyType": "ignorance",
+      "reason": "将短期有限条件下未观察到腐蚀当作证明涂层在任何环境永不腐蚀，属于以未发现证据证明不存在。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-herbal-null-result",
+      "chunkNo": 5,
+      "inputContentHash": "20a19cd8660cd1c2cc7e5a7118460e7d6bab2fbe79652ee1165ed24aeffdb487",
+      "flawedStepIndex": 3,
+      "fallacyType": "ignorance",
+      "reason": "把小样本未达统计显著解读为已证明饮品完全无效，混淆了未检出效果与证明无效果。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-archaeology-no-tools",
+      "chunkNo": 5,
+      "inputContentHash": "a5a4e9f3f3b32ba1fa92cdb4c87a295978cd534e02050918ba7fd1d6fabe8fe3",
+      "flawedStepIndex": 5,
+      "fallacyType": "ignorance",
+      "reason": "由有限发掘未发现石器就断言所有时期居民从未使用任何工具，把证据缺口当成否定性证明。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    },
+    {
+      "caseId": "fiction-fuzzing-safe-software",
+      "chunkNo": 5,
+      "inputContentHash": "d3bcf23563a9dacefb0435dd8ddc0fd3260ffb8e8be454e9b09666753c343a5f",
+      "flawedStepIndex": 5,
+      "fallacyType": "ignorance",
+      "reason": "将一轮有限覆盖测试未发现漏洞当作证明解析器不存在任何漏洞，以未检出证明不存在。",
+      "boundAt": "2026-11-30T04:53:32.828Z"
+    }
+  ]
+}

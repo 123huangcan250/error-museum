@@ -1,0 +1,554 @@
+{
+  "chunkNo": 2,
+  "vocabulary": [
+    {
+      "id": "sampling-bias",
+      "label": "抽样偏差"
+    },
+    {
+      "id": "survivorship-bias",
+      "label": "幸存者偏差"
+    },
+    {
+      "id": "reification",
+      "label": "实体化谬误"
+    },
+    {
+      "id": "prosecutor",
+      "label": "检察官谬误"
+    },
+    {
+      "id": "multiple-testing",
+      "label": "多重检验未校正"
+    },
+    {
+      "id": "texas-sharpshooter",
+      "label": "选择性报告 (德州神枪手)"
+    },
+    {
+      "id": "hasty-causal-leap",
+      "label": "因果过度推断"
+    },
+    {
+      "id": "base-rate-neglect",
+      "label": "基准率忽视"
+    },
+    {
+      "id": "ignorance",
+      "label": "诉诸无知"
+    }
+  ],
+  "instructions": "你是一名独立审题人。你只看到题目的公开内容（背景、推理步骤、证据卡），看不到答案、错误步骤标记、谬误类型或解析。\n对每道题，判断推理链中恰好哪一步存在关键推理错误，并从给定谬误词汇表中选择最匹配的一个谬误类型。\n若某一步是正确的数据/事实陈述，不要选它；只选唯一的关键错误步骤。\n输出严格 JSON 数组，每个元素：{ caseId, flawedStepIndex (1 起的整数), fallacyType (词汇表 id), reason (一句话) }。\n不要输出答案之外的解释，不要修改题目。",
+  "cases": [
+    {
+      "caseId": "fiction-standing-bridges",
+      "contentHash": "5f1e36363519ccc48019b03b9224733510437ef17fde8e518b7ead829cde9142",
+      "question": {
+        "id": "fiction-standing-bridges",
+        "title": "老桥巡检得出的耐久结论",
+        "subtitle": "仍矗立结构背后的缺失样本",
+        "subject": "工程学",
+        "difficulty": "困难",
+        "background": "衡岳设施中心研究一批同龄桥梁的耐久设计，希望评估某种早期施工方法是否可靠。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】该施工方法曾用于一批桥梁，中心目前能直接巡检的是仍在服役的桥梁。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】巡检队发现现存桥梁的关键构件损伤普遍较轻，便汇总了这些构件的维护记录。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】早年因严重损伤而拆除或停用的桥梁没有进入本次巡检档案。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】报告由此认定，该施工方法在全部原始桥梁上都表现出了良好耐久性。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】中心把现存桥梁的损伤率当作整批原始桥梁的长期损伤率。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-standing-bridges-ev1",
+            "type": "table",
+            "label": "本次巡检范围",
+            "preview": "现存且仍可接近的结构",
+            "content": [
+              "纳入：仍在服役的桥梁",
+              "指标：关键构件当前损伤",
+              "未纳入：已拆除与停用桥梁"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-standing-bridges-ev2",
+            "type": "table",
+            "label": "耐久评价口径",
+            "preview": "当前状态与完整队列",
+            "content": [
+              "当前损伤率：以现存桥梁为分母",
+              "目标损伤率：以原始桥梁为分母",
+              "两种分母并不相同"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-aquarium-arrivals",
+      "contentHash": "5a141bb592b60bb550fdcbc44d163182bf98be7f768b36fd06ce7cc8f550a3f8",
+      "question": {
+        "id": "fiction-aquarium-arrivals",
+        "title": "抵达水族箱的鱼都很耐运输",
+        "subtitle": "到货记录没有覆盖整次运输",
+        "subject": "生态学",
+        "difficulty": "较难",
+        "background": "蓝汐水族研究中心比较两种虚构运输包装，希望判断它们对远程运送观赏鱼的综合影响。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】每批鱼在出发前都被编号，并分配到甲、乙两种包装，研究中心保存了出发清单。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】复盘员只检查抵达时仍存活且活跃的鱼，记录显示甲包装中的这些鱼摄食恢复更快。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】抵达前死亡或状态过弱而被隔离的鱼未进入摄食比较。"
+          },
+          {
+            "index": 4,
+            "kind": "data",
+            "text": "【虚构练习】复盘员没有按出发编号统计两组的存活率与隔离率。"
+          },
+          {
+            "index": 5,
+            "kind": "inference",
+            "text": "【虚构练习】复盘员由此断言，甲包装对所有出发鱼苗都比乙包装更安全。"
+          },
+          {
+            "index": 6,
+            "kind": "decision",
+            "text": "【虚构练习】中心准备仅凭摄食恢复速度选择甲包装。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-aquarium-arrivals-ev1",
+            "type": "table",
+            "label": "摄食观察对象",
+            "preview": "到货后仍存活且活跃的鱼",
+            "content": [
+              "观察指标：恢复摄食时间",
+              "纳入：存活且活跃个体",
+              "排除：死亡与隔离个体"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-aquarium-arrivals-ev2",
+            "type": "table",
+            "label": "运输安全指标",
+            "preview": "出发清单可支持的评价",
+            "content": [
+              "各包装出发数量",
+              "到货存活与隔离数量",
+              "存活个体的恢复情况"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-regression-force",
+      "contentHash": "502820411bca116821ea571c9a4dc3536812b61cd5ff24cbdce65f6b79860d44",
+      "question": {
+        "id": "fiction-regression-force",
+        "title": "把分数回落称为统计拉力",
+        "subtitle": "抽象规律被写成了物理作用",
+        "subject": "心理学",
+        "difficulty": "中等",
+        "background": "望津学习实验室观察一批虚构学生的前后两次测验，研究者试图解释第二次分数的变化。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】学生先后完成难度相近的测验，单次得分会受准备状态、注意力和随机波动影响。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】第一次得分极高的学生，第二次平均得分有所回落；第一次极低的学生则有回升。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】研究者据此提出，存在一种名为统计回拉力的实际力量，会主动压低高分学生的下一次表现。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】实验室据此设计所谓抵抗回拉力的训练，而不检查测量波动与抽样条件。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-regression-force-ev1",
+            "type": "table",
+            "label": "两次测验概况",
+            "preview": "分组后的平均变化",
+            "content": [
+              "首次极高分组：第二次均值回落",
+              "首次极低分组：第二次均值回升",
+              "两次测验难度相近"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-regression-force-ev2",
+            "type": "table",
+            "label": "可能影响因素",
+            "preview": "单次测量中的非系统波动",
+            "content": [
+              "当日注意力",
+              "准备状态",
+              "题目熟悉度与随机波动"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-index-gravity",
+      "contentHash": "2f4e4839fc2b1ad94c972119ce79bbdb0c76b7ea739de366cfda7b164aae2841",
+      "question": {
+        "id": "fiction-index-gravity",
+        "title": "幸福指数重心在推人迁徙",
+        "subtitle": "指标坐标能否成为迁移动力",
+        "subject": "社会学",
+        "difficulty": "较难",
+        "background": "某虚构城市研究组计算各社区生活满意指数，并用加权平均位置制作年度展示图。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】研究组把人口数量作为权重，将各社区满意指数汇总为一个用于可视化的人均指标重心。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】年度图显示指标重心向东移动，同期东部社区人口也有所增加。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】同期住房价格、通勤线路和建设项目的记录尚未纳入分析。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】讲解员由此声称，指标重心产生了向东的吸引力，直接推动居民迁往东部。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】报告不再考察住房价格、通勤与建设变化，而把重心本身列为迁徙原因。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-index-gravity-ev1",
+            "type": "table",
+            "label": "重心计算说明",
+            "preview": "展示图中的统计构造",
+            "content": [
+              "输入：各社区满意指数",
+              "权重：社区人口",
+              "输出：加权汇总位置"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-index-gravity-ev2",
+            "type": "table",
+            "label": "同期城市记录",
+            "preview": "可能相关的实际条件",
+            "content": [
+              "东部住房供给变化",
+              "公共交通线路调整",
+              "就业岗位布局变化"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-correlation-field",
+      "contentHash": "7e8503431ad72f78b87d847445f9cad92c225720a1e553020bb22891b0ff90cf",
+      "question": {
+        "id": "fiction-correlation-field",
+        "title": "相关图里的粒子聚集力",
+        "subtitle": "模型系数不是实验室里的场",
+        "subject": "物理学",
+        "difficulty": "困难",
+        "background": "虚构材料实验室用统计模型描述颗粒在图像中的共同出现，随后讨论颗粒聚集的原因。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】研究人员从图像计算颗粒位置之间的关联系数，用于概括空间分布的相似程度。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】某些区域的关联系数较高，图像同时显示这些区域的颗粒更密集。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】现有记录没有测量任何新的相互作用，也没有排除气流和液体黏附。"
+          },
+          {
+            "index": 4,
+            "kind": "assumption",
+            "text": "【虚构练习】研究人员把高关联系数解释为一种真实的相关场，并认为该场像引力一样把颗粒拉到一起。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】团队准备根据相关系数直接计算所谓场强，替代物理实验。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-correlation-field-ev1",
+            "type": "table",
+            "label": "图像统计量",
+            "preview": "模型实际计算的内容",
+            "content": [
+              "输入：颗粒位置坐标",
+              "输出：空间关联系数",
+              "用途：描述共同分布模式"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-correlation-field-ev2",
+            "type": "table",
+            "label": "待检验物理机制",
+            "preview": "尚未排除的现实过程",
+            "content": [
+              "气流输送",
+              "液体黏附",
+              "其他未测量相互作用"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-standard-deviation-spring",
+      "contentHash": "fe4e1eba493267d80098620de0388b4435de79d9866a950bed41a097a1f3473d",
+      "question": {
+        "id": "fiction-standard-deviation-spring",
+        "title": "标准差弹簧与成绩回升",
+        "subtitle": "离散程度被当成干预机制",
+        "subject": "教育学",
+        "difficulty": "简单",
+        "background": "松崖培训学校发现不同虚构学生的周测成绩有高有低，教研员用一种形象说法解释后续变化。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】教研组用标准差概括班级成绩的离散程度，每次周测都会重新计算。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】一名学生某周成绩远离班级均值，下一周成绩更接近均值。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】教研员认为，标准差像弹簧一样伸长了，因此产生了把学生拉回均值的实际恢复力。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】教研组据此宣称无需了解学习过程，标准差本身就会改善偏离学生的成绩。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-standard-deviation-spring-ev1",
+            "type": "table",
+            "label": "周测统计",
+            "preview": "每次成绩分布的摘要",
+            "content": [
+              "均值：描述集中位置",
+              "标准差：描述离散程度",
+              "本次变化：个别成绩更接近均值"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-standard-deviation-spring-ev2",
+            "type": "table",
+            "label": "学生周记录",
+            "preview": "统计量未包含的信息",
+            "content": [
+              "每周学习时长",
+              "身体与情绪状态",
+              "题目难度与偶然发挥"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-shoeprint-match",
+      "contentHash": "76a55acba6738efb2d6081b33cc344b5191036ea33c90fed166beb6039b35bae",
+      "question": {
+        "id": "fiction-shoeprint-match",
+        "title": "稀有鞋印与唯一的嫌疑人",
+        "subtitle": "证据巧合概率被当成有罪概率",
+        "subject": "法学",
+        "difficulty": "中等",
+        "background": "虚构侦探社演练一宗仓库失窃案，学员需要根据鞋印证据评价一条指控。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】现场留下一种鞋底花纹，调查员找到一名穿同款鞋的嫌疑人，并假设城市中有大量其他可能穿鞋者。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】实验室估计，随机一名无关人员恰好拥有同款鞋的概率约为五千分之一。"
+          },
+          {
+            "index": 3,
+            "kind": "inference",
+            "text": "【虚构练习】指控者据此断言，该嫌疑人无罪的概率只有五千分之一，因此有罪概率为 99.98%。"
+          },
+          {
+            "index": 4,
+            "kind": "decision",
+            "text": "【虚构练习】指控者没有估计同城同款鞋人数，也没有考虑其他证据便要求定案。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-shoeprint-match-ev1",
+            "type": "table",
+            "label": "鞋印检验",
+            "preview": "已知的条件概率",
+            "content": [
+              "同款鞋在无关人群中的估计比例：1/5000",
+              "现场鞋印与嫌疑人鞋底花纹一致",
+              "检验未计算嫌疑人有罪概率"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-shoeprint-match-ev2",
+            "type": "table",
+            "label": "人群规模问题",
+            "preview": "城市中可能出现的同款鞋",
+            "content": [
+              "需要同城鞋款持有情况",
+              "需要进入现场者的基础信息",
+              "需要结合其他独立证据"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fiction-email-coincidence",
+      "contentHash": "7873e3dbce2082765b966acf94e274ec8a7b0764780582c38164cbce8dd33cca",
+      "question": {
+        "id": "fiction-email-coincidence",
+        "title": "罕见邮箱名指向谁",
+        "subtitle": "低巧合率不等于低误认率",
+        "subject": "信息安全",
+        "difficulty": "较难",
+        "background": "虚构平台安全课程给出一次账号归属调查，要求学员审查仅凭邮箱名称作出的身份判断。 本题所有人物、机构、数据与实验均为虚构，仅用于推理训练，不是史实或真实事件。",
+        "steps": [
+          {
+            "index": 1,
+            "kind": "background",
+            "text": "【虚构练习】一个匿名账号使用了罕见邮箱名，调查者发现候选人林某也曾在公开页面使用相同名称。"
+          },
+          {
+            "index": 2,
+            "kind": "data",
+            "text": "【虚构练习】课程设定随机一名无关用户使用该邮箱名的概率为十万分之一。"
+          },
+          {
+            "index": 3,
+            "kind": "data",
+            "text": "【虚构练习】平台核查显示，该匿名账号与林某尚无登录、设备或时间层面的共同记录。"
+          },
+          {
+            "index": 4,
+            "kind": "inference",
+            "text": "【虚构练习】调查者由此声称，林某被误认的概率仅为十万分之一，所以匿名账号几乎可以确定属于林某。"
+          },
+          {
+            "index": 5,
+            "kind": "decision",
+            "text": "【虚构练习】调查者忽略平台用户规模、名称共享来源和登录记录，直接作出归属结论。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fiction-email-coincidence-ev1",
+            "type": "table",
+            "label": "名称比对记录",
+            "preview": "一个极低的名义巧合概率",
+            "content": [
+              "随机无关用户使用同名概率：1/100000",
+              "候选人与匿名账号出现同名",
+              "尚无登录或设备证据"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          },
+          {
+            "id": "fiction-email-coincidence-ev2",
+            "type": "table",
+            "label": "归属判断信息",
+            "preview": "名称之外仍需核查的内容",
+            "content": [
+              "平台用户总体规模",
+              "名称是否来自共享素材",
+              "登录、设备与时间记录"
+            ],
+            "note": "本题人物、机构、数据与实验均为虚构，仅用于推理训练，不对应真实事件。"
+          }
+        ]
+      }
+    }
+  ]
+}

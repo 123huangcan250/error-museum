@@ -1,0 +1,50 @@
+[
+  {
+    "caseId": "fiction-library-sleep-poll",
+    "flawedStepIndex": 2,
+    "fallacyType": "sampling-bias",
+    "reason": "误把问卷数量上千等同于样本具有代表性，忽视了仅在深夜图书馆出口取样会系统性遗漏早睡、住校外等学生，导致抽样框偏离目标总体。"
+  },
+  {
+    "caseId": "fiction-clinic-return-survey",
+    "flawedStepIndex": 2,
+    "fallacyType": "sampling-bias",
+    "reason": "假定复诊取药窗口回收的问卷足够多就能代表全部首诊患者，但抽样框是复诊人群，与目标总体首诊患者不匹配，且未覆盖不再返回者。"
+  },
+  {
+    "caseId": "fiction-sports-club-fitness",
+    "flawedStepIndex": 2,
+    "fallacyType": "sampling-bias",
+    "reason": "以为在体育社团名册内随机抽取就能无偏估计全校水平，但社团成员是自选择的体能偏好人群，抽样框遗漏了非社团学生。"
+  },
+  {
+    "caseId": "fiction-owners-group-recycling",
+    "flawedStepIndex": 2,
+    "fallacyType": "sampling-bias",
+    "reason": "假定业主群内回收量足够大就能代表全部实际居住者，但仅通过业主群渠道取样遗漏了租户、短期合住者和未入群未作答居民。"
+  },
+  {
+    "caseId": "fiction-day-shift-breakdowns",
+    "flawedStepIndex": 2,
+    "fallacyType": "sampling-bias",
+    "reason": "假定在白班日志内随机抽取足够天数就能代表所有班次，而白班与夜班负载、温度、维护均不同，时间窗口抽样遗漏了夜班数据。"
+  },
+  {
+    "caseId": "fiction-incubator-graduates",
+    "flawedStepIndex": 3,
+    "fallacyType": "survivorship-bias",
+    "reason": "仅访谈顺利毕业且仍在经营的项目就推断复制其习惯能提高融资机会，完全忽略了中途退出或停止经营的项目可能具有相同习惯。"
+  },
+  {
+    "caseId": "fiction-orchard-frost-survivors",
+    "flawedStepIndex": 4,
+    "fallacyType": "survivorship-bias",
+    "reason": "只测量霜冻后仍存活结果的树就断言甲方案对全部栽种苗木更优，遗漏了冻死和被移除苗木，未比较两组存活比例。"
+  },
+  {
+    "caseId": "fiction-course-completers",
+    "flawedStepIndex": 3,
+    "fallacyType": "survivorship-bias",
+    "reason": "只邀请结课且成绩前20%的学员就断定每日三小时节奏适合全部注册学员，忽略了中途停学、转班和未通过者可能正因该节奏退出。"
+  }
+]
