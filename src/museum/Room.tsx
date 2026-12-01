@@ -248,6 +248,49 @@ function batchHall(root: THREE.Group) {
   return result;
 }
 
+/** 大厅 GLB 仍在下载时先显示的轻量骨架，避免等待大型建筑模型才撤掉首屏遮罩。 */
+export function HallQuickProxy({ onReady }: { onReady?: () => void }) {
+  useEffect(() => { onReady?.(); }, [onReady]);
+  return (
+    <group>
+      <mesh position={[0, -0.12, 0]} receiveShadow>
+        <boxGeometry args={[17.2, 0.24, 25.5]} />
+        <meshStandardMaterial color="#766b5b" roughness={0.82} />
+      </mesh>
+      {[-8.45, 8.45].map((x) => (
+        <group key={x} position={[x, 0, 0]}>
+          <mesh position={[0, 3.15, 0]} receiveShadow>
+            <boxGeometry args={[0.24, 6.3, 25]} />
+            <meshStandardMaterial color="#62594f" roughness={0.88} />
+          </mesh>
+          {[-10, -5, 0, 5, 10].map((z) => (
+            <mesh key={z} position={[-Math.sign(x) * 0.18, 3.05, z]} castShadow receiveShadow>
+              <cylinderGeometry args={[0.23, 0.31, 6.1, 8]} />
+              <meshStandardMaterial color="#92816b" metalness={0.18} roughness={0.62} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      <mesh position={[0, 3.2, -12.25]} receiveShadow>
+        <boxGeometry args={[17, 6.4, 0.28]} />
+        <meshStandardMaterial color="#665b50" roughness={0.86} />
+      </mesh>
+      {[-7, -3.5, 0, 3.5, 7].map((x) => (
+        <mesh key={x} position={[x, 6.1, 0]} castShadow>
+          <boxGeometry args={[0.2, 0.24, 24.5]} />
+          <meshStandardMaterial color="#3b4240" metalness={0.32} roughness={0.56} />
+        </mesh>
+      ))}
+      {[-9, -4.5, 0, 4.5, 9].map((z) => (
+        <mesh key={z} position={[0, 5.82, z]} castShadow>
+          <boxGeometry args={[16.6, 0.2, 0.22]} />
+          <meshStandardMaterial color="#4b504b" metalness={0.24} roughness={0.62} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function VictorianHall({ quality, onReady }: { quality: QualityLevel; onReady?: () => void }) {
   const { scene } = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}assets/models/victorian-hall/market-hall.glb`);
   const cutaway = useMemo(
@@ -488,7 +531,9 @@ export default function Room({ reducedMotion, quality, onHallReady }: { reducedM
       <StaticShadowBake quality={quality} />
       <Daylight quality={quality} />
       <SkylightShafts quality={quality} />
-      <Suspense fallback={null}><VictorianHall quality={quality} onReady={onHallReady} /></Suspense>
+      <Suspense fallback={<HallQuickProxy onReady={onHallReady} />}>
+        <VictorianHall quality={quality} onReady={onHallReady} />
+      </Suspense>
 
       {/* 1、2 号展品沿用原有墙面展龛；3–6 号是独立岛式展台，自带背板与灯光。 */}
       {EXHIBITS.filter((ex) => ex.imageId).map((ex) => (

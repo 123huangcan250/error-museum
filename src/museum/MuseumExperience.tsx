@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useTransition,
   Suspense,
   type ReactNode,
 } from "react";
@@ -17,7 +18,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { SSAOPass } from "three/addons/postprocessing/SSAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { Link, useNavigate } from "react-router-dom";
-import Room from "./Room";
+import Room, { HallQuickProxy } from "./Room";
 import ThemeWall from "./ThemeWall";
 import Exhibit from "./Exhibit";
 import IslandExhibit from "./IslandExhibit";
@@ -25,6 +26,7 @@ import HistoricalFrame from "./HistoricalFrame";
 import PlayerController from "./PlayerController";
 import Joystick from "./Joystick";
 import FallbackLobby from "./FallbackLobby";
+import OpeningSequence from "./OpeningSequence";
 import { useCoarsePointer, useReducedMotion } from "./hooks";
 import {
   EXHIBITS,
@@ -39,6 +41,9 @@ import {
 } from "./state";
 
 type IslandKind = "bem" | "screening" | "replication" | "chocolate";
+
+// 同一页面会话内只播一次开场；案例页返回展厅时不再重复 18s。
+let openingPlayed = false;
 
 const ISLAND_KINDS = new Set<ExhibitKind>(["bem", "screening", "replication", "chocolate"]);
 
@@ -55,14 +60,22 @@ function EnvironmentLighting({ quality }: { quality: QualityLevel }) {
     const environment = new RoomEnvironment();
     const target = pmrem.fromScene(environment, 0.04);
     scene.environment = target.texture;
-    scene.environmentIntensity = quality === "low" ? 0.14 : quality === "balanced" ? 0.2 : 0.26;
+    scene.environmentIntensity = 0.14;
     environment.dispose();
     pmrem.dispose();
     return () => {
       scene.environment = null;
       target.dispose();
     };
-  }, [gl, scene, quality]);
+  }, [gl, scene]);
+  useLayoutEffect(() => {
+    scene.environmentIntensity = quality === "low" ? 0.14 : quality === "balanced" ? 0.2 : 0.26;
+  }, [scene, quality]);
+  return null;
+}
+
+function SceneContentSignal({ onReady }: { onReady: () => void }) {
+  useEffect(() => { onReady(); }, [onReady]);
   return null;
 }
 
@@ -172,7 +185,16 @@ class SceneBoundary extends Component<
 function MuseumInner() {
   const reducedMotion = useReducedMotion();
   const coarse = useCoarsePointer();
-  const quality = useMemo(() => getQualityLevel(coarse), [coarse]);
+  const targetQuality = useMemo(() => getQualityLevel(coarse), [coarse]);
+  const qualityWasForced = useMemo(
+    () => ["high", "balanced", "low"].includes(new URLSearchParams(window.location.search).get("quality") ?? ""),
+    []
+  );
+  // 默认先绘制轻量场景；URL 强制画质仍立即生效，便于性能验收。
+  const [quality, setQuality] = useState<QualityLevel>(
+    () => qualityWasForced ? targetQuality : "low"
+  );
+  const [, startQualityTransition] = useTransition();
   const navigate = useNavigate();
 
   const fallbackReason = useMemo<"unsupported" | "manual" | null>(() => {
@@ -196,10 +218,23 @@ function MuseumInner() {
   // 加载态：等“首个真实画面”“展厅建筑”和“B-17 模型”都就绪后才退场，
   // 避免提前宣告就绪，也避免 B-17 首次编译落在遮罩退场之后。
   const [painted, setPainted] = useState(false);
+  const [fullSceneReady, setFullSceneReady] = useState(false);
   const [hallReady, setHallReady] = useState(false);
   const [b17Ready, setB17Ready] = useState(quality === "low");
   const [sceneReady, setSceneReady] = useState(false);
   const [loadPhase, setLoadPhase] = useState<"loading" | "slow">("loading");
+  // 开场动效与真实加载并行：完整走完且完整展厅就绪（openingReady）后才交接。
+  const introOff = useMemo(
+    () => new URLSearchParams(window.location.search).get("intro") === "off",
+    []
+  );
+  const [openingDone, setOpeningDone] = useState(() => openingPlayed || introOff);
+  const [openingClosed, setOpeningClosed] = useState(false);
+  const openingDoneRef = useRef(openingPlayed || introOff);
+  // HallQuickProxy 的 onReady 会让 sceneReady 立刻为真，但它只是简化骨架；
+  // 只有主 Suspense 全部内容提交后（SceneContentSignal）的 fullSceneReady 才代表完整展厅。
+  const openingReady = sceneReady && fullSceneReady;
+  const sceneRootRef = useRef<HTMLDivElement>(null);
   const framesSeen = useRef(0);
   const sessionId = useRef(`${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
 
@@ -215,9 +250,20 @@ function MuseumInner() {
     recordLoadEvent("hall-ready");
     setHallReady(true);
   }, []);
+  const handleFullSceneReady = useCallback(() => {
+    recordLoadEvent("low-scene-ready");
+    setFullSceneReady(true);
+  }, []);
   const handleB17Ready = useCallback(() => {
     recordLoadEvent("b17-ready");
     setB17Ready(true);
+  }, []);
+  const handleOpeningDone = useCallback(() => {
+    if (openingDoneRef.current) return;
+    openingDoneRef.current = true;
+    openingPlayed = true;
+    recordLoadEvent("opening-finished");
+    setOpeningDone(true);
   }, []);
 
   // 三个条件都满足后再等两个合成帧，确保包含展厅建筑与 B-17 的画面已经提交到屏幕。
@@ -235,6 +281,32 @@ function MuseumInner() {
     return () => { cancelled = true; };
   }, [painted, hallReady, b17Ready, sceneReady]);
 
+  // 开场与加载并行：动画走完、且完整展厅真实就绪后才退场；否则停在标题静帧等待。
+  // 这里必须等 openingReady（含 fullSceneReady），不能只看 sceneReady，
+  // 否则会退场到尚未替换掉的 HallQuickProxy 简化骨架。
+  useEffect(() => {
+    if (!openingDone || !openingReady || openingClosed) return;
+    recordLoadEvent("opening-handoff");
+    const timer = window.setTimeout(() => {
+      recordLoadEvent("overlay-removed");
+      setOpeningClosed(true);
+      sceneRootRef.current?.focus({ preventScroll: true });
+    }, reducedMotion ? 120 : 900);
+    return () => window.clearTimeout(timer);
+  }, [openingDone, openingClosed, openingReady, reducedMotion]);
+
+  // 先让低画质画面稳定显示 2.5 秒，再请求设备对应的目标画质。
+  // transition 会在 2K 贴图或高模加载期间继续保留已显示的低画质场景。
+  // 开场期间不升级，避免着色器编译抖动落在电影感镜头上。
+  useEffect(() => {
+    if (!openingClosed || !sceneReady || !fullSceneReady || qualityWasForced || quality === targetQuality || targetQuality === "low") return;
+    const timer = window.setTimeout(() => {
+      recordLoadEvent("quality-upgrade-started");
+      startQualityTransition(() => setQuality(targetQuality));
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [fullSceneReady, openingClosed, quality, qualityWasForced, sceneReady, startQualityTransition, targetQuality]);
+
   // 每次挂载记录新的加载轨迹；并清掉上次会话（案例页返回展厅时）残留的
   // __museumDebug，避免任何逻辑或外部工具误读旧帧统计。
   useLayoutEffect(() => {
@@ -242,10 +314,6 @@ function MuseumInner() {
     window.__museumLoad = { session: sessionId.current, startedAt: performance.now(), events: [] };
     recordLoadEvent("overlay-shown");
   }, []);
-
-  useEffect(() => {
-    if (sceneReady) recordLoadEvent("overlay-removed");
-  }, [sceneReady]);
 
   const handleNear = useCallback((id: string | null) => {
     nearRef.current = id;
@@ -274,6 +342,8 @@ function MuseumInner() {
   );
 
   useEffect(() => {
+    // 开场遮罩在场时不接管键盘，避免吞掉跳过按钮的 Space/Enter，也避免误触发展品。
+    if (!openingClosed) return;
     const down = (e: KeyboardEvent) => {
       if (
         ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(
@@ -299,7 +369,7 @@ function MuseumInner() {
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", blur);
     };
-  }, [activate]);
+  }, [activate, openingClosed]);
 
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
 
@@ -329,8 +399,9 @@ function MuseumInner() {
   // 案例页返回展厅时该对象仍保留上次会话的 calls，会被误判成“已经渲染”。
   // 12 秒没有任何帧 → 判定加载较慢，保留遮罩并给出文字展厅出口；
   // 不自动降级，避免把慢资源/慢设备误判成失败，同时保证不会永久卡在无出口的遮罩上。
+  // 计时以 openingReady 为准：Proxy 让 sceneReady 提前为真不算数，完整内容未就绪仍需提示。
   useEffect(() => {
-    if (fallbackReason || sceneReady) return;
+    if (fallbackReason || openingReady) return;
     const zeroFrameTimer = window.setTimeout(() => {
       if (framesSeen.current === 0) {
         recordLoadEvent("slow-zero-frame");
@@ -338,7 +409,7 @@ function MuseumInner() {
       }
     }, 12000);
     const notReadyTimer = window.setTimeout(() => {
-      if (!sceneReady) {
+      if (!openingReady) {
         recordLoadEvent("slow-not-ready");
         setLoadPhase("slow");
       }
@@ -347,7 +418,7 @@ function MuseumInner() {
       window.clearTimeout(zeroFrameTimer);
       window.clearTimeout(notReadyTimer);
     };
-  }, [fallbackReason, sceneReady]);
+  }, [fallbackReason, openingReady]);
 
   if (fallbackReason || stalled) {
     return <FallbackLobby reason={fallbackReason ?? "error"} />;
@@ -358,7 +429,9 @@ function MuseumInner() {
 
   return (
     <div
-      className="relative h-[100svh] w-full select-none overflow-hidden bg-grotto-950"
+      ref={sceneRootRef}
+      tabIndex={-1}
+      className="relative h-[100svh] w-full select-none overflow-hidden bg-grotto-950 outline-none"
       style={{ touchAction: "none", overscrollBehavior: "none" }}
       onPointerDown={(e) => {
         if ((e.target as HTMLElement).closest("[data-museum-ui]")) return;
@@ -378,11 +451,9 @@ function MuseumInner() {
           gl.info.autoReset = false;
         }}
       >
-        <Suspense fallback={null}>
         <EnvironmentLighting quality={quality} />
         <DebugStats quality={quality} onFrame={handleFrame} />
         <SceneReadySignal onVisible={handleSceneVisible} />
-        {quality === "high" && <PostProcessing />}
         <PlayerController
           input={input}
           onNear={handleNear}
@@ -390,6 +461,9 @@ function MuseumInner() {
           reducedMotion={reducedMotion}
           initialYaw={coarse ? -0.32 : -0.46}
         />
+        <Suspense fallback={<HallQuickProxy onReady={handleHallReady} />}>
+        <SceneContentSignal onReady={handleFullSceneReady} />
+        {quality === "high" && <PostProcessing />}
         <Room reducedMotion={reducedMotion} quality={quality} onHallReady={handleHallReady} />
         <ThemeWall quality={quality} />
         {EXHIBITS.map((ex) =>
@@ -466,33 +540,16 @@ function MuseumInner() {
         </Suspense>
       </Canvas>
 
-      {/* 画面真正绘制前保持可见加载态，避免黑屏或提前宣告就绪 */}
-      {!sceneReady && (
-        <div data-loading-overlay className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-grotto-950">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-amber-glow-500/30 border-t-amber-glow-400" />
-          <div className="plaque text-[11px] tracking-[0.22em] text-parchment-200/70">
-            正在布置展厅…
-          </div>
-          {loadPhase === "slow" && (
-            <div
-              data-loading-slow
-              className="pointer-events-auto mt-2 w-[min(88vw,360px)] rounded-md border border-grotto-600 bg-grotto-900/90 p-3 text-center backdrop-blur-sm"
-            >
-              <p className="text-[12px] leading-relaxed text-parchment-300">
-                3D 场景加载较慢，仍在准备中。可以继续等待，或先进入文字展厅。
-              </p>
-              <div className="mt-2 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setStalled(true)}
-                  className="rounded-sm border border-grotto-600 bg-grotto-800/60 px-3 py-1.5 text-[12px] text-parchment-200 transition hover:border-plaque-gold/60"
-                >
-                  进入文字展厅
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+      {/* 开场与真实加载并行；动画走完且完整展厅就绪（openingReady）后才交接。 */}
+      {!openingClosed && (
+        <OpeningSequence
+          reducedMotion={reducedMotion}
+          sceneReady={openingReady}
+          slow={loadPhase === "slow"}
+          done={openingDone}
+          onDone={handleOpeningDone}
+          onFallback={() => setStalled(true)}
+        />
       )}
 
       {/* Top chrome */}
