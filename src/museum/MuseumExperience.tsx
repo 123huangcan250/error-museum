@@ -6,7 +6,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useTransition,
   Suspense,
   type ReactNode,
 } from "react";
@@ -185,16 +184,8 @@ class SceneBoundary extends Component<
 function MuseumInner() {
   const reducedMotion = useReducedMotion();
   const coarse = useCoarsePointer();
-  const targetQuality = useMemo(() => getQualityLevel(coarse), [coarse]);
-  const qualityWasForced = useMemo(
-    () => ["high", "balanced", "low"].includes(new URLSearchParams(window.location.search).get("quality") ?? ""),
-    []
-  );
-  // 默认先绘制轻量场景；URL 强制画质仍立即生效，便于性能验收。
-  const [quality, setQuality] = useState<QualityLevel>(
-    () => qualityWasForced ? targetQuality : "low"
-  );
-  const [, startQualityTransition] = useTransition();
+  // 默认直接以 high 启动，?quality= 仅用于调试覆盖；不再按设备降级、也不再延迟升级。
+  const quality = useMemo<QualityLevel>(() => getQualityLevel(), []);
   const navigate = useNavigate();
 
   const fallbackReason = useMemo<"unsupported" | "manual" | null>(() => {
@@ -222,7 +213,7 @@ function MuseumInner() {
   const [hallReady, setHallReady] = useState(false);
   const [b17Ready, setB17Ready] = useState(quality === "low");
   const [sceneReady, setSceneReady] = useState(false);
-  // 只由真实 VictorianHall 模型 + 低画质贴图在首次绘制前发出；Proxy 永不触发。
+  // 只由真实 VictorianHall 模型 + 当前画质所需贴图在首次绘制前发出；Proxy 永不触发。
   const [hallModelReady, setHallModelReady] = useState(false);
   const [loadPhase, setLoadPhase] = useState<"loading" | "slow">("loading");
   // 开场动效与真实加载并行：完整走完且完整展厅就绪（openingReady）后才交接。
@@ -301,18 +292,6 @@ function MuseumInner() {
     }, reducedMotion ? 120 : 900);
     return () => window.clearTimeout(timer);
   }, [openingDone, openingClosed, openingReady, reducedMotion]);
-
-  // 先让低画质画面稳定显示 2.5 秒，再请求设备对应的目标画质。
-  // transition 会在 2K 贴图或高模加载期间继续保留已显示的低画质场景。
-  // 开场期间不升级，避免着色器编译抖动落在电影感镜头上。
-  useEffect(() => {
-    if (!openingClosed || !sceneReady || !fullSceneReady || qualityWasForced || quality === targetQuality || targetQuality === "low") return;
-    const timer = window.setTimeout(() => {
-      recordLoadEvent("quality-upgrade-started");
-      startQualityTransition(() => setQuality(targetQuality));
-    }, 2500);
-    return () => window.clearTimeout(timer);
-  }, [fullSceneReady, openingClosed, quality, qualityWasForced, sceneReady, startQualityTransition, targetQuality]);
 
   // 每次挂载记录新的加载轨迹；并清掉上次会话（案例页返回展厅时）残留的
   // __museumDebug，避免任何逻辑或外部工具误读旧帧统计。

@@ -302,14 +302,14 @@ export function isWebGLAvailable(): boolean {
 
 export type QualityLevel = "high" | "balanced" | "low";
 
-export function getQualityLevel(coarse: boolean): QualityLevel {
-  if (typeof window === "undefined") return "low";
+/**
+ * 启动画质：默认 high，按 ?quality=high|balanced|low 覆盖。
+ * 不再按设备/粗指针自动降级，也不做域名分支，保证线上版本一致。
+ */
+export function getQualityLevel(): QualityLevel {
+  if (typeof window === "undefined") return "high";
   const forced = new URLSearchParams(window.location.search).get("quality");
   if (forced === "high" || forced === "balanced" || forced === "low") return forced;
-  const cores = navigator.hardwareConcurrency || 4;
-  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
-  if (coarse || cores <= 4 || memory <= 4) return "low";
-  if (cores <= 8 || memory <= 8) return "balanced";
   return "high";
 }
 
