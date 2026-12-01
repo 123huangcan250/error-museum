@@ -312,6 +312,15 @@ export function readForcedQuality(): QualityLevel | null {
   return forced === "high" || forced === "balanced" || forced === "low" ? forced : null;
 }
 
+/**
+ * 默认关闭实时阴影：阴影贴图 + 每个材质的阴影着色器变体是加载卡顿的大头，
+ * 改由 AutoContactShadows 铺假接触阴影。?shadows=on 恢复实时阴影，便于对比。
+ */
+export function readShadowsEnabled(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("shadows") === "on";
+}
+
 export function lowerQuality(quality: QualityLevel): QualityLevel | null {
   const index = QUALITY_ORDER.indexOf(quality);
   return index > 0 ? QUALITY_ORDER[index - 1] : null;
@@ -353,7 +362,7 @@ function readGpuRenderer(): string {
 /**
  * 按设备估计能流畅运行的画质：
  * - 手机/平板、软件渲染、核显（Intel、AMD 核显、移动 GPU、MX 入门独显）、≤4 核或 ≤4GB 内存 → low
- * - 独立显卡 → high；Apple 芯片与识别不出的显卡 → balanced
+ * - 独立显卡、Apple 芯片与识别不出的显卡 → balanced（high 只能用 ?quality=high 打开）
  * 这只是起点，进入展厅后还会按实测帧率继续下调（见 MuseumExperience 的 AdaptiveQuality）。
  */
 function detectDeviceQuality(coarse: boolean): QualityLevel {
@@ -365,7 +374,9 @@ function detectDeviceQuality(coarse: boolean): QualityLevel {
   if (/swiftshader|llvmpipe|softpipe|software|basic render/.test(gpu)) return "low";
   if (/mali|adreno|powervr|\bmx\s?\d{3}\b/.test(gpu)) return "low";
   // 独显先判：Intel Arc A 系列名称里也带 intel。
-  if (/nvidia|geforce|rtx|gtx|quadro|radeon rx|radeon pro|arc\(tm\) a\d|arc a\d/.test(gpu)) return "high";
+  // 独显默认 balanced：high 的 SSAO + 额外 4 路聚光阴影在 Windows（ANGLE/D3D11）上首次绘制要编译
+  // 大量着色器变体，实测 RTX 4060 进入要 100 秒以上；high 仅保留给 ?quality=high。
+  if (/nvidia|geforce|rtx|gtx|quadro|radeon rx|radeon pro|arc\(tm\) a\d|arc a\d/.test(gpu)) return "balanced";
   if (/intel|radeon\(tm\) graphics|radeon graphics|radeon \d{3}m|vega \d+ graphics/.test(gpu)) return "low";
   return "balanced";
 }

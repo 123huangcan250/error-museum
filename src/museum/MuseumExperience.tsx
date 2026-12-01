@@ -22,6 +22,7 @@ import Room, { HallQuickProxy } from "./Room";
 import ThemeWall from "./ThemeWall";
 import Exhibit from "./Exhibit";
 import IslandExhibit from "./IslandExhibit";
+import AutoContactShadows from "./AutoContactShadows";
 import HistoricalFrame from "./HistoricalFrame";
 import PlayerController from "./PlayerController";
 import Joystick from "./Joystick";
@@ -34,6 +35,7 @@ import {
   getQualityLevel,
   lowerQuality,
   readForcedQuality,
+  readShadowsEnabled,
   writeQualityCap,
   readQueryFov,
   type QualityLevel,
@@ -77,9 +79,107 @@ function EnvironmentLighting({ quality }: { quality: QualityLevel }) {
   return null;
 }
 
-function SceneContentSignal({ onReady }: { onReady: () => void }) {
-  useEffect(() => { onReady(); }, [onReady]);
+/**
+ * 内容全部挂进场景后先并行预编译着色器，再恢复渲染并宣布就绪。
+ * 不这样做的话，第一次 gl.render 会逐个同步编译上百个着色器程序（场景灯多，
+ * 每个程序都很大），主线程一卡几十秒，开场动画也跟着掉帧。
+ * compileAsync 借助 KHR_parallel_shader_compile 在后台线程并行编译，主线程保持空闲。
+ * 编译期间用 HoldRender 接管渲染（R3F 只要有 priority > 0 的 useFrame 就不再自己调用
+ * gl.render），否则任何一帧都会把尚未编译完的程序拿去同步编译。画质变化时同样先预编译。
+ * high 画质整场景经 SSAO 渲染到半浮点离屏目标，程序变体（无色调映射、线性输出）
+ * 与直接画到屏幕不同，所以预编译时先绑定一个同类离屏目标。
+ */
+function HoldRender() {
+  useFrame(() => undefined, 1);
   return null;
+}
+
+/**
+ * 场景材质签名：网格数量 + 每个网格所用材质的 id。
+ * 不看 material.version：three.js 编译「透明 + 双面」材质时会自己翻转 side 并标记
+ * needsUpdate，每编译一次 version 就变，用它做签名会陷入「编译→签名变→再编译」的死循环；
+ * 有动画的材质也会每帧标记 needsUpdate。
+ */
+function sceneSignature(scene: THREE.Scene) {
+  let meshes = 0;
+  let materials = 0;
+  scene.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (!mesh.isMesh && !(node as THREE.Points).isPoints) return;
+    meshes += 1;
+    for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      if (material) materials = (materials * 31 + material.id) % 2147483647;
+    }
+  });
+  return meshes * 2147483647 + materials;
+}
+
+/**
+ * 内层 Suspense（展厅建筑、装饰画框、雕像）可能晚于外层就绪，挂进场景时又会带来一批新材质；
+ * 历史照片等贴图异步加载完成后也会换材质。因此每 0.25 秒检查一次材质签名，
+ * 一旦变化就再暂停渲染、补一轮预编译；已编译过的程序走缓存，补编译只处理新增部分。
+ * 只有在编译完成且签名稳定时才宣布就绪，开场交接因此不会落在一轮大编译之前。
+ */
+function SceneContentSignal({ onReady, quality }: { onReady: () => void; quality: QualityLevel }) {
+  const gl = useThree((state) => state.gl);
+  const scene = useThree((state) => state.scene);
+  const camera = useThree((state) => state.camera);
+  const [compiling, setCompiling] = useState(true);
+  const compilingRef = useRef(true);
+  const compiledMeshes = useRef(-1);
+  const sinceCheck = useRef(0);
+  const announced = useRef(false);
+  const alive = useRef(true);
+  const compileNow = useCallback(function compile() {
+    compilingRef.current = true;
+    setCompiling(true);
+    const started = performance.now();
+    compiledMeshes.current = sceneSignature(scene);
+    const offscreen = quality === "high"
+      ? new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType })
+      : null;
+    const previousTarget = gl.getRenderTarget();
+    if (offscreen) gl.setRenderTarget(offscreen);
+    // compile() 在 compileAsync 内同步执行，程序参数此刻就已按当前渲染目标确定。
+    const pending = gl.compileAsync(scene, camera);
+    if (offscreen) gl.setRenderTarget(previousTarget);
+    pending
+      .catch(() => undefined)
+      .then(() => {
+        offscreen?.dispose();
+        if (!alive.current) return;
+        recordLoadEvent(`shaders-compiled-${Math.round(performance.now() - started)}ms`);
+        // 编译期间又有新内容挂进来：继续补编译，暂不宣布就绪。
+        if (sceneSignature(scene) !== compiledMeshes.current) {
+          compile();
+          return;
+        }
+        compilingRef.current = false;
+        setCompiling(false);
+        if (!announced.current) {
+          announced.current = true;
+          onReady();
+        }
+      });
+  }, [gl, scene, camera, quality, onReady]);
+
+  useLayoutEffect(() => {
+    alive.current = true;
+    announced.current = false;
+    compileNow();
+    return () => {
+      alive.current = false;
+    };
+  }, [compileNow]);
+
+  useFrame((_, delta) => {
+    sinceCheck.current += delta;
+    if (compilingRef.current || sinceCheck.current < 0.25) return;
+    sinceCheck.current = 0;
+    if (sceneSignature(scene) !== compiledMeshes.current) compileNow();
+  });
+
+  return compiling ? <HoldRender /> : null;
 }
 
 /**
@@ -236,11 +336,13 @@ class SceneBoundary extends Component<
 function MuseumInner() {
   const reducedMotion = useReducedMotion();
   const coarse = useCoarsePointer();
-  // 按设备估计启动画质（核显/手机 → low，独显 → high），再由 AdaptiveQuality 按实测帧率下调：
+  // 按设备估计启动画质（核显/手机 → low，独显及其他 → balanced），再由 AdaptiveQuality 按实测帧率下调：
   // 先降到 1 倍分辨率，再关 SSAO，仍低于 30 fps 才整档降级并记住，下次直接从低一档启动。
   // ?quality= 强制值用于性能验收，此时不做任何自动调整。
   const qualityForced = useMemo(() => readForcedQuality() !== null, []);
+  const shadowsEnabled = useMemo(() => readShadowsEnabled(), []);
   const [quality, setQuality] = useState<QualityLevel>(() => getQualityLevel(coarse));
+  const realShadows = quality !== "low" && shadowsEnabled;
   const [dprCapped, setDprCapped] = useState(false);
   const [ssaoOff, setSsaoOff] = useState(false);
   const [, startQualityTransition] = useTransition();
@@ -510,7 +612,7 @@ function MuseumInner() {
         dpr={dpr}
         camera={{ fov: hFov, near: 0.05, far: 70, position: SPAWN }}
         gl={{ antialias: quality !== "low", powerPreference: "high-performance" }}
-        shadows={quality === "low" ? false : { type: THREE.PCFSoftShadowMap }}
+        shadows={realShadows ? { type: THREE.PCFSoftShadowMap } : false}
         performance={{ min: 0.6 }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -535,8 +637,11 @@ function MuseumInner() {
           initialYaw={coarse ? -0.32 : -0.46}
         />
         <Suspense fallback={<HallQuickProxy onReady={handleHallReady} />}>
-        <SceneContentSignal onReady={handleFullSceneReady} />
-        {quality === "high" && !ssaoOff && <PostProcessing />}
+        <SceneContentSignal onReady={handleFullSceneReady} quality={quality} />
+        {/* 没有实时阴影时，用一次绘制的柔和贴片给落地物体补“落地感”。 */}
+        <AutoContactShadows active={!realShadows && fullSceneReady} />
+        {/* SSAO 自己调用渲染，须等预编译完成（fullSceneReady）后再挂载。 */}
+        {quality === "high" && !ssaoOff && fullSceneReady && <PostProcessing />}
         <Room
           reducedMotion={reducedMotion}
           quality={quality}

@@ -216,8 +216,21 @@ function applyBoxUV(geometry: THREE.BufferGeometry, scale: number) {
   geometry.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
 }
 
+// 合并前记下落地构件（柱子、长椅、花箱、墙段）的占地框，供关掉实时阴影时铺假接触阴影用。
+const groundedPattern = /cast-iron-column-module|market-bench|planter|brick-wall-module|service-door-module|entrance-arch-module/;
+
 function batchHall(root: THREE.Group) {
   root.updateMatrixWorld(true);
+  const footprints: THREE.Box3[] = [];
+  const collectGrounded = (node: THREE.Object3D) => {
+    if (groundedPattern.test(node.name)) {
+      const box = new THREE.Box3().setFromObject(node);
+      if (!box.isEmpty()) footprints.push(box);
+      return;
+    }
+    node.children.forEach(collectGrounded);
+  };
+  collectGrounded(root);
   const buckets = new Map<string, { material: THREE.Material; cast: boolean; geometries: THREE.BufferGeometry[] }>();
   root.traverse((node) => {
     if (!(node instanceof THREE.Mesh) || Array.isArray(node.material)) return;
@@ -245,6 +258,7 @@ function batchHall(root: THREE.Group) {
     mesh.receiveShadow = true;
     result.add(mesh);
   }
+  result.userData.contactFootprints = footprints;
   return result;
 }
 
