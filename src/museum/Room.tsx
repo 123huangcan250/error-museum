@@ -291,7 +291,7 @@ export function HallQuickProxy({ onReady }: { onReady?: () => void }) {
   );
 }
 
-function VictorianHall({ quality, onReady }: { quality: QualityLevel; onReady?: () => void }) {
+function VictorianHall({ quality, onReady, onModelReady }: { quality: QualityLevel; onReady?: () => void; onModelReady?: () => void }) {
   const { scene } = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}assets/models/victorian-hall/market-hall.glb`);
   const cutaway = useMemo(
     () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("cut") === "1",
@@ -402,6 +402,14 @@ function VictorianHall({ quality, onReady }: { quality: QualityLevel; onReady?: 
     readyRef.current = true;
     onReady?.();
   }, [onReady]);
+  // 真实 hall GLB 与当前画质所需贴图都已挂入场景图：在本帧绘制前单独通知。
+  // 这个信号只能由 VictorianHall 发出，HallQuickProxy 永远不会触发。
+  const modelReadyRef = useRef(false);
+  useFrame(() => {
+    if (modelReadyRef.current) return;
+    modelReadyRef.current = true;
+    onModelReady?.();
+  });
   return <primitive object={model} scale={HALL_SCALE} />;
 }
 
@@ -519,7 +527,7 @@ function Dust({ reducedMotion, quality }: { reducedMotion: boolean; quality: Qua
   );
 }
 
-export default function Room({ reducedMotion, quality, onHallReady }: { reducedMotion: boolean; quality: QualityLevel; onHallReady?: () => void }) {
+export default function Room({ reducedMotion, quality, onHallReady, onHallModelReady }: { reducedMotion: boolean; quality: QualityLevel; onHallReady?: () => void; onHallModelReady?: () => void }) {
   const title = useMemo(() => createHallTitleTexture(), []);
   useEffect(() => () => title.dispose(), [title]);
   return (
@@ -531,8 +539,9 @@ export default function Room({ reducedMotion, quality, onHallReady }: { reducedM
       <StaticShadowBake quality={quality} />
       <Daylight quality={quality} />
       <SkylightShafts quality={quality} />
+      {/* 真实大厅未就绪时先显示 proxy 骨架；proxy 只维持普通 sceneReady，不参与开场交接。 */}
       <Suspense fallback={<HallQuickProxy onReady={onHallReady} />}>
-        <VictorianHall quality={quality} onReady={onHallReady} />
+        <VictorianHall quality={quality} onReady={onHallReady} onModelReady={onHallModelReady} />
       </Suspense>
 
       {/* 1、2 号展品沿用原有墙面展龛；3–6 号是独立岛式展台，自带背板与灯光。 */}

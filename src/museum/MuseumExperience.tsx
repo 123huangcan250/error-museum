@@ -222,6 +222,8 @@ function MuseumInner() {
   const [hallReady, setHallReady] = useState(false);
   const [b17Ready, setB17Ready] = useState(quality === "low");
   const [sceneReady, setSceneReady] = useState(false);
+  // 只由真实 VictorianHall 模型 + 低画质贴图在首次绘制前发出；Proxy 永不触发。
+  const [hallModelReady, setHallModelReady] = useState(false);
   const [loadPhase, setLoadPhase] = useState<"loading" | "slow">("loading");
   // 开场动效与真实加载并行：完整走完且完整展厅就绪（openingReady）后才交接。
   const introOff = useMemo(
@@ -231,9 +233,10 @@ function MuseumInner() {
   const [openingDone, setOpeningDone] = useState(() => openingPlayed || introOff);
   const [openingClosed, setOpeningClosed] = useState(false);
   const openingDoneRef = useRef(openingPlayed || introOff);
-  // HallQuickProxy 的 onReady 会让 sceneReady 立刻为真，但它只是简化骨架；
-  // 只有主 Suspense 全部内容提交后（SceneContentSignal）的 fullSceneReady 才代表完整展厅。
-  const openingReady = sceneReady && fullSceneReady;
+  // HallQuickProxy 的 onReady 会让 sceneReady 立刻为真，且它在内外两层 Suspense 里
+  // 都可能是 fallback；fullSceneReady 也不能证明真实大厅 GLB 已就绪。
+  // 开场交接必须额外等待 hallModelReady（仅真实 VictorianHall 发出）。
+  const openingReady = sceneReady && fullSceneReady && hallModelReady;
   const sceneRootRef = useRef<HTMLDivElement>(null);
   const framesSeen = useRef(0);
   const sessionId = useRef(`${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
@@ -249,6 +252,10 @@ function MuseumInner() {
   const handleHallReady = useCallback(() => {
     recordLoadEvent("hall-ready");
     setHallReady(true);
+  }, []);
+  const handleHallModelReady = useCallback(() => {
+    recordLoadEvent("hall-model-ready");
+    setHallModelReady(true);
   }, []);
   const handleFullSceneReady = useCallback(() => {
     recordLoadEvent("low-scene-ready");
@@ -464,7 +471,12 @@ function MuseumInner() {
         <Suspense fallback={<HallQuickProxy onReady={handleHallReady} />}>
         <SceneContentSignal onReady={handleFullSceneReady} />
         {quality === "high" && <PostProcessing />}
-        <Room reducedMotion={reducedMotion} quality={quality} onHallReady={handleHallReady} />
+        <Room
+          reducedMotion={reducedMotion}
+          quality={quality}
+          onHallReady={handleHallReady}
+          onHallModelReady={handleHallModelReady}
+        />
         <ThemeWall quality={quality} />
         {EXHIBITS.map((ex) =>
           ex.imageId ? (
