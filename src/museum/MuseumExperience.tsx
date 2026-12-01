@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useTransition,
   Suspense,
   type ReactNode,
 } from "react";
@@ -31,6 +32,9 @@ import {
   EXHIBITS,
   SPAWN,
   getQualityLevel,
+  lowerQuality,
+  readForcedQuality,
+  writeQualityCap,
   readQueryFov,
   type QualityLevel,
   isWebGLAvailable,
@@ -78,8 +82,54 @@ function SceneContentSignal({ onReady }: { onReady: () => void }) {
   return null;
 }
 
+/**
+ * 实测帧率看门狗：每 2 秒取一次平均帧率，连续两次低于 45 fps 才上报，
+ * 避免转身、首次看到某件展品时的单次编译尖峰触发降级。
+ * 标签页切到后台再切回时清零重新热身；其余长帧一律计入——
+ * 设备真慢时正是这些长帧，丢掉就永远不会降级。
+ * resetKey 变化（刚降过一档）后重新热身 2 秒再计。
+ */
+function AdaptiveQuality({ active, resetKey, onSlow }: { active: boolean; resetKey: string; onSlow: (fps: number) => void }) {
+  const time = useRef(0);
+  const frames = useRef(0);
+  const warmup = useRef(2);
+  const badWindows = useRef(0);
+  useEffect(() => {
+    const reset = () => {
+      time.current = 0;
+      frames.current = 0;
+      warmup.current = 2;
+      badWindows.current = 0;
+    };
+    reset();
+    document.addEventListener("visibilitychange", reset);
+    return () => document.removeEventListener("visibilitychange", reset);
+  }, [resetKey, active]);
+  useFrame((_, delta) => {
+    if (!active || document.visibilityState !== "visible") return;
+    if (warmup.current > 0) {
+      warmup.current -= delta;
+      return;
+    }
+    time.current += delta;
+    frames.current += 1;
+    if (time.current < 2) return;
+    const fps = frames.current / time.current;
+    time.current = 0;
+    frames.current = 0;
+    badWindows.current = fps < 45 ? badWindows.current + 1 : 0;
+    if (badWindows.current >= 2) {
+      badWindows.current = 0;
+      warmup.current = 2;
+      onSlow(fps);
+    }
+  });
+  return null;
+}
+
 function PostProcessing() {
   const { gl, scene, camera, size } = useThree();
+  const dpr = useThree((state) => state.viewport.dpr);
   const composer = useMemo(() => {
     const target = new THREE.WebGLRenderTarget(size.width, size.height, { type: THREE.HalfFloatType, samples: 4 });
     const result = new EffectComposer(gl, target);
@@ -93,8 +143,10 @@ function PostProcessing() {
     return result;
   }, [gl, scene, camera]);
   useEffect(() => {
+    // 降分辨率时 composer 不会自动跟随渲染器的像素比，需要手动同步。
+    composer.setPixelRatio(dpr);
     composer.setSize(size.width, size.height);
-  }, [composer, size]);
+  }, [composer, size, dpr]);
   useEffect(() => () => {
     composer.passes.forEach((pass) => pass.dispose());
     composer.dispose();
@@ -184,8 +236,14 @@ class SceneBoundary extends Component<
 function MuseumInner() {
   const reducedMotion = useReducedMotion();
   const coarse = useCoarsePointer();
-  // 默认直接以 high 启动，?quality= 仅用于调试覆盖；不再按设备降级、也不再延迟升级。
-  const quality = useMemo<QualityLevel>(() => getQualityLevel(), []);
+  // 按设备估计启动画质（核显/手机 → low，独显 → high），再由 AdaptiveQuality 按实测帧率下调：
+  // 先降到 1 倍分辨率，再关 SSAO，仍低于 30 fps 才整档降级并记住，下次直接从低一档启动。
+  // ?quality= 强制值用于性能验收，此时不做任何自动调整。
+  const qualityForced = useMemo(() => readForcedQuality() !== null, []);
+  const [quality, setQuality] = useState<QualityLevel>(() => getQualityLevel(coarse));
+  const [dprCapped, setDprCapped] = useState(false);
+  const [ssaoOff, setSsaoOff] = useState(false);
+  const [, startQualityTransition] = useTransition();
   const navigate = useNavigate();
 
   const fallbackReason = useMemo<"unsupported" | "manual" | null>(() => {
@@ -292,6 +350,28 @@ function MuseumInner() {
     }, reducedMotion ? 120 : 900);
     return () => window.clearTimeout(timer);
   }, [openingDone, openingClosed, openingReady, reducedMotion]);
+
+  // 掉帧时按代价从小到大逐级降：分辨率 → SSAO → 整档画质。
+  // 前两步只改渲染参数，无需重新加载贴图或编译着色器；整档降级会有一次短暂编译，
+  // 因此只在仍明显卡顿（< 36 fps）时才做，并记下上限供下次启动直接使用。
+  const handleSlowFrames = useCallback((fps: number) => {
+    if (!dprCapped && window.devicePixelRatio > 1.01) {
+      recordLoadEvent("adapt-dpr-1");
+      setDprCapped(true);
+      return;
+    }
+    if (quality === "high" && !ssaoOff) {
+      recordLoadEvent("adapt-ssao-off");
+      setSsaoOff(true);
+      return;
+    }
+    if (fps >= 36) return;
+    const next = lowerQuality(quality);
+    if (!next) return;
+    recordLoadEvent(`adapt-quality-${next}`);
+    writeQualityCap(next);
+    startQualityTransition(() => setQuality(next));
+  }, [dprCapped, quality, ssaoOff, startQualityTransition]);
 
   // 每次挂载记录新的加载轨迹；并清掉上次会话（案例页返回展厅时）残留的
   // __museumDebug，避免任何逻辑或外部工具误读旧帧统计。
@@ -411,7 +491,9 @@ function MuseumInner() {
   }
 
   const nearExhibit = EXHIBITS.find((e) => e.id === nearId) ?? null;
-  const dpr: [number, number] = quality === "high" ? [1, 1.75] : quality === "balanced" ? [1, 1.4] : [1, 1.15];
+  const dpr: number | [number, number] = dprCapped
+    ? 1
+    : quality === "high" ? [1, 1.5] : quality === "balanced" ? [1, 1.4] : [1, 1.15];
 
   return (
     <div
@@ -439,6 +521,11 @@ function MuseumInner() {
       >
         <EnvironmentLighting quality={quality} />
         <DebugStats quality={quality} onFrame={handleFrame} />
+        <AdaptiveQuality
+          active={openingClosed && !qualityForced}
+          resetKey={`${quality}|${dprCapped}|${ssaoOff}`}
+          onSlow={handleSlowFrames}
+        />
         <SceneReadySignal onVisible={handleSceneVisible} />
         <PlayerController
           input={input}
@@ -449,7 +536,7 @@ function MuseumInner() {
         />
         <Suspense fallback={<HallQuickProxy onReady={handleHallReady} />}>
         <SceneContentSignal onReady={handleFullSceneReady} />
-        {quality === "high" && <PostProcessing />}
+        {quality === "high" && !ssaoOff && <PostProcessing />}
         <Room
           reducedMotion={reducedMotion}
           quality={quality}

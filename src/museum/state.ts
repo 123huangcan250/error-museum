@@ -302,15 +302,86 @@ export function isWebGLAvailable(): boolean {
 
 export type QualityLevel = "high" | "balanced" | "low";
 
-/**
- * 启动画质：默认 high，按 ?quality=high|balanced|low 覆盖。
- * 不再按设备/粗指针自动降级，也不做域名分支，保证线上版本一致。
- */
-export function getQualityLevel(): QualityLevel {
-  if (typeof window === "undefined") return "high";
+const QUALITY_ORDER: QualityLevel[] = ["low", "balanced", "high"];
+const QUALITY_CAP_KEY = "error-museum:quality-cap";
+
+/** ?quality=high|balanced|low 强制画质（性能验收、截图用），此时不做任何自动调整。 */
+export function readForcedQuality(): QualityLevel | null {
+  if (typeof window === "undefined") return null;
   const forced = new URLSearchParams(window.location.search).get("quality");
-  if (forced === "high" || forced === "balanced" || forced === "low") return forced;
-  return "high";
+  return forced === "high" || forced === "balanced" || forced === "low" ? forced : null;
+}
+
+export function lowerQuality(quality: QualityLevel): QualityLevel | null {
+  const index = QUALITY_ORDER.indexOf(quality);
+  return index > 0 ? QUALITY_ORDER[index - 1] : null;
+}
+
+/** 上次会话实测掉帧后记下的画质上限；读写失败（隐私模式等）一律当作没有。 */
+function readQualityCap(): QualityLevel | null {
+  try {
+    const value = window.localStorage.getItem(QUALITY_CAP_KEY);
+    return value === "high" || value === "balanced" || value === "low" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeQualityCap(quality: QualityLevel) {
+  try {
+    window.localStorage.setItem(QUALITY_CAP_KEY, quality);
+  } catch {
+    // 存不下就只影响本次会话
+  }
+}
+
+/** WebGL 实际使用的显卡名称；双显卡笔记本上浏览器常跑在核显上，以这里为准。 */
+function readGpuRenderer(): string {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = (canvas.getContext("webgl2") || canvas.getContext("webgl")) as WebGLRenderingContext | null;
+    if (!gl) return "";
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return name;
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * 按设备估计能流畅运行的画质：
+ * - 手机/平板、软件渲染、核显（Intel、AMD 核显、移动 GPU、MX 入门独显）、≤4 核或 ≤4GB 内存 → low
+ * - 独立显卡 → high；Apple 芯片与识别不出的显卡 → balanced
+ * 这只是起点，进入展厅后还会按实测帧率继续下调（见 MuseumExperience 的 AdaptiveQuality）。
+ */
+function detectDeviceQuality(coarse: boolean): QualityLevel {
+  if (coarse) return "low";
+  const cores = navigator.hardwareConcurrency || 4;
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  if (cores <= 4 || memory <= 4) return "low";
+  const gpu = readGpuRenderer().toLowerCase();
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/.test(gpu)) return "low";
+  if (/mali|adreno|powervr|\bmx\s?\d{3}\b/.test(gpu)) return "low";
+  // 独显先判：Intel Arc A 系列名称里也带 intel。
+  if (/nvidia|geforce|rtx|gtx|quadro|radeon rx|radeon pro|arc\(tm\) a\d|arc a\d/.test(gpu)) return "high";
+  if (/intel|radeon\(tm\) graphics|radeon graphics|radeon \d{3}m|vega \d+ graphics/.test(gpu)) return "low";
+  return "balanced";
+}
+
+/**
+ * 启动画质：?quality= 强制值优先；否则取「设备估计」与「上次实测上限」中较低的一档。
+ * 启动后不再整档升级（换贴图、重编译着色器会在游览中卡顿），只会因实测掉帧而下调。
+ */
+export function getQualityLevel(coarse: boolean): QualityLevel {
+  if (typeof window === "undefined") return "low";
+  const forced = readForcedQuality();
+  if (forced) return forced;
+  const device = detectDeviceQuality(coarse);
+  const cap = readQualityCap();
+  if (!cap) return device;
+  return QUALITY_ORDER[Math.min(QUALITY_ORDER.indexOf(device), QUALITY_ORDER.indexOf(cap))];
 }
 
 export function wantsFallback(): boolean {
